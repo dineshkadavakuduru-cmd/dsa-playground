@@ -3,6 +3,7 @@ import {
   avlAudit,
   createInitialModel,
   executeOperation,
+  initialFrames,
   isBstOrdered,
   isMinHeap,
   type GraphModel,
@@ -241,6 +242,24 @@ test.describe("graph regression", () => {
     expect(last.edges.every((edge) => typeof edge.weight === "number")).toBe(true);
   });
 
+  test("Dijkstra takes the lower-weight path through a negative vertex ID", () => {
+    const model: GraphModel = {
+      vertices: [-1, 0, 1],
+      edges: [
+        { from: 0, to: 1, weight: 9 },
+        { from: 0, to: -1, weight: 2 },
+        { from: -1, to: 1, weight: 3 },
+      ],
+      nextId: 2,
+    };
+    const result = executeOperation("graph", model, "dijkstra", "0 1");
+    const last = result.frames.at(-1)!;
+    expect(result.model).toEqual(model);
+    expect(last.narration).toContain("distance 5");
+    expect(last.edges.filter((edge) => edge.path).map((edge) => edge.id)).toEqual(["edge--1-0", "edge--1-1"]);
+    expect(last.edges.filter((edge) => edge.path).map((edge) => edge.weight)).toEqual([2, 3]);
+  });
+
   test("vertex/edge add and remove with invalid cases held", () => {
     const model = createInitialModel("graph") as GraphModel;
     const added = executeOperation("graph", model, "add-vertex", "").model as GraphModel;
@@ -320,7 +339,7 @@ test.describe("graph regression", () => {
 });
 
 test.describe("cross-structure frame contract", () => {
-  test("every advertised operation yields synced frames", () => {
+  test("the last frame depicts the resulting model", () => {
     const cases: Array<{ kind: "stack" | "queue" | "bst" | "avl" | "heap" | "graph"; operation: string; input: string }> = [
       { kind: "stack", operation: "push", input: "42" },
       { kind: "stack", operation: "pop", input: "" },
@@ -328,6 +347,15 @@ test.describe("cross-structure frame contract", () => {
       { kind: "queue", operation: "enqueue", input: "42" },
       { kind: "queue", operation: "dequeue", input: "" },
       { kind: "bst", operation: "traverse", input: "" },
+      { kind: "bst", operation: "insert", input: "12" },
+      { kind: "bst", operation: "delete", input: "8" },
+      { kind: "avl", operation: "insert", input: "1" },
+      { kind: "avl", operation: "delete", input: "10" },
+      { kind: "heap", operation: "insert", input: "0" },
+      { kind: "heap", operation: "extract", input: "" },
+      { kind: "graph", operation: "add-vertex", input: "" },
+      { kind: "graph", operation: "add-edge", input: "0 4 1" },
+      { kind: "graph", operation: "remove-vertex", input: "4" },
       { kind: "avl", operation: "search", input: "7" },
       { kind: "heap", operation: "sift-down", input: "" },
       { kind: "graph", operation: "bfs", input: "0" },
@@ -343,6 +371,19 @@ test.describe("cross-structure frame contract", () => {
     for (const { kind, operation, input } of cases) {
       const result = executeOperation(kind, models[kind], operation, input);
       expectSyncedFrames(result.frames);
+
+      const last = result.frames.at(-1)!;
+      const overview = initialFrames(kind, result.model)[0];
+      const nodes = (frame: StepFrame) => frame.nodes.map(({ id, label, position, shape, ghost, detail }) =>
+        ({ id, label, position, shape, ghost: Boolean(ghost), detail: kind === "avl" ? detail : undefined }),
+      );
+      const edges = (frame: StepFrame) => frame.edges.map(({ id, from, to, weight }) =>
+        ({ id, from, to, weight }),
+      );
+      const operationName = `${kind}:${operation}`;
+      expect(nodes(last), operationName).toEqual(nodes(overview));
+      expect(edges(last), operationName).toEqual(edges(overview));
+      if (kind === "heap") expect(last.array, operationName).toEqual(overview.array);
     }
   });
 });

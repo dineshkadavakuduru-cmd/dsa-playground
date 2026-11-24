@@ -111,14 +111,14 @@ export const STRUCTURES: Record<
   stack: {
     label: 'Stack',
     short: 'LIFO',
-    description: 'Last in, first out access through one open end.',
-    complexity: 'O(1) access',
+    description: 'Last in, first out. The interface exposes only the top and has no arbitrary index access.',
+    complexity: 'O(1) push, pop, and peek at top',
   },
   queue: {
     label: 'Queue',
     short: 'FIFO',
-    description: 'First in, first out flow through two endpoints.',
-    complexity: 'O(1) access',
+    description: 'First in, first out. The interface exposes only the ends and has no arbitrary index access.',
+    complexity: 'O(1) enqueue at rear, dequeue and peek at front',
   },
   bst: {
     label: 'Binary search tree',
@@ -474,7 +474,7 @@ export function initialFrames(kind: StructureKind, model: StructureModel): StepF
           'Stack / ready',
           'The top of the stack is the only end that accepts a push or pop.',
           'top <- n - 1',
-          'O(1)',
+          STRUCTURES.stack.complexity,
           stackNodes(values),
           [],
           { activeId: nodeId(values.length - 1), camera: 'default' },
@@ -489,7 +489,7 @@ export function initialFrames(kind: StructureKind, model: StructureModel): StepF
           'Queue / ready',
           'New values enter at rear; service begins at front.',
           'front -> 0    rear -> n - 1',
-          'O(1)',
+          STRUCTURES.queue.complexity,
           queueNodes(values),
           [],
           { activeId: nodeId(0), camera: 'default' },
@@ -1821,15 +1821,15 @@ function graphDijkstra(model: GraphModel, start: number, target: number): Operat
   };
   capture('Dijkstra / initialize', `Set distance zero at ${start} and infinity elsewhere.`, 'dist[source] <- 0', start, [start]);
   while (settled.size < model.vertices.length) {
-    let current = -1;
+    let current: number | undefined;
     let best = Number.POSITIVE_INFINITY;
-    model.vertices.forEach((id) => {
+    for (const id of model.vertices) {
       if (!settled.has(id) && distances[id] < best) {
         current = id;
         best = distances[id];
       }
-    });
-    if (current < 0 || best === Number.POSITIVE_INFINITY) break;
+    }
+    if (current === undefined) break;
     settled.add(current);
     capture('Dijkstra / settle', `${current} now has its final shortest distance ${best}.`, 'u <- extractMin()', current, [...settled]);
     (adjacency.get(current) ?? []).forEach(({ to: neighbor, edge }) => {

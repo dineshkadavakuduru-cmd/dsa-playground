@@ -59,7 +59,8 @@ test.describe("operation UI sync", () => {
     await expect(page.locator(".current-narration")).toContainText("not in the heap");
   });
 
-  test("graph add/remove vertex sync narration and vertex-label guidance", async ({ page }) => {
+  test("graph handles invalid and automatic IDs, disconnected vertices, and weighted paths", async ({ page }) => {
+    test.setTimeout(60_000);
     await page.goto("/graph");
     // Verify guidance beside the field is displayed before submission
     await expect(page.getByTestId("vertex-label-guidance")).toBeVisible();
@@ -67,16 +68,25 @@ test.describe("operation UI sync", () => {
     await expect(page.getByTestId("vertex-label-hint")).toBeVisible();
     await expect(page.getByTestId("vertex-label-hint")).toContainText("Labels must be a single integer or left blank for automatic assignment.");
 
-    // Submitting a letter produces an error and keeps state unchanged
-    await runOperation(page, "add-vertex", "abc");
+    await runOperation(page, "add-vertex", "2.5");
     await expect(page.locator(".current-narration")).toContainText("A vertex label must be a single integer");
     await expect(page.locator(".current-narration")).toContainText("unchanged");
 
     // Adding with blank / auto-assignment
     await runOperation(page, "add-vertex", "");
-    await expect(page.locator(".current-narration")).toContainText("allocated");
+    await expect(page.locator(".current-narration")).toContainText("Vertex 6 is allocated");
     await stepToLastFrame(page);
-    await expect(page.locator(".current-narration")).toContainText("joins the network");
+    await expect(page.locator(".current-narration")).toContainText("6 joins the network");
+
+    await runOperation(page, "bfs", "6");
+    await stepToLastFrame(page);
+    await expect(page.locator(".current-narration")).toContainText("disconnected");
+
+    await runOperation(page, "dijkstra", "0 4");
+    await stepToLastFrame(page);
+    await expect(page.locator(".current-narration p")).toContainText("shortest route to 4 has distance 6");
+    await expect(page.locator(".current-narration code")).toHaveText("reconstruct previous[]");
+    await expect(page.locator(".edge-label-active > span")).toHaveText(["w=1", "w=2", "w=3"]);
 
     // Adding with a valid explicit integer vertex
     await runOperation(page, "add-vertex", "7");

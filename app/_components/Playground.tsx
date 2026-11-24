@@ -201,6 +201,15 @@ export function Playground({ kind }: PlaygroundProps) {
     setStepIndex((current) => Math.min(frames.length - 1, current + 1));
   };
 
+  const togglePlayback = () => {
+    if (playing) {
+      setPlaying(false);
+      return;
+    }
+    if (frameIndex === frames.length - 1) setStepIndex(0);
+    setPlaying(true);
+  };
+
   return (
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
       <div className="border-b border-graphite bg-carbon/70">
@@ -212,7 +221,7 @@ export function Playground({ kind }: PlaygroundProps) {
               <span className="block font-mono text-[10px] tracking-[0.16em] text-ash">STATE VISUALIZATION LAB</span>
             </span>
           </Link>
-          <nav className="flex w-full items-center gap-1 overflow-x-auto md:w-auto" aria-label="Structures">
+          <nav className="flex w-full items-center gap-1 overflow-x-auto p-1 md:w-auto" aria-label="Structures">
             {(Object.keys(STRUCTURES) as StructureKind[]).map((item) => (
               <Link key={item} href={`/${item}`} data-testid={`nav-${item}`} className={`shrink-0 whitespace-nowrap rounded-lab px-3 py-2 text-[12px] transition-all ${item === kind ? "bg-accent font-medium text-void" : "text-fog hover:bg-obsidian hover:text-bone"}`}>
                 {STRUCTURES[item].short}
@@ -326,7 +335,7 @@ export function Playground({ kind }: PlaygroundProps) {
                 <input aria-label="Playback speed" type="range" min="0.5" max="2" step="0.1" value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="mt-3 h-1 w-full cursor-pointer accent-accent" />
                 <div className="mt-4 grid grid-cols-4 gap-2">
                   <ControlButton label="⟲" ariaLabel="Step back one frame" onClick={stepBack} disabled={stepIndex === 0} data-testid="step-back" />
-                  <ControlButton label={playing ? "Ⅱ" : "▶"} ariaLabel={playing ? "Pause playback" : "Play frames"} onClick={() => setPlaying((current) => !current)} data-testid="play-pause" />
+                  <ControlButton label={playing ? "Ⅱ" : "▶"} ariaLabel={playing ? "Pause playback" : "Play frames"} onClick={togglePlayback} disabled={frames.length < 2} data-testid="play-pause" />
                   <ControlButton label="⟋" ariaLabel="Step forward one frame" onClick={stepForward} disabled={stepIndex >= frames.length - 1} data-testid="step-forward" />
                   <ControlButton label="↺" ariaLabel="Restart playback from first frame" onClick={() => { setStepIndex(0); setPlaying(false); }} data-testid="reset-playback" />
                 </div>
@@ -344,7 +353,7 @@ export function Playground({ kind }: PlaygroundProps) {
                 <code className="mt-3 block font-mono text-[11px] leading-relaxed text-fog">{frame.pseudocode}</code>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {frames.slice(0, stepIndex + 1).slice(-4).map((item, index) => {
+                {frames.slice(0, stepIndex + 1).slice(-4).map((item) => {
                   const frameNumber = frames.indexOf(item) + 1;
                   return (
                     <button
@@ -353,16 +362,17 @@ export function Playground({ kind }: PlaygroundProps) {
                       onClick={() => { setPlaying(false); setStepIndex(frames.indexOf(item)); }}
                       data-testid={`step-${frameNumber}`}
                       aria-label={`Go to frame ${frameNumber}`}
-                      className={`rounded-[4px] border px-2 py-1.5 font-mono text-[10px] transition-all ${index === stepIndex ? "border-accent bg-accent/10 text-accent" : "border-graphite text-fog hover:border-mist hover:text-bone"}`}
+                      aria-current={frameNumber === frameIndex + 1 ? "step" : undefined}
+                      className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent"
                     >
                       {String(frameNumber).padStart(2, "0")}
                     </button>
                   );
                 })}
               </div>
-              <div className="complexity-readout mt-5 flex items-center justify-between border-t border-graphite pt-4">
+              <div className="complexity-readout mt-5 flex items-center justify-between gap-3 border-t border-graphite pt-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ash">Complexity</span>
-                <span className="font-mono text-[13px] text-accent">{frame.complexity}</span>
+                <span className="text-right font-mono text-[13px] text-accent">{frame.complexity}</span>
               </div>
             </section>
 
@@ -391,7 +401,7 @@ export function Playground({ kind }: PlaygroundProps) {
 
 function ControlButton({ label, ariaLabel, onClick, disabled = false, "data-testid": testId }: { label: string; ariaLabel: string; onClick: () => void; disabled?: boolean; "data-testid"?: string }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} aria-label={ariaLabel} title={ariaLabel} data-testid={testId} className="h-9 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35">
+    <button type="button" onClick={onClick} disabled={disabled} aria-label={ariaLabel} title={ariaLabel} data-testid={testId} className="h-11 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35">
       {label}
     </button>
   );

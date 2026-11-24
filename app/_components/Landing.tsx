@@ -94,9 +94,9 @@ export function Landing({ structures }: LandingProps) {
                   </div>
                   <h3 className="mt-12 text-2xl font-medium tracking-[-0.022em] text-bone">{item.label}</h3>
                   <p className="mt-3 min-h-[48px] text-[14px] leading-relaxed text-fog">{item.description}</p>
-                  <div className="mt-6 flex items-center justify-between border-t border-graphite pt-4">
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-graphite pt-4">
                     <span className="font-mono text-[10px] text-accent">{item.complexity}</span>
-                    <span className="font-mono text-[11px] text-mist transition-all group-hover:translate-x-1">ENTER →</span>
+                    <span className="shrink-0 font-mono text-[11px] text-mist transition-all group-hover:translate-x-1">ENTER →</span>
                   </div>
                 </Link>
               );

@@ -51,6 +51,11 @@ button:disabled {
   cursor: not-allowed;
 }
 
+:where(a, button, input, select):focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 2px;
+}
+
 ::selection {
   background: var(--color-acid);
   color: var(--color-void);
