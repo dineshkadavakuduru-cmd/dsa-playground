@@ -5,6 +5,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { lessonOutline, totalLessons, type Lesson, type Module } from "@/app/_lib/content";
 import { completionRatio } from "@/app/_lib/progress/store";
 import { useProgress } from "@/app/_lib/progress/useProgress";
+import { SearchTrigger } from "../SiteSearch";
+import { useLessonNavShortcuts } from "../ShortcutProvider";
 import { CodeTabs } from "./CodeTabs";
 import { LessonStage, type StageFrameInfo } from "./LessonStage";
 import { Practice } from "./Practice";
@@ -31,17 +33,25 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
   }, [lesson.id, visit]);
 
   const nextHref = next ? `/course/${next.module.id}/${next.lesson.id}` : undefined;
+  const prevHref = prev ? `/course/${prev.module.id}/${prev.lesson.id}` : undefined;
+
+  // `[` / `]` move between lessons from anywhere on the page (ShortcutProvider
+  // ignores form fields and modifier combos).
+  useLessonNavShortcuts({ prev: prevHref, next: nextHref });
 
   return (
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
       <header className="border-b border-graphite bg-carbon/70">
         <div className="mx-auto max-w-lab px-5 py-6 md:px-8">
-          <Link
-            href={`/course/${module.id}`}
-            className="font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone"
-          >
-            ← {module.title.toUpperCase()}
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href={`/course/${module.id}`}
+              className="font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone"
+            >
+              ← {module.title.toUpperCase()}
+            </Link>
+            <SearchTrigger />
+          </div>
           <h1 className="mt-3 text-3xl font-medium tracking-[-0.022em] text-bone md:text-4xl">{lesson.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-fog">
             <span>{lesson.minutes} min</span>
@@ -53,8 +63,29 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
       <div className="mx-auto grid max-w-lab grid-cols-1 gap-6 px-5 py-8 md:px-8 md:py-12 lg:grid-cols-[210px_minmax(0,1fr)_260px]">
         <aside className="flex flex-col gap-5 md:sticky md:top-6 md:self-start">
           <h2 className="sr-only">Lesson sections</h2>
-          <nav aria-label="Lesson sections">
-            <ol className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:gap-1 md:overflow-visible md:pb-0">
+          {/* Phone: a native disclosure keeps every section reachable without a
+              horizontal scroller (which was the old source of overflow). */}
+          <details className="rounded-panel border border-graphite bg-carbon md:hidden">
+            <summary className="cursor-pointer list-none px-4 py-3 font-mono text-[11px] tracking-[0.14em] text-mist">
+              LESSON SECTIONS
+            </summary>
+            <nav aria-label="Lesson sections">
+              <ol className="flex flex-col gap-1 border-t border-graphite p-2">
+                {outline.map((entry) => (
+                  <li key={entry.id}>
+                    <a
+                      href={`#${entry.id}`}
+                      className="block rounded-lab px-3 py-2 font-mono text-[11px] text-fog transition-colors hover:bg-obsidian hover:text-bone"
+                    >
+                      {entry.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </details>
+          <nav aria-label="Lesson sections" className="hidden md:block">
+            <ol className="flex flex-col gap-1">
               {outline.map((entry) => (
                 <li key={entry.id}>
                   <a

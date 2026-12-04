@@ -12,6 +12,7 @@
 
 ### Changed
 
+- **Landing first-load JS 191 kB → 113 kB.** anime.js, GSAP + ScrollTrigger, the R3F hero, and the progress store (`zod`) are now deferred out of the initial bundle (dynamic import / `next/dynamic`). Budgets and per-route numbers are recorded in `docs/PERF.md`.
 - **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.
 - **React 19 / @react-three/fiber v9 upgrade (removes the React-internals bridge).** Upgraded `react`/`react-dom` 18.2 → 19.3.1, `@react-three/fiber` 8.17.11 → 9.8.2, `@react-three/drei` 9.122 → 10.7.9, `three` 0.173 → 0.180. Since fiber v9 drops `react-reconciler` and targets React 19 natively, the hand-written `app/_lib/react-polyfill.ts` bridge (which mutated `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED`, `ReactCurrentActQueue`, `ReactDebugCurrentFrame`, etc.) was deleted along with its imports.
 - **Exact version pins** for the rendering stack: `react`, `react-dom`, `@react-three/fiber`, `@react-three/drei`, `three`, `@types/react`, `@types/react-dom`, and `@playwright/test`.
@@ -20,6 +21,9 @@
 
 ### Added
 
+- **Live landing hero (D1).** The landing's decorative card is replaced by a React Three Fiber scene that morphs a stack into a tree and then a graph on scroll (GSAP + ScrollTrigger), with a "Start course" CTA and a progress-aware "Continue". Reduced-motion renders a static frame.
+- **Roadmap motion and 3D lighting (D4).** `/course` gains a scroll-driven skill-path spine; the 3D stage gains an offline `Environment`/`Lightformer` IBL plus rim/key light so resting nodes read dimensionally (acid still means active).
+- **Cmd/Ctrl+K search** over lessons, modules, tags, and problem patterns, and **global keyboard transport** (Space play/pause, ←/→ step, `[`/`]` previous/next lesson).
 - **Course experience (M1 shell).** `/course` roadmap (locked / in-progress / done with an overall progress ring), module overview, and `/course/[module]/[lesson]` lessons: fixed-anatomy sections, an embedded guided R3F stage with predict checkpoints, line-synced C++/Java/Python code tabs, a 5-question quiz that records completion, and practice exercises (predict-next-frame / order-steps / fill-blank). Covered by `tests/course-lesson.spec.ts` (full lesson flow + persisted progress).
 - **Course content pipeline.** Typed `Course > Module > Lesson > Section` content under `/content`, validated by zod (`app/_lib/content/schema.ts`) with a loader (`app/_lib/content`) and a seed Foundations lesson. `GET /lab` lists every visualizer (ADR-0003, ADR-0007).
 - **Progress store.** Versioned, zod-validated `localStorage` progress with quarantine-and-reset on corruption, plus an SSR-safe `useProgress()` hook (`app/_lib/progress`, ADR-0005).

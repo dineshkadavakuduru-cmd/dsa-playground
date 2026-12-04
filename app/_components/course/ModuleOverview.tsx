@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import type { Module } from "@/app/_lib/content";
 import { isLessonComplete } from "@/app/_lib/progress/store";
 import { useProgress } from "@/app/_lib/progress/useProgress";
+import { SearchTrigger } from "../SiteSearch";
 import { ProgressRing } from "./ProgressRing";
 
 export function ModuleOverview({ module }: { module: Module }) {
@@ -18,9 +19,12 @@ export function ModuleOverview({ module }: { module: Module }) {
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
       <header className="border-b border-graphite bg-carbon/70">
         <div className="mx-auto max-w-lab px-5 py-6 md:px-8">
-          <Link href="/course" className="font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone">
-            ← COURSE ROADMAP
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link href="/course" className="font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone">
+              ← COURSE ROADMAP
+            </Link>
+            <SearchTrigger />
+          </div>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">

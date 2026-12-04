@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { SearchProvider } from "./_components/SiteSearch";
+import { ShortcutProvider } from "./_components/ShortcutProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -57,7 +59,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <noscript>
           <style>{`.landing-reveal{opacity:1 !important;transform:none !important;}`}</style>
         </noscript>
-        {children}
+        <ShortcutProvider>
+          <SearchProvider>{children}</SearchProvider>
+        </ShortcutProvider>
       </body>
     </html>
   );

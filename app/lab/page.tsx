@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SearchTrigger } from "@/app/_components/SiteSearch";
 import { STRUCTURES, type StructureKind } from "@/app/_lib/structures";
 
 export const metadata = {
@@ -10,7 +11,10 @@ export default function LabPage() {
   const ids = Object.keys(STRUCTURES) as StructureKind[];
   return (
     <main className="mx-auto max-w-lab px-6 py-12">
-      <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-fog">Lab</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-fog">Lab</p>
+        <SearchTrigger />
+      </div>
       <h1 className="mt-3 font-mono text-3xl font-semibold tracking-tight text-bone">
         Free-play visualizers
       </h1>

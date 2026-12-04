@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import anime from "animejs";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
+import { SearchTrigger } from "./SiteSearch";
+import { useTransportShortcuts } from "./ShortcutProvider";
 import {
   OPERATIONS,
   STRUCTURES,
@@ -210,6 +212,10 @@ export function Playground({ kind }: PlaygroundProps) {
     setPlaying(true);
   };
 
+  // Space / ← / → from anywhere on the lab route (ShortcutProvider handles the
+  // input/button guards) drive the same transport the on-screen controls use.
+  useTransportShortcuts({ toggle: togglePlayback, stepBack, stepForward });
+
   return (
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
       <div className="border-b border-graphite bg-carbon/70">
@@ -228,6 +234,7 @@ export function Playground({ kind }: PlaygroundProps) {
               </Link>
             ))}
           </nav>
+          <SearchTrigger className="shrink-0" />
         </div>
       </div>
 

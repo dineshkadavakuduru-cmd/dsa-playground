@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useTransportShortcuts } from "../ShortcutProvider";
 import { CanvasErrorBoundary } from "../CanvasErrorBoundary";
 import {
   STRUCTURES,
@@ -139,23 +140,11 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
     }
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    // Space activates a focused button natively; only handle it on the toolbar.
-    if (event.key === " ") {
-      if (event.target !== event.currentTarget) return;
-      event.preventDefault();
-      togglePlayback();
-      return;
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      stepBack();
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      stepForward();
-    }
-  };
+  // Global keyboard control (Space / ← / →) is owned by ShortcutProvider: the
+  // handler ignores form fields and interactive targets, so a focused button
+  // still activates with Space. The toolbar below stays focusable and keeps
+  // aria-keyshortcuts for discoverability.
+  useTransportShortcuts({ toggle: togglePlayback, stepBack, stepForward });
 
   if (!known || total === 0 || !frame) {
     return (
@@ -166,8 +155,8 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
   }
 
   return (
-    <div className="overflow-hidden rounded-panel border border-graphite bg-carbon shadow-hairline">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-graphite px-5 py-4">
+    <div className="rounded-panel border border-graphite bg-carbon shadow-hairline">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-panel border-b border-graphite px-5 py-4">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-fog">3D STAGE</div>
           <div className="mt-1 text-[13px] text-mist" data-testid="lesson-frame-counter">
@@ -192,8 +181,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
         aria-keyshortcuts="Space ArrowLeft ArrowRight"
         tabIndex={0}
         data-testid="lesson-stage-controls"
-        onKeyDown={onKeyDown}
-        className="flex flex-wrap items-center gap-3 border-t border-graphite bg-obsidian/60 px-5 py-4"
+        className="sticky top-0 z-20 flex flex-wrap items-center gap-3 rounded-b-panel border-t border-graphite bg-obsidian px-5 py-4"
       >
         <div className="flex items-center gap-2">
           <button

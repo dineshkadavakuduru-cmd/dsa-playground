@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Grid, Html, Line, OrbitControls } from "@react-three/drei";
+import { Environment, Grid, Html, Lightformer, Line, OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { CameraPreset, SceneEdge, SceneNode, StepFrame, StructureKind, Vec3 } from "../_lib/structures";
@@ -35,7 +35,7 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
       <Canvas
         className="h-full w-full"
         frameloop="always"
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: "high-performance" }}
         camera={{ position: [0, 2.2, 10.5], fov: 40 }}
         onCreated={({ gl }) => {
@@ -51,9 +51,22 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
         }}
       >
         <color attach="background" args={["#08090a"]} />
-        <ambientLight intensity={0.72} />
-        <directionalLight position={[5, 8, 6]} intensity={1.35} color="#ffffff" />
-        <pointLight position={[-4, 3, 4]} intensity={0.65} color="#e4f222" distance={12} />
+        {/* Dimensional rest nodes need three things: a little ambient so nothing
+            is pure black, a key + back/rim pair so box seams read, and an IBL so
+            metalness has something to reflect. The environment is built from
+            Lightformers instead of a preset HDR so the stage stays offline and
+            cheap (one 64px bake). Lights stay on the token palette; the acid
+            tint is deliberately not used here so the active-node color stays the
+            only source of green. */}
+        <ambientLight intensity={0.22} />
+        <hemisphereLight args={["#d0d6e0", "#161718", 0.4]} />
+        <directionalLight position={[5, 8, 6]} intensity={1.1} color="#ffffff" />
+        <directionalLight position={[-6, 3.5, -5]} intensity={0.55} color="#7c828b" />
+        <Environment resolution={64} frames={1} background={false}>
+          <Lightformer form="ring" intensity={1.3} color="#e5e5e6" position={[0, 5, -6]} scale={7} />
+          <Lightformer form="rect" intensity={0.5} color="#8a8f98" position={[-6, 1, 2]} scale={[5, 5, 1]} />
+          <Lightformer form="rect" intensity={0.6} color="#ffffff" position={[6, 2, 3]} scale={[4, 4, 1]} />
+        </Environment>
         <Grid
           infiniteGrid
           fadeDistance={24}
@@ -176,12 +189,26 @@ function SceneNode({ node }: { node: SceneNode }) {
       {node.shape === "box" ? (
         <mesh castShadow receiveShadow>
           <boxGeometry args={[1.18, 1.18, 1.18]} />
-          <meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={node.active ? 0.24 : 0} roughness={0.46} metalness={0.18} />
+          <meshStandardMaterial
+            color={color}
+            emissive={emissive}
+            emissiveIntensity={node.active ? 0.32 : 0}
+            roughness={0.56}
+            metalness={0.08}
+            envMapIntensity={0.7}
+          />
         </mesh>
       ) : (
         <mesh castShadow receiveShadow>
           <sphereGeometry args={[0.68, 40, 40]} />
-          <meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={node.active ? 0.24 : 0} roughness={0.34} metalness={0.22} />
+          <meshStandardMaterial
+            color={color}
+            emissive={emissive}
+            emissiveIntensity={node.active ? 0.32 : 0}
+            roughness={0.42}
+            metalness={0.12}
+            envMapIntensity={0.85}
+          />
         </mesh>
       )}
       <Html center distanceFactor={10} style={{ pointerEvents: "none" }}>
