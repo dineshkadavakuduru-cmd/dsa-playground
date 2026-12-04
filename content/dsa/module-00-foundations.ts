@@ -238,7 +238,7 @@ export const module00Foundations: Module = {
           title: "How the curves separate",
           explainer: "big-o-curve",
           caption:
-            "At small n the curves sit close together. As n grows, n² runs away from n, and n runs away from log n and 1.",
+            "At small n the curves sit close together. As n grows, n² runs away from n, and n runs away from log n and 1. The chart plots whole-number operation counts, so its O(log n) value is rounded up at inputs that are not powers of two.",
         },
       ],
       visualize: {
