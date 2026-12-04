@@ -1,0 +1,52 @@
+import { expect, test } from "@playwright/test";
+import { dsaCourse } from "../content/dsa";
+import { getOrderedLessons, lessonOutline, validateCourse } from "../app/_lib/content";
+import { Course as CourseSchema } from "../app/_lib/content/schema";
+import { VISUALIZERS } from "../app/_lib/visualizers/registry";
+
+test("the shipped course parses and is non-empty", () => {
+  const course = validateCourse();
+  expect(course.modules.length).toBeGreaterThan(0);
+  expect(getOrderedLessons().length).toBeGreaterThan(0);
+  expect(course.modules[0].lessons[0].quiz.questions).toHaveLength(5);
+});
+
+test("every stage section names a visualizer that exists in the registry", () => {
+  const ids = new Set(Object.keys(VISUALIZERS));
+  for (const { lesson } of getOrderedLessons()) {
+    expect(ids.has(lesson.visualize.visualizer)).toBe(true);
+  }
+});
+
+test("lesson outline keeps the fixed section order", () => {
+  const outline = lessonOutline(getOrderedLessons()[0].lesson);
+  const kinds = outline.map((entry) => entry.kind);
+  expect(kinds[0]).toBe("hook");
+  expect(kinds[kinds.length - 1]).toBe("recap");
+  expect(kinds.filter((kind) => kind === "quiz")).toHaveLength(1);
+  expect(kinds.filter((kind) => kind === "stage")).toHaveLength(1);
+});
+
+test("a lesson without exactly five quiz questions is rejected", () => {
+  const broken = structuredClone(dsaCourse);
+  broken.modules[0].lessons[0].quiz.questions.pop();
+  expect(CourseSchema.safeParse(broken).success).toBe(false);
+});
+
+test("a course with a duplicate lesson id is rejected", () => {
+  const dup = structuredClone(dsaCourse);
+  dup.modules[0].lessons.push(structuredClone(dup.modules[0].lessons[0]));
+  expect(CourseSchema.safeParse(dup).success).toBe(false);
+});
+
+test("a lesson whose moduleId disagrees with its module is rejected", () => {
+  const broken = structuredClone(dsaCourse);
+  broken.modules[0].lessons[0].moduleId = "somewhere-else";
+  expect(CourseSchema.safeParse(broken).success).toBe(false);
+});
+
+test("a problem section with fewer than three problems is rejected", () => {
+  const broken = structuredClone(dsaCourse);
+  broken.modules[0].lessons[0].problems.problems = broken.modules[0].lessons[0].problems.problems.slice(0, 2);
+  expect(CourseSchema.safeParse(broken).success).toBe(false);
+});
