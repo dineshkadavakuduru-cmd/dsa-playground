@@ -260,7 +260,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             type="button"
             onClick={() => goTo(position)}
             disabled={position > maxReachable}
-            aria-label={`Go to frame ${position + 1}`}
+            aria-label={`${String(position + 1).padStart(2, "0")} — go to frame ${position + 1}`}
             aria-current={position === frameIndex ? "step" : undefined}
             data-testid={`lesson-frame-${position + 1}`}
             className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-30 aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent"

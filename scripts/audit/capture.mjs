@@ -12,7 +12,9 @@ fs.mkdirSync(OUT, { recursive: true });
 
 const BASE = process.env.AUDIT_BASE || "http://localhost:3000";
 const LABEL = process.env.AUDIT_LABEL || "local";
-const ROUTES = ["/", "/stack", "/queue", "/bst", "/avl", "/heap", "/graph"];
+const ROUTES = (process.env.AUDIT_ROUTES
+  ? process.env.AUDIT_ROUTES.split(",").map((r) => r.trim()).filter(Boolean)
+  : ["/", "/stack", "/queue", "/bst", "/avl", "/heap", "/graph"]);
 const WIDTHS = [
   ["mobile", 375, 812],
   ["tablet", 768, 1024],
@@ -43,7 +45,8 @@ for (const route of ROUTES) {
       const nodeLabels = document.querySelectorAll(".node-label").length;
       return { overflow, canvasCount, nodeLabels, title: document.title };
     });
-    const shotName = `${LABEL}-${route === "/" ? "home" : route.slice(1)}-${name}.png`;
+    const slug = route === "/" ? "home" : route.replace(/^\/+|\/+$/g, "").replace(/[^a-z0-9]+/gi, "-");
+    const shotName = `${LABEL}-${slug}-${name}.png`;
     const shot = path.join(OUT, shotName);
     await page.screenshot({ path: shot, fullPage: true });
     entry.widths[name] = { ...metrics, screenshot: path.relative(ROOT, shot).replace(/\\/g, "/"), consoleErrors: [...consoleErrors] };

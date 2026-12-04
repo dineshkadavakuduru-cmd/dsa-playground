@@ -1,0 +1,361 @@
+{
+  "base": "http://localhost:3100",
+  "label": "design",
+  "generatedAt": "2026-12-04T09:16:33.007Z",
+  "routes": {
+    "/": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-home-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-home-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-home-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 4,
+        "domInteractive": 53,
+        "domComplete": 348,
+        "load": 348
+      },
+      "lcp": 280,
+      "resources": {
+        "count": 15,
+        "total": 239995,
+        "byType": {
+          "link": 8486,
+          "script": 135652,
+          "css": 89512,
+          "fetch": 6345
+        }
+      },
+      "axe": []
+    },
+    "/stack": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-stack-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-stack-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-stack-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 9,
+        "domInteractive": 424,
+        "domComplete": 679,
+        "load": 679
+      },
+      "lcp": 456,
+      "resources": {
+        "count": 23,
+        "total": 502025,
+        "byType": {
+          "link": 8486,
+          "script": 391007,
+          "css": 89512,
+          "fetch": 13020
+        }
+      },
+      "axe": []
+    },
+    "/heap": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-heap-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-heap-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-heap-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 6,
+        "domInteractive": 42,
+        "domComplete": 364,
+        "load": 364
+      },
+      "lcp": 244,
+      "resources": {
+        "count": 23,
+        "total": 502025,
+        "byType": {
+          "link": 8486,
+          "script": 391007,
+          "css": 89512,
+          "fetch": 13020
+        }
+      },
+      "axe": []
+    },
+    "/graph": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-graph-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-graph-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design-graph-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 6,
+        "domInteractive": 50,
+        "domComplete": 453,
+        "load": 453
+      },
+      "lcp": 392,
+      "resources": {
+        "count": 23,
+        "total": 502023,
+        "byType": {
+          "link": 8486,
+          "script": 391007,
+          "css": 89512,
+          "fetch": 13018
+        }
+      },
+      "axe": []
+    },
+    "/course": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Course — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Course — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Course — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 4,
+        "domInteractive": 180,
+        "domComplete": 420,
+        "load": 420
+      },
+      "lcp": 216,
+      "resources": {
+        "count": 16,
+        "total": 257218,
+        "byType": {
+          "link": 8486,
+          "script": 152435,
+          "css": 89512,
+          "fetch": 6785
+        }
+      },
+      "axe": []
+    },
+    "/course/foundations": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Foundations — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Foundations — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "Foundations — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 7,
+        "domInteractive": 47,
+        "domComplete": 583,
+        "load": 583
+      },
+      "lcp": 400,
+      "resources": {
+        "count": 16,
+        "total": 267787,
+        "byType": {
+          "link": 8486,
+          "script": 163224,
+          "css": 89512,
+          "fetch": 6565
+        }
+      },
+      "axe": []
+    },
+    "/course/foundations/what-is-a-data-structure": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 0,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-what-is-a-data-structure-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-what-is-a-data-structure-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design-course-foundations-what-is-a-data-structure-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 8,
+        "domInteractive": 987,
+        "domComplete": 1675,
+        "load": 1675
+      },
+      "lcp": 1052,
+      "resources": {
+        "count": 19,
+        "total": 519198,
+        "byType": {
+          "link": 8486,
+          "script": 416858,
+          "css": 89512,
+          "fetch": 4342
+        }
+      },
+      "axe": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 2,
+          "targets": [
+            "button[aria-label=\"Go to frame 1\"]",
+            "button[aria-label=\"Go to frame 2\"]"
+          ]
+        }
+      ]
+    }
+  }
+}

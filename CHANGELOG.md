@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- **WCAG AA text contrast.** Muted metadata `--color-ash` was 3.45:1 on the canvas; it is now `#7c828b` (≥ 4.5:1 on every dark surface). axe `color-contrast` violations drop to zero on `/`, every lab route, `/course`, and a lesson.
+- **Frame-dot accessible names.** Playback frame buttons showed a zero-padded number ("01") but announced "Go to frame 1", so the accessible name did not contain the visible text. The name now includes it, on both the lab stage and the lesson stage; axe `label-content-name-mismatch` drops to zero.
 - **Cross-stage legend leak (BST).** The "bf N — balance factor" legend entry is now rendered only on the AVL stage. It previously appeared on the BST stage too, even though BST frames never emit a balance factor.
 - **Rapid-click data loss.** Five RUN clicks dispatched in a single task previously collapsed to one operation: each handler read a stale `model` from its render closure, so later clicks overwrote earlier ones. The live model now lives in a ref updated synchronously, so every click commits. Verified by ablation — pre-fix code produced 6 heap cells for 5 inserts; post-fix produces 10.
 - **Mobile navigation.** The structure nav was `hidden md:flex`, so at 375px there was no way to switch structures. It now wraps to its own scrollable row and remains reachable.

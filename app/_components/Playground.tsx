@@ -361,7 +361,7 @@ export function Playground({ kind }: PlaygroundProps) {
                       type="button"
                       onClick={() => { setPlaying(false); setStepIndex(frames.indexOf(item)); }}
                       data-testid={`step-${frameNumber}`}
-                      aria-label={`Go to frame ${frameNumber}`}
+                      aria-label={`${String(frameNumber).padStart(2, "0")} — go to frame ${frameNumber}`}
                       aria-current={frameNumber === frameIndex + 1 ? "step" : undefined}
                       className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent"
                     >
