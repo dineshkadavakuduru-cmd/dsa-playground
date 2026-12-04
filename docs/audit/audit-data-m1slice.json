@@ -1,0 +1,105 @@
+{
+  "base": "http://localhost:3100",
+  "label": "m1slice",
+  "generatedAt": "2026-12-04T12:09:35.143Z",
+  "routes": {
+    "/course/foundations/big-o-notation": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "Big-O notation — DSA Playground",
+          "screenshot": "docs/audit/screenshots/m1slice-course-foundations-big-o-notation-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "Big-O notation — DSA Playground",
+          "screenshot": "docs/audit/screenshots/m1slice-course-foundations-big-o-notation-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "Big-O notation — DSA Playground",
+          "screenshot": "docs/audit/screenshots/m1slice-course-foundations-big-o-notation-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 10,
+        "domInteractive": 153,
+        "domComplete": 262,
+        "load": 262
+      },
+      "lcp": 172,
+      "resources": {
+        "count": 22,
+        "total": 552873,
+        "byType": {
+          "link": 8982,
+          "script": 447784,
+          "css": 89512,
+          "fetch": 6595
+        }
+      },
+      "axe": []
+    },
+    "/big-o": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 24,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/m1slice-big-o-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 24,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/m1slice-big-o-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 24,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/m1slice-big-o-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 12,
+        "domInteractive": 50,
+        "domComplete": 191,
+        "load": 191
+      },
+      "lcp": 140,
+      "resources": {
+        "count": 27,
+        "total": 533022,
+        "byType": {
+          "link": 8982,
+          "script": 418713,
+          "css": 89512,
+          "fetch": 15815
+        }
+      },
+      "axe": []
+    }
+  }
+}
