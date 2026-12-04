@@ -1,0 +1,661 @@
+{
+  "base": "http://localhost:3000",
+  "label": "local",
+  "generatedAt": "2026-12-04T07:36:26.408Z",
+  "routes": {
+    "/": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-home-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-home-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-home-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 134,
+        "domInteractive": 261,
+        "domComplete": 753,
+        "load": 753
+      },
+      "lcp": 284,
+      "resources": {
+        "count": 8,
+        "total": 2051224,
+        "byType": {
+          "link": 36281,
+          "script": 1925431,
+          "css": 89512
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 14,
+          "targets": [
+            ".gap-3.items-center.flex > div > .tracking-\\[0\\.16em\\].text-ash.text-\\[10px\\]",
+            ".bg-carbon.py-5.px-5:nth-child(1) > .mt-1.leading-relaxed.text-ash",
+            ".bg-carbon.py-5.px-5:nth-child(2) > .mt-1.leading-relaxed.text-ash"
+          ]
+        }
+      ]
+    },
+    "/stack": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-stack-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-stack-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-stack-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 228,
+        "domInteractive": 448,
+        "domComplete": 1032,
+        "load": 1032
+      },
+      "lcp": 472,
+      "resources": {
+        "count": 11,
+        "total": 4369799,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168,
+          "fetch": 3669
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/queue": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-queue-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-queue-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-queue-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 274,
+        "domInteractive": 455,
+        "domComplete": 1098,
+        "load": 1098
+      },
+      "lcp": 476,
+      "resources": {
+        "count": 11,
+        "total": 4369799,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168,
+          "fetch": 3669
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/bst": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-bst-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-bst-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-bst-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 176,
+        "domInteractive": 215,
+        "domComplete": 924,
+        "load": 924
+      },
+      "lcp": 372,
+      "resources": {
+        "count": 11,
+        "total": 4369799,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168,
+          "fetch": 3669
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/avl": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-avl-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-avl-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-avl-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 496,
+        "domInteractive": 700,
+        "domComplete": 1406,
+        "load": 1407
+      },
+      "lcp": 728,
+      "resources": {
+        "count": 11,
+        "total": 4369799,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168,
+          "fetch": 3669
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/heap": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-heap-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-heap-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-heap-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 266,
+        "domInteractive": 305,
+        "domComplete": 1162,
+        "load": 1162
+      },
+      "lcp": 484,
+      "resources": {
+        "count": 10,
+        "total": 4366130,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 17,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/graph": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-graph-mobile.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-graph-tablet.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/local-graph-desktop.png",
+          "consoleErrors": [
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+            "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+          ]
+        }
+      },
+      "consoleErrors": [
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.",
+        "Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition."
+      ],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 341,
+        "domInteractive": 380,
+        "domComplete": 1156,
+        "load": 1156
+      },
+      "lcp": 524,
+      "resources": {
+        "count": 10,
+        "total": 4366130,
+        "byType": {
+          "link": 36279,
+          "script": 4211683,
+          "css": 118168
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1.text-\\[13px\\].text-mist > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    }
+  }
+}
