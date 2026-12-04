@@ -40,6 +40,15 @@ export const module00Foundations: Module = {
         title: "See a structure keep its promise",
         visualizer: "stack",
         scenario: { op: "push", input: "7" },
+        predict: [
+          {
+            frame: 1,
+            prompt: "The stack held [7]. What is on top after the push completes?",
+            options: ["7", "12", "19", "It is empty"],
+            answer: 0,
+            explain: "push places the newest value at the top, so 7 becomes the new top and the previous top sits below it.",
+          },
+        ],
       },
       code: {
         kind: "code",
@@ -97,6 +106,20 @@ export const module00Foundations: Module = {
             options: ["2", "5", "7", "It is empty"],
             answer: 2,
             explain: "push adds the newest value at the top, so 7 becomes the new top.",
+          },
+          {
+            kind: "order-steps",
+            id: "order-push-steps",
+            prompt: "Put the push steps into the order the algorithm performs them.",
+            steps: ["S[S.top] <- x", "PUSH(S, x)", "S.top <- S.top + 1"],
+            answer: [1, 2, 0],
+          },
+          {
+            kind: "fill-blank",
+            id: "fill-top-increment",
+            prompt: "Complete the line that advances the top pointer before storing the value.",
+            code: "S.top <- S.top + ___",
+            answer: "1",
           },
         ],
       },

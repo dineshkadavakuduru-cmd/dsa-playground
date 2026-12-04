@@ -18,6 +18,7 @@
 
 ### Added
 
+- **Course experience (M1 shell).** `/course` roadmap (locked / in-progress / done with an overall progress ring), module overview, and `/course/[module]/[lesson]` lessons: fixed-anatomy sections, an embedded guided R3F stage with predict checkpoints, line-synced C++/Java/Python code tabs, a 5-question quiz that records completion, and practice exercises (predict-next-frame / order-steps / fill-blank). Covered by `tests/course-lesson.spec.ts` (full lesson flow + persisted progress).
 - **Course content pipeline.** Typed `Course > Module > Lesson > Section` content under `/content`, validated by zod (`app/_lib/content/schema.ts`) with a loader (`app/_lib/content`) and a seed Foundations lesson. `GET /lab` lists every visualizer (ADR-0003, ADR-0007).
 - **Progress store.** Versioned, zod-validated `localStorage` progress with quarantine-and-reset on corruption, plus an SSR-safe `useProgress()` hook (`app/_lib/progress`, ADR-0005).
 - **Lesson hooks.** Optional `StepFrame.lesson` (predict, checkpoint, highlightLines) layered via `withLesson()`, leaving engine frames unchanged.

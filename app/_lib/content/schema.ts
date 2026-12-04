@@ -41,6 +41,19 @@ export const StageSection = z.object({
   scenario: z
     .object({ op: z.string().min(1), input: z.string().default("") })
     .optional(),
+  // Optional in-stage prediction checkpoints. A matching frame index pauses
+  // playback and asks the learner before they can step past it.
+  predict: z
+    .array(
+      z.object({
+        frame: z.number().int().nonnegative(),
+        prompt: z.string().min(1),
+        options: z.array(z.string().min(1)).min(2),
+        answer: z.number().int().nonnegative(),
+        explain: z.string().min(1),
+      }),
+    )
+    .optional(),
 });
 
 export const CodeLanguage = z.enum(["cpp", "java", "python"]);
