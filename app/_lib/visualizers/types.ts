@@ -34,6 +34,15 @@ export interface SceneEdge {
 
 export type CameraPreset = 'default' | 'graph' | 'rotate-left' | 'rotate-right';
 
+// Optional, additive lesson affordances attached to a frame (ADR-0004 course
+// work). Frames produced by the engine omit this; lessons layer it on with
+// withLesson(). Existing frames remain valid.
+export interface LessonHooks {
+  predict?: { prompt: string; options: string[]; answer: number; explain: string };
+  checkpoint?: { id: string; label: string };
+  highlightLines?: { pseudocode?: number[]; code?: Partial<Record<'cpp' | 'java' | 'python', number[]>> };
+}
+
 export interface StepFrame {
   id: string;
   title: string;
@@ -47,6 +56,7 @@ export interface StepFrame {
   array?: string[];
   pathEdges?: string[];
   camera?: CameraPreset;
+  lesson?: LessonHooks;
 }
 
 export interface OperationDefinition {

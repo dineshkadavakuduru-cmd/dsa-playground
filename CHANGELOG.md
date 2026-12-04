@@ -18,6 +18,10 @@
 
 ### Added
 
+- **Course content pipeline.** Typed `Course > Module > Lesson > Section` content under `/content`, validated by zod (`app/_lib/content/schema.ts`) with a loader (`app/_lib/content`) and a seed Foundations lesson. `GET /lab` lists every visualizer (ADR-0003, ADR-0007).
+- **Progress store.** Versioned, zod-validated `localStorage` progress with quarantine-and-reset on corruption, plus an SSR-safe `useProgress()` hook (`app/_lib/progress`, ADR-0005).
+- **Lesson hooks.** Optional `StepFrame.lesson` (predict, checkpoint, highlightLines) layered via `withLesson()`, leaving engine frames unchanged.
+- **Runtime dependencies** `zod` and `gsap`, documented in ADR-0008.
 - **WebGL resilience in `StageCanvas`:** a one-shot WebGL capability probe with a "WEBGL UNAVAILABLE / STAGE OFFLINE" fallback, a `webglcontextlost` handler → "WEBGL CONTEXT LOST / STAGE OFFLINE", a "CALIBRATING STAGE" loader until the first frame is ready, device pixel ratio capped at `[1, 2]`, and explicit geometry/material disposal on stage unmount.
 - **Tests (56 total):**
   - `tests/edge-cases-logic.spec.ts` — empty, single-element, duplicate-value, `±MAX_INPUT_VALUE`, and max-size (200 stack pushes, 200-node heap, 100-node AVL, 60-vertex graph) matrices for all six structures.
