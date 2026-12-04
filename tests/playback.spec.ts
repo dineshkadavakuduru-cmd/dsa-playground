@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createInitialModel, executeOperation, initialFrames, type StepFrame } from "../app/_lib/structures";
+import { createInitialModel, executeOperation, initialFrames, type StepFrame } from "../app/_lib/visualizers/all";
 
 test.use({ reducedMotion: "reduce" });
 

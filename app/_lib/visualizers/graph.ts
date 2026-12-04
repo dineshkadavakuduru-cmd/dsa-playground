@@ -1,4 +1,4 @@
-import type { OperationDefinition, OperationResult, SceneEdge, SceneNode, StepFrame, Visualizer } from "./types";
+import type { OperationResult, SceneEdge, SceneNode, StepFrame, Visualizer } from "./types";
 import {
   heldFrame,
   makeFrame,
@@ -6,6 +6,9 @@ import {
   type GraphEdge,
   type GraphModel,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.graph;
 
 function edgeId(from: number, to: number): string {
   const [left, right] = from <= to ? [from, to] : [to, from];
@@ -354,64 +357,12 @@ function graphDijkstra(model: GraphModel, start: number, target: number): Operat
   return { model, frames };
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'add-vertex',
-    label: 'Add vertex',
-    description: 'Create a new vertex in the network. Labels must be a single integer or left blank for automatic assignment.',
-    inputLabel: 'Label',
-    placeholder: 'auto',
-  },
-  {
-    value: 'add-edge',
-    label: 'Add edge',
-    description: 'Connect two vertices with a weighted edge.',
-    inputLabel: 'from to weight',
-    placeholder: '0 1 4',
-  },
-  {
-    value: 'remove-vertex',
-    label: 'Remove vertex',
-    description: 'Delete a vertex and its incident edges.',
-    inputLabel: 'Vertex',
-    placeholder: '0',
-  },
-  {
-    value: 'remove-edge',
-    label: 'Remove edge',
-    description: 'Delete the edge between two vertices.',
-    inputLabel: 'from to',
-    placeholder: '0 1',
-  },
-  {
-    value: 'bfs',
-    label: 'BFS',
-    description: 'Explore outward level by level.',
-    inputLabel: 'Start',
-    placeholder: '0',
-  },
-  {
-    value: 'dfs',
-    label: 'DFS',
-    description: 'Explore as far as possible before backtracking.',
-    inputLabel: 'Start',
-    placeholder: '0',
-  },
-  {
-    value: 'dijkstra',
-    label: 'Dijkstra',
-    description: 'Settle shortest distances from a source.',
-    inputLabel: 'start target',
-    placeholder: '0 5',
-  },
-];
-
 export const graphVisualizer: Visualizer<GraphModel> = {
   id: 'graph',
-  label: 'Graph',
-  short: 'Network',
-  description: 'Vertices and weighted edges for traversal problems.',
-  complexity: 'O(V + E)',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     return {
       vertices: [0, 1, 2, 3, 4, 5],

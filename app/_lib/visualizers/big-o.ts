@@ -1,5 +1,8 @@
-import type { OperationDefinition, OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
+import type { OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
 import { makeFrame, type BigOModel } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST["big-o"];
 
 // Big-O growth visualizer. Every operation is read-only: the model is just the
 // current input size `n`, and the frames plot the same four formulas so a later
@@ -146,29 +149,12 @@ function doubleFrames(model: BigOModel): StepFrame[] {
   ];
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: "compare",
-    label: "Compare",
-    description: "Plot O(1), O(log n), O(n), and O(n^2) side by side.",
-    inputLabel: "Value",
-    placeholder: "no input needed",
-  },
-  {
-    value: "double",
-    label: "Double n",
-    description: "Show how doubling the input size changes the work for each function.",
-    inputLabel: "Value",
-    placeholder: "no input needed",
-  },
-];
-
 export const bigOVisualizer: Visualizer<BigOModel> = {
   id: "big-o",
-  label: "Big-O",
-  short: "Big-O",
-  description: "Compare how the work of an algorithm grows as the input size n increases.",
-  complexity: "O(1) < O(log n) < O(n) < O(n^2)",
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     return { n: 6 };
   },

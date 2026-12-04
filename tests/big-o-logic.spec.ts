@@ -4,7 +4,7 @@ import {
   executeOperation,
   initialFrames,
   type StepFrame,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 // Big-O visualizer logic. The reference implementation below is written
 // independently of the visualizer so a formula drift in app/_lib/visualizers/

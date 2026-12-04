@@ -6,9 +6,7 @@ import { useTransportShortcuts } from "../ShortcutProvider";
 import { CanvasErrorBoundary } from "../CanvasErrorBoundary";
 import {
   STRUCTURES,
-  createInitialModel,
-  executeOperation,
-  initialFrames,
+  loadVisualizer,
   type StepFrame,
   type StructureKind,
 } from "@/app/_lib/structures";
@@ -46,10 +44,25 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
   const kind = visualizer as StructureKind;
   const known = kind in STRUCTURES;
 
-  const frames = useMemo<StepFrame[]>(() => {
-    if (!known) return [];
-    const model = createInitialModel(kind);
-    return scenario ? executeOperation(kind, model, scenario.op, scenario.input).frames : initialFrames(kind, model);
+  const [frames, setFrames] = useState<StepFrame[]>([]);
+
+  // The visualizer chunk loads lazily, so the stage renders its unavailable
+  // placeholder until it resolves; predictions still gate on the frames that
+  // arrive.
+  useEffect(() => {
+    if (!known) {
+      setFrames([]);
+      return;
+    }
+    let cancelled = false;
+    void loadVisualizer(kind).then((loaded) => {
+      if (cancelled) return;
+      const model = loaded.initialModel();
+      setFrames(scenario ? loaded.run(model, scenario.op, scenario.input).frames : loaded.initialFrames(model));
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [kind, known, scenario]);
 
   const [index, setIndex] = useState(0);

@@ -8,7 +8,7 @@ import {
   type StepFrame,
   type StructureKind,
   type StructureModel,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 // T1 — Engine frame snapshot.
 //

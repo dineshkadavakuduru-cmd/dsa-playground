@@ -12,6 +12,7 @@
 
 ### Changed
 
+- **Visualizers are lazy-loaded per route.** Each visualizer is now its own dynamic-import chunk behind `loadVisualizer()`, with a pure-data `manifest.ts` for metadata. Lesson route 164 → 152 kB and `/[structure]` 136 → 125 kB. A bundle-budget check (`npm run check:budgets`, budgets in `docs/perf-budgets.json`) now fails CI when any route exceeds its budget.
 - **Playwright never reuses an existing dev server**, so an unrelated app on the same port can no longer cause false passes; the port is read from `PORT`.
 - **Landing first-load JS 191 kB → 113 kB.** anime.js, GSAP + ScrollTrigger, the R3F hero, and the progress store (`zod`) are now deferred out of the initial bundle (dynamic import / `next/dynamic`). Budgets and per-route numbers are recorded in `docs/PERF.md`.
 - **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.

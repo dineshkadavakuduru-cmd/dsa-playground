@@ -1,4 +1,4 @@
-import type { OperationDefinition, OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
+import type { OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
 import {
   heldFrame,
   makeFrame,
@@ -8,6 +8,9 @@ import {
   type ParsedInt,
   type StackModel,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.stack;
 
 function stackNodes(values: number[], activeIndex?: number): SceneNode[] {
   return values.map((value, index) => ({
@@ -60,36 +63,12 @@ function executeStack(model: StackModel, operation: string, rawInput?: string, r
   };
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'push',
-    label: 'Push',
-    description: 'Place a value on top of the stack.',
-    inputLabel: 'Value',
-    placeholder: '42',
-  },
-  {
-    value: 'pop',
-    label: 'Pop',
-    description: 'Remove the most recently added value.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'peek',
-    label: 'Peek',
-    description: 'Inspect the top value without removing it.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-];
-
 export const stackVisualizer: Visualizer<StackModel> = {
   id: 'stack',
-  label: 'Stack',
-  short: 'LIFO',
-  description: 'Last in, first out. The interface exposes only the top and has no arbitrary index access.',
-  complexity: 'O(1) push, pop, and peek at top',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     return { values: [12, 7, 19] };
   },

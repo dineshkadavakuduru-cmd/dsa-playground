@@ -1,4 +1,4 @@
-import type { OperationDefinition, OperationResult, StepFrame, Visualizer } from "./types";
+import type { OperationResult, StepFrame, Visualizer } from "./types";
 import {
   cloneTree,
   heldFrame,
@@ -11,6 +11,9 @@ import {
   type TreeModel,
   type TreeNode,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.bst;
 
 function executeBst(model: TreeModel, operation: string, rawInput?: string, randomize = false): OperationResult {
   if (operation === 'traverse') {
@@ -189,43 +192,12 @@ function deleteMinNode(node: TreeNode): TreeNode | undefined {
   return node;
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'insert',
-    label: 'Insert',
-    description: 'Compare, descend, and attach a new node.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'search',
-    label: 'Search',
-    description: 'Follow comparisons until the value is found.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'delete',
-    label: 'Delete',
-    description: 'Remove a node and reconnect its neighbors.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'traverse',
-    label: 'Traverse',
-    description: 'Walk the tree in-order; output must be sorted.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-];
-
 export const bstVisualizer: Visualizer<TreeModel> = {
   id: 'bst',
-  label: 'Binary search tree',
-  short: 'BST',
-  description: 'Ordered branching with comparisons guiding every move.',
-  complexity: 'O(h) average',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     let model: TreeModel = { nextId: 1 };
     [8, 3, 10, 1, 6, 14].forEach((value) => {

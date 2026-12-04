@@ -1,4 +1,4 @@
-import type { OperationDefinition, OperationResult, SceneEdge, SceneNode, StepFrame, Visualizer } from "./types";
+import type { OperationResult, SceneEdge, SceneNode, StepFrame, Visualizer } from "./types";
 import {
   heldFrame,
   isMinHeap,
@@ -9,6 +9,9 @@ import {
   type HeapModel,
   type ParsedInt,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.heap;
 
 export function heapify(values: number[]): number[] {
   const result = [...values];
@@ -268,57 +271,12 @@ function heapSiftDown(model: HeapModel): OperationResult {
   return { model: { values }, frames };
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'insert',
-    label: 'Insert',
-    description: 'Append, then sift the value upward (min-heap).',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'extract',
-    label: 'Extract min',
-    description: 'Remove the root minimum, then sift downward.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'peek',
-    label: 'Peek min',
-    description: 'Inspect the root minimum without removing it.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'delete',
-    label: 'Delete value',
-    description: 'Remove one occurrence of a value and repair.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'sift-up',
-    label: 'Sift up',
-    description: 'Repair the heap from the last array cell.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'sift-down',
-    label: 'Sift down',
-    description: 'Repair the heap from the root.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-];
-
 export const heapVisualizer: Visualizer<HeapModel> = {
   id: 'heap',
-  label: 'Heap',
-  short: 'Priority',
-  description: 'A min-heap: a complete tree where every parent holds a value no larger than its children.',
-  complexity: 'O(log n)',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     return { values: heapify([4, 10, 3, 1, 8]) };
   },

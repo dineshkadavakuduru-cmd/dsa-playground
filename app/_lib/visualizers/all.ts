@@ -1,0 +1,128 @@
+// TEST-ONLY synchronous engine facade.
+//
+// This module statically imports every visualizer, so it must never be imported
+// by anything under `app/`: app code uses the pure manifest plus the lazy
+// `loadVisualizer` in `registry.ts`. Tests keep the old synchronous API here so
+// their assertions stay byte-for-byte identical across the chunk split.
+import type {
+  OperationResult,
+  StepFrame,
+  StructureKind,
+  Visualizer,
+} from "./types";
+import type { GraphEdge, StructureModel, TreeModel } from "./shared";
+import { stackVisualizer } from "./stack";
+import { queueVisualizer } from "./queue";
+import { bstVisualizer, insertBstModel } from "./bst";
+import { avlVisualizer, insertAvlModel } from "./avl";
+import { heapVisualizer, heapify } from "./heap";
+import { graphVisualizer } from "./graph";
+import { bigOVisualizer } from "./big-o";
+
+export type {
+  StructureKind,
+  Shape,
+  Vec3,
+  SceneNode,
+  SceneEdge,
+  CameraPreset,
+  StepFrame,
+  OperationDefinition,
+  OperationResult,
+  Visualizer,
+} from "./types";
+
+export type {
+  TreeNode,
+  StackModel,
+  QueueModel,
+  TreeModel,
+  HeapModel,
+  GraphEdge,
+  GraphModel,
+  BigOModel,
+  StructureModel,
+  ParsedInt,
+} from "./shared";
+
+export {
+  MAX_INPUT_VALUE,
+  parseStrictInt,
+  isMinHeap,
+  isBstOrdered,
+  avlAudit,
+} from "./shared";
+
+export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
+  stack: stackVisualizer,
+  queue: queueVisualizer,
+  bst: bstVisualizer,
+  avl: avlVisualizer,
+  heap: heapVisualizer,
+  graph: graphVisualizer,
+  "big-o": bigOVisualizer,
+};
+
+export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
+  return VISUALIZERS[kind];
+}
+
+export function createInitialModel(kind: StructureKind): StructureModel {
+  return VISUALIZERS[kind].initialModel();
+}
+
+export function initialFrames(kind: StructureKind, model: StructureModel): StepFrame[] {
+  return VISUALIZERS[kind].initialFrames(model);
+}
+
+export function executeOperation(
+  kind: StructureKind,
+  model: StructureModel,
+  operation: string,
+  inputValue?: string,
+  randomize = false,
+): OperationResult {
+  return VISUALIZERS[kind].run(model, operation, inputValue as string, randomize);
+}
+
+export function randomizeModel(kind: StructureKind): StructureModel {
+  const pick = () => Math.floor(Math.random() * 89) + 10;
+  switch (kind) {
+    case "stack":
+      return { values: Array.from({ length: 4 }, pick) };
+    case "queue":
+      return { values: Array.from({ length: 5 }, pick) };
+    case "bst": {
+      let model: TreeModel = { nextId: 1 };
+      Array.from({ length: 6 }, pick).forEach((value) => {
+        model = insertBstModel(model, value).model as TreeModel;
+      });
+      return model;
+    }
+    case "avl": {
+      let model: TreeModel = { nextId: 1 };
+      Array.from({ length: 7 }, pick).forEach((value) => {
+        model = insertAvlModel(model, value).model as TreeModel;
+      });
+      return model;
+    }
+    case "heap":
+      return { values: heapify(Array.from({ length: 7 }, pick)) };
+    case "graph": {
+      const vertices = [0, 1, 2, 3, 4, 5];
+      const edges: GraphEdge[] = [];
+      for (let from = 0; from < vertices.length; from += 1) {
+        for (let to = from + 1; to < vertices.length; to += 1) {
+          if (Math.random() > 0.62) {
+            edges.push({ from, to, weight: Math.floor(Math.random() * 9) + 1 });
+          }
+        }
+      }
+      return { vertices, edges, nextId: vertices.length };
+    }
+    case "big-o":
+      // Keep the plotted point count small enough that the combined compare
+      // frame stays under the 40-node hard limit (4 * 8 = 32).
+      return { n: Math.floor(Math.random() * 5) + 4 };
+  }
+}

@@ -1,4 +1,4 @@
-import type { OperationDefinition, OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
+import type { OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
 import {
   heldFrame,
   makeFrame,
@@ -8,6 +8,9 @@ import {
   type ParsedInt,
   type QueueModel,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.queue;
 
 function queueNodes(values: number[], activeIndex?: number): SceneNode[] {
   const center = (values.length - 1) / 2;
@@ -60,36 +63,12 @@ function executeQueue(model: QueueModel, operation: string, rawInput?: string, r
   };
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'enqueue',
-    label: 'Enqueue',
-    description: 'Add a value to the rear of the queue.',
-    inputLabel: 'Value',
-    placeholder: '42',
-  },
-  {
-    value: 'dequeue',
-    label: 'Dequeue',
-    description: 'Remove the value at the front of the queue.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'peek',
-    label: 'Peek',
-    description: 'Inspect the front value without removing it.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-];
-
 export const queueVisualizer: Visualizer<QueueModel> = {
   id: 'queue',
-  label: 'Queue',
-  short: 'FIFO',
-  description: 'First in, first out. The interface exposes only the ends and has no arbitrary index access.',
-  complexity: 'O(1) enqueue at rear, dequeue and peek at front',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     return { values: [4, 8, 15] };
   },

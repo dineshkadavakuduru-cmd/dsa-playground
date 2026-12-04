@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { withLesson, withLessonAt } from "../app/_lib/lesson-hooks";
-import { createInitialModel, executeOperation } from "../app/_lib/structures";
+import { createInitialModel, executeOperation } from "../app/_lib/visualizers/all";
 
 test("withLesson adds hooks without mutating the source frame", () => {
   const { frames } = executeOperation("stack", createInitialModel("stack"), "push", "5");

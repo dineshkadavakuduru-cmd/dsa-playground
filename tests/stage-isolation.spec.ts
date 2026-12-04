@@ -4,7 +4,7 @@ import {
   executeOperation,
   initialFrames,
   type StructureKind,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 // Stage isolation at the frame layer. A prior bug leaked the AVL
 // "balance factor" legend onto the BST stage; these tests pin down which

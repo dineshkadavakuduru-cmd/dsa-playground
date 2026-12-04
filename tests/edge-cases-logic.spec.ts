@@ -11,7 +11,7 @@ import {
   type StackModel,
   type StepFrame,
   type TreeModel,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 // Edge-case matrix per structure: empty, single element, duplicate values,
 // max input value, and max-size collections. These are pure-logic checks, so

@@ -1,0 +1,286 @@
+import type { OperationDefinition, StructureKind } from "./types";
+
+// Pure data: labels, copy, and operation definitions for every visualizer.
+// This module must not import a visualizer module, so any route that only
+// needs the catalog (navigation, /lab, landing) never pulls visualizer code
+// into its bundle. Each visualizer reads its own meta from here so there is a
+// single source of truth and no drift.
+
+export interface VisualizerMeta {
+  label: string;
+  short: string;
+  description: string;
+  complexity: string;
+  operations: OperationDefinition[];
+}
+
+export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
+  stack: {
+    label: "Stack",
+    short: "LIFO",
+    description: "Last in, first out. The interface exposes only the top and has no arbitrary index access.",
+    complexity: "O(1) push, pop, and peek at top",
+    operations: [
+      {
+        value: "push",
+        label: "Push",
+        description: "Place a value on top of the stack.",
+        inputLabel: "Value",
+        placeholder: "42",
+      },
+      {
+        value: "pop",
+        label: "Pop",
+        description: "Remove the most recently added value.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "peek",
+        label: "Peek",
+        description: "Inspect the top value without removing it.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  queue: {
+    label: "Queue",
+    short: "FIFO",
+    description: "First in, first out. The interface exposes only the ends and has no arbitrary index access.",
+    complexity: "O(1) enqueue at rear, dequeue and peek at front",
+    operations: [
+      {
+        value: "enqueue",
+        label: "Enqueue",
+        description: "Add a value to the rear of the queue.",
+        inputLabel: "Value",
+        placeholder: "42",
+      },
+      {
+        value: "dequeue",
+        label: "Dequeue",
+        description: "Remove the value at the front of the queue.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "peek",
+        label: "Peek",
+        description: "Inspect the front value without removing it.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  bst: {
+    label: "Binary search tree",
+    short: "BST",
+    description: "Ordered branching with comparisons guiding every move.",
+    complexity: "O(h) average",
+    operations: [
+      {
+        value: "insert",
+        label: "Insert",
+        description: "Compare, descend, and attach a new node.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "search",
+        label: "Search",
+        description: "Follow comparisons until the value is found.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "delete",
+        label: "Delete",
+        description: "Remove a node and reconnect its neighbors.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "traverse",
+        label: "Traverse",
+        description: "Walk the tree in-order; output must be sorted.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  avl: {
+    label: "AVL tree",
+    short: "AVL",
+    description: "A self-balancing search tree with explicit rotations.",
+    complexity: "O(log n)",
+    operations: [
+      {
+        value: "insert",
+        label: "Insert",
+        description: "Insert, measure balance, and rotate when needed.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "search",
+        label: "Search",
+        description: "Follow comparisons; report balance along the path.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "delete",
+        label: "Delete",
+        description: "Remove a value and restore AVL balance.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "rotate-left",
+        label: "Rotate left",
+        description: "Pivot the root around its right child.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "rotate-right",
+        label: "Rotate right",
+        description: "Pivot the root around its left child.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  heap: {
+    label: "Heap",
+    short: "Priority",
+    description: "A min-heap: a complete tree where every parent holds a value no larger than its children.",
+    complexity: "O(log n)",
+    operations: [
+      {
+        value: "insert",
+        label: "Insert",
+        description: "Append, then sift the value upward (min-heap).",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "extract",
+        label: "Extract min",
+        description: "Remove the root minimum, then sift downward.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "peek",
+        label: "Peek min",
+        description: "Inspect the root minimum without removing it.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "delete",
+        label: "Delete value",
+        description: "Remove one occurrence of a value and repair.",
+        inputLabel: "Value",
+        placeholder: "12",
+      },
+      {
+        value: "sift-up",
+        label: "Sift up",
+        description: "Repair the heap from the last array cell.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "sift-down",
+        label: "Sift down",
+        description: "Repair the heap from the root.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  graph: {
+    label: "Graph",
+    short: "Network",
+    description: "Vertices and weighted edges for traversal problems.",
+    complexity: "O(V + E)",
+    operations: [
+      {
+        value: "add-vertex",
+        label: "Add vertex",
+        description: "Create a new vertex in the network. Labels must be a single integer or left blank for automatic assignment.",
+        inputLabel: "Label",
+        placeholder: "auto",
+      },
+      {
+        value: "add-edge",
+        label: "Add edge",
+        description: "Connect two vertices with a weighted edge.",
+        inputLabel: "from to weight",
+        placeholder: "0 1 4",
+      },
+      {
+        value: "remove-vertex",
+        label: "Remove vertex",
+        description: "Delete a vertex and its incident edges.",
+        inputLabel: "Vertex",
+        placeholder: "0",
+      },
+      {
+        value: "remove-edge",
+        label: "Remove edge",
+        description: "Delete the edge between two vertices.",
+        inputLabel: "from to",
+        placeholder: "0 1",
+      },
+      {
+        value: "bfs",
+        label: "BFS",
+        description: "Explore outward level by level.",
+        inputLabel: "Start",
+        placeholder: "0",
+      },
+      {
+        value: "dfs",
+        label: "DFS",
+        description: "Explore as far as possible before backtracking.",
+        inputLabel: "Start",
+        placeholder: "0",
+      },
+      {
+        value: "dijkstra",
+        label: "Dijkstra",
+        description: "Settle shortest distances from a source.",
+        inputLabel: "start target",
+        placeholder: "0 5",
+      },
+    ],
+  },
+  "big-o": {
+    label: "Big-O",
+    short: "Big-O",
+    description: "Compare how the work of an algorithm grows as the input size n increases.",
+    complexity: "O(1) < O(log n) < O(n) < O(n^2)",
+    operations: [
+      {
+        value: "compare",
+        label: "Compare",
+        description: "Plot O(1), O(log n), O(n), and O(n^2) side by side.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "double",
+        label: "Double n",
+        description: "Show how doubling the input size changes the work for each function.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+};
+
+export const VISUALIZER_IDS = Object.keys(MANIFEST) as StructureKind[];

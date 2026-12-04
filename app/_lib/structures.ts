@@ -8,6 +8,7 @@ export type {
   StepFrame,
   OperationDefinition,
   OperationResult,
+  Visualizer,
 } from "./visualizers/types";
 
 export type {
@@ -18,23 +19,13 @@ export type {
   HeapModel,
   GraphEdge,
   GraphModel,
+  BigOModel,
   StructureModel,
   ParsedInt,
 } from "./visualizers/shared";
 
-export {
-  MAX_INPUT_VALUE,
-  parseStrictInt,
-  isMinHeap,
-  isBstOrdered,
-  avlAudit,
-} from "./visualizers/shared";
+export type { VisualizerMeta } from "./visualizers/manifest";
 
-export {
-  STRUCTURES,
-  OPERATIONS,
-  createInitialModel,
-  randomizeModel,
-  initialFrames,
-  executeOperation,
-} from "./visualizers/registry";
+export { VISUALIZER_IDS } from "./visualizers/manifest";
+
+export { STRUCTURES, OPERATIONS, loadVisualizer } from "./visualizers/registry";

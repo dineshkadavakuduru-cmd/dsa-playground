@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test:logic": "playwright test --config playwright.logic.config.ts",
     "test:e2e": "playwright test",
-    "verify:snippets": "tsx scripts/verify-snippets.ts"
+    "verify:snippets": "tsx scripts/verify-snippets.ts",
+    "check:budgets": "node scripts/check-budgets.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

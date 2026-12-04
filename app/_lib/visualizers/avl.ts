@@ -1,4 +1,4 @@
-import type { CameraPreset, OperationDefinition, OperationResult, StepFrame, Visualizer } from "./types";
+import type { CameraPreset, OperationResult, StepFrame, Visualizer } from "./types";
 import {
   avlAudit,
   cloneTree,
@@ -14,6 +14,9 @@ import {
   type TreeModel,
   type TreeNode,
 } from "./shared";
+import { MANIFEST } from "./manifest";
+
+const { label, short, description, complexity, operations } = MANIFEST.avl;
 
 function executeAvl(model: TreeModel, operation: string, rawInput?: string, randomize = false): OperationResult {
   if (operation === 'rotate-left' || operation === 'rotate-right') return rotateAvlModel(model, operation);
@@ -294,50 +297,12 @@ function rotateRight(node: TreeNode): TreeNode {
   return pivot;
 }
 
-const operations: OperationDefinition[] = [
-  {
-    value: 'insert',
-    label: 'Insert',
-    description: 'Insert, measure balance, and rotate when needed.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'search',
-    label: 'Search',
-    description: 'Follow comparisons; report balance along the path.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'delete',
-    label: 'Delete',
-    description: 'Remove a value and restore AVL balance.',
-    inputLabel: 'Value',
-    placeholder: '12',
-  },
-  {
-    value: 'rotate-left',
-    label: 'Rotate left',
-    description: 'Pivot the root around its right child.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-  {
-    value: 'rotate-right',
-    label: 'Rotate right',
-    description: 'Pivot the root around its left child.',
-    inputLabel: 'Value',
-    placeholder: 'no input needed',
-  },
-];
-
 export const avlVisualizer: Visualizer<TreeModel> = {
   id: 'avl',
-  label: 'AVL tree',
-  short: 'AVL',
-  description: 'A self-balancing search tree with explicit rotations.',
-  complexity: 'O(log n)',
+  label,
+  short,
+  description,
+  complexity,
   initialModel() {
     let model: TreeModel = { nextId: 1 };
     [10, 5, 15, 3, 7, 12, 18].forEach((value) => {

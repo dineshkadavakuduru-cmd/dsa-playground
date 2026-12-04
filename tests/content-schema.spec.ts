@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { dsaCourse } from "../content/dsa";
 import { getOrderedLessons, lessonOutline, validateCourse } from "../app/_lib/content";
 import { Course as CourseSchema } from "../app/_lib/content/schema";
-import { VISUALIZERS } from "../app/_lib/visualizers/registry";
+import { VISUALIZER_IDS } from "../app/_lib/visualizers/manifest";
 
 test("the shipped course parses and is non-empty", () => {
   const course = validateCourse();
@@ -12,7 +12,7 @@ test("the shipped course parses and is non-empty", () => {
 });
 
 test("every stage section names a visualizer that exists in the registry", () => {
-  const ids = new Set(Object.keys(VISUALIZERS));
+  const ids = new Set<string>(VISUALIZER_IDS);
   for (const { lesson } of getOrderedLessons()) {
     expect(ids.has(lesson.visualize.visualizer)).toBe(true);
   }
