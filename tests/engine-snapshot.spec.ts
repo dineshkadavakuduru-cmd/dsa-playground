@@ -144,14 +144,22 @@ function serializeModel(model: StructureModel): string {
   return JSON.stringify(model);
 }
 
+type SerializedFrame = ReturnType<typeof serializeFrame>;
+
+type SnapshotEntry = {
+  initialModel: string;
+  initialFrames: SerializedFrame[];
+  steps: Array<{ op: string; input: string; model: string; frames: SerializedFrame[] }>;
+};
+
 function buildSnapshot() {
-  const out: Record<string, unknown> = {};
+  const out: Record<string, SnapshotEntry> = {};
   for (const kind of Object.keys(SCRIPTS) as StructureKind[]) {
     const start = createInitialModel(kind);
-    const entry: any = {
+    const entry: SnapshotEntry = {
       initialModel: serializeModel(start),
       initialFrames: initialFrames(kind, start).map(serializeFrame),
-      steps: [] as unknown[],
+      steps: [],
     };
     let model = start;
     for (const [op, input] of SCRIPTS[kind]) {
