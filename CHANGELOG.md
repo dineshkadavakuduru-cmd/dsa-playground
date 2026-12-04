@@ -10,6 +10,7 @@
 
 ### Changed
 
+- **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.
 - **React 19 / @react-three/fiber v9 upgrade (removes the React-internals bridge).** Upgraded `react`/`react-dom` 18.2 → 19.3.1, `@react-three/fiber` 8.17.11 → 9.8.2, `@react-three/drei` 9.122 → 10.7.9, `three` 0.173 → 0.180. Since fiber v9 drops `react-reconciler` and targets React 19 natively, the hand-written `app/_lib/react-polyfill.ts` bridge (which mutated `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED`, `ReactCurrentActQueue`, `ReactDebugCurrentFrame`, etc.) was deleted along with its imports.
 - **Exact version pins** for the rendering stack: `react`, `react-dom`, `@react-three/fiber`, `@react-three/drei`, `three`, `@types/react`, `@types/react-dom`, and `@playwright/test`.
 - **Build-time guard** `scripts/check-three-stack.mjs` runs on `prebuild` and fails loudly if React is not 19.x, fiber is not 9.x, or `react-reconciler` reappears without the bridge (i.e. if the conditions requiring the polyfill ever return).
