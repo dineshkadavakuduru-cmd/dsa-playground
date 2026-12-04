@@ -281,6 +281,57 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
       },
     ],
   },
+  array: {
+    label: "Array",
+    short: "Indexed",
+    description: "A row of indexed cells: any element is reachable directly by position, and patterns walk the row.",
+    complexity: "O(1) index access, O(n) linear scan",
+    operations: [
+      {
+        value: "access",
+        label: "Access",
+        description: "Walk from index 0 to the requested index and read its value.",
+        inputLabel: "Index",
+        placeholder: "3",
+      },
+      {
+        value: "append",
+        label: "Append",
+        description: "Add a value into a new cell at the end of the array.",
+        inputLabel: "Value",
+        placeholder: "8",
+      },
+      {
+        value: "two-pointers",
+        label: "Two pointers",
+        description: "Move a pointer from each end toward the middle until they meet.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+      {
+        value: "window",
+        label: "Sliding window",
+        description: "Slide a fixed window of size three across the array.",
+        inputLabel: "Value",
+        placeholder: "no input needed",
+      },
+    ],
+  },
+  "call-stack": {
+    label: "Call stack",
+    short: "Recursion",
+    description: "Recursive calls push a frame per pending call until a base case, then unwind with return values.",
+    complexity: "O(n) frames and O(n) time for factorial",
+    operations: [
+      {
+        value: "factorial",
+        label: "Factorial",
+        description: "Push frames from factorial(n) down to factorial(0), then unwind to n!.",
+        inputLabel: "n",
+        placeholder: "4",
+      },
+    ],
+  },
 };
 
 export const VISUALIZER_IDS = Object.keys(MANIFEST) as StructureKind[];

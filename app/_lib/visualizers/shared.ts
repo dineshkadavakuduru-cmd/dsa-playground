@@ -45,13 +45,24 @@ export interface BigOModel {
   n: number;
 }
 
+export interface ArrayModel {
+  values: number[];
+}
+
+export interface CallStackModel {
+  fn: 'factorial';
+  n: number;
+}
+
 export type StructureModel =
   | StackModel
   | QueueModel
   | TreeModel
   | HeapModel
   | GraphModel
-  | BigOModel;
+  | BigOModel
+  | ArrayModel
+  | CallStackModel;
 
 export const MAX_INPUT_VALUE = 100000;
 

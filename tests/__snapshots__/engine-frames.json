@@ -50868,5 +50868,2392 @@
         ]
       }
     ]
+  },
+  "array": {
+    "initialModel": "{\"values\":[5,2,9,4,7,1]}",
+    "initialFrames": [
+      {
+        "id": "array-overview",
+        "title": "Array / ready",
+        "narration": "Each cell holds one value at a fixed index, so any cell can be read directly by position.",
+        "pseudocode": "array[i] -> value",
+        "complexity": "O(1) index access, O(n) linear scan",
+        "camera": null,
+        "array": null,
+        "nodes": [
+          {
+            "id": "item-0",
+            "label": "5",
+            "detail": "0",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -5.5,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-1",
+            "label": "2",
+            "detail": "1",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.3,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-2",
+            "label": "9",
+            "detail": "2",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -1.1,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-3",
+            "label": "4",
+            "detail": "3",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 1.1,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-4",
+            "label": "7",
+            "detail": "4",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.3,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-5",
+            "label": "1",
+            "detail": "5",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 5.5,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "edges": []
+      }
+    ],
+    "steps": [
+      {
+        "op": "access",
+        "input": "4",
+        "model": "{\"values\":[5,2,9,4,7,1]}",
+        "frames": [
+          {
+            "id": "array-access-0",
+            "title": "Access / step 0",
+            "narration": "Walk from the start: index 0 holds 5, which is not the target 4 yet.",
+            "pseudocode": "i <- 0",
+            "complexity": "O(n) linear walk",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-access-1",
+            "title": "Access / step 1",
+            "narration": "Walk from the start: index 1 holds 2, which is not the target 4 yet.",
+            "pseudocode": "i <- 1",
+            "complexity": "O(n) linear walk",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-access-2",
+            "title": "Access / step 2",
+            "narration": "Walk from the start: index 2 holds 9, which is not the target 4 yet.",
+            "pseudocode": "i <- 2",
+            "complexity": "O(n) linear walk",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-access-3",
+            "title": "Access / step 3",
+            "narration": "Walk from the start: index 3 holds 4, which is not the target 4 yet.",
+            "pseudocode": "i <- 3",
+            "complexity": "O(n) linear walk",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-access-4",
+            "title": "Access / found [4]",
+            "narration": "Index 4 holds 7. A linear walk from the start took 5 steps.",
+            "pseudocode": "return array[4]",
+            "complexity": "O(n) linear walk",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      },
+      {
+        "op": "append",
+        "input": "8",
+        "model": "{\"values\":[5,2,9,4,7,1,8]}",
+        "frames": [
+          {
+            "id": "array-append-approach",
+            "title": "Append / approach",
+            "narration": "The array currently ends at index 5. A new cell is placed after it.",
+            "pseudocode": "n <- length(array)",
+            "complexity": "O(1) amortized",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 5.5,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-append-settle",
+            "title": "Append / settle",
+            "narration": "8 is written into the new last cell at index 6. Reading it later is a direct index access.",
+            "pseudocode": "array[6] <- 8",
+            "complexity": "O(1) amortized",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      },
+      {
+        "op": "two-pointers",
+        "input": "",
+        "model": "{\"values\":[5,2,9,4,7,1,8]}",
+        "frames": [
+          {
+            "id": "array-two-pointers-0",
+            "title": "Two pointers / step 0",
+            "narration": "Left points at index 0 (5) and right points at index 6 (8). Each pointer moves one step inward.",
+            "pseudocode": "left <- 0    right <- 6",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-two-pointers-1",
+            "title": "Two pointers / step 1",
+            "narration": "Left points at index 1 (2) and right points at index 5 (1). Each pointer moves one step inward.",
+            "pseudocode": "left <- 1    right <- 5",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-two-pointers-2",
+            "title": "Two pointers / step 2",
+            "narration": "Left points at index 2 (9) and right points at index 4 (7). Each pointer moves one step inward.",
+            "pseudocode": "left <- 2    right <- 4",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-two-pointers-3",
+            "title": "Two pointers / meet [3]",
+            "narration": "Both pointers meet at index 3, holding 4. Every cell has now been reached from one side.",
+            "pseudocode": "left == right == 3",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      },
+      {
+        "op": "window",
+        "input": "",
+        "model": "{\"values\":[5,2,9,4,7,1,8]}",
+        "frames": [
+          {
+            "id": "array-window-0",
+            "title": "Window / start 0",
+            "narration": "The window covers indices 0 to 2, whose values sum to 16. Sliding right drops index 0 and adds index 3.",
+            "pseudocode": "window <- [0, 3)",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-window-1",
+            "title": "Window / start 1",
+            "narration": "The window covers indices 1 to 3, whose values sum to 15. Sliding right drops index 1 and adds index 4.",
+            "pseudocode": "window <- [1, 4)",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-window-2",
+            "title": "Window / start 2",
+            "narration": "The window covers indices 2 to 4, whose values sum to 20. Sliding right drops index 2 and adds index 5.",
+            "pseudocode": "window <- [2, 5)",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-window-3",
+            "title": "Window / start 3",
+            "narration": "The window covers indices 3 to 5, whose values sum to 12. Sliding right drops index 3 and adds index 6.",
+            "pseudocode": "window <- [3, 6)",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "array-window-4",
+            "title": "Window / start 4",
+            "narration": "The window covers indices 4 to 6, whose values sum to 16. This is the final window position.",
+            "pseudocode": "window <- [4, 7)",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "5",
+                "detail": "0",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "2",
+                "detail": "1",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "9",
+                "detail": "2",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": -2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "3",
+                "shape": "box",
+                "active": false,
+                "visited": true,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "7",
+                "detail": "4",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.2,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-5",
+                "label": "1",
+                "detail": "5",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 4.4,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-6",
+                "label": "8",
+                "detail": "6",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 6.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      }
+    ]
+  },
+  "call-stack": {
+    "initialModel": "{\"fn\":\"factorial\",\"n\":5}",
+    "initialFrames": [
+      {
+        "id": "call-stack-overview",
+        "title": "Call stack / ready",
+        "narration": "Evaluating factorial(5) pushes one frame per pending call until it reaches the base case at factorial(0).",
+        "pseudocode": "push factorial(n) ... factorial(0)",
+        "complexity": "O(n) frames and O(n) time for factorial",
+        "camera": null,
+        "array": null,
+        "nodes": [
+          {
+            "id": "frame-5",
+            "label": "factorial(5)",
+            "detail": null,
+            "shape": "box",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "edges": []
+      }
+    ],
+    "steps": [
+      {
+        "op": "factorial",
+        "input": "4",
+        "model": "{\"fn\":\"factorial\",\"n\":4}",
+        "frames": [
+          {
+            "id": "call-stack-push-4",
+            "title": "factorial / push factorial(4)",
+            "narration": "Call factorial(4), pushing a frame that is now 1 level deep.",
+            "pseudocode": "push factorial(4)",
+            "complexity": "O(n) frames",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-push-3",
+            "title": "factorial / push factorial(3)",
+            "narration": "Call factorial(3), pushing a frame that is now 2 levels deep.",
+            "pseudocode": "push factorial(3)",
+            "complexity": "O(n) frames",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-push-2",
+            "title": "factorial / push factorial(2)",
+            "narration": "Call factorial(2), pushing a frame that is now 3 levels deep.",
+            "pseudocode": "push factorial(2)",
+            "complexity": "O(n) frames",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": null,
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-push-1",
+            "title": "factorial / push factorial(1)",
+            "narration": "Call factorial(1), pushing a frame that is now 4 levels deep.",
+            "pseudocode": "push factorial(1)",
+            "complexity": "O(n) frames",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-1",
+                "label": "factorial(1)",
+                "detail": null,
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -4.65,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-push-0",
+            "title": "factorial / push factorial(0)",
+            "narration": "Call factorial(0), pushing a frame that is now 5 levels deep.",
+            "pseudocode": "push factorial(0)",
+            "complexity": "O(n) frames",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-1",
+                "label": "factorial(1)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -4.65,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-0",
+                "label": "factorial(0)",
+                "detail": null,
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -6.2,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-base",
+            "title": "factorial / base case",
+            "narration": "factorial(0) is the base case and returns 1 without any further calls.",
+            "pseudocode": "if n == 0: return 1",
+            "complexity": "O(1)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-1",
+                "label": "factorial(1)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -4.65,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-0",
+                "label": "factorial(0)",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -6.2,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-return-1",
+            "title": "factorial / return factorial(1)",
+            "narration": "factorial(1) returns 1 and its frame pops, handing 1 back to factorial(2).",
+            "pseudocode": "return 1 to factorial(2)",
+            "complexity": "O(1)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-1",
+                "label": "factorial(1)",
+                "detail": "1",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -4.65,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-return-2",
+            "title": "factorial / return factorial(2)",
+            "narration": "factorial(2) returns 2 and its frame pops, handing 2 back to factorial(3).",
+            "pseudocode": "return 2 to factorial(3)",
+            "complexity": "O(n) unwind",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-2",
+                "label": "factorial(2)",
+                "detail": "2",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -3.1,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-return-3",
+            "title": "factorial / return factorial(3)",
+            "narration": "factorial(3) returns 6 and its frame pops, handing 6 back to factorial(4).",
+            "pseudocode": "return 6 to factorial(4)",
+            "complexity": "O(n) unwind",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": null,
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "frame-3",
+                "label": "factorial(3)",
+                "detail": "6",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": -1.55,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "call-stack-return-4",
+            "title": "factorial / return factorial(4)",
+            "narration": "factorial(4) returns 24, the final result of the whole call stack.",
+            "pseudocode": "return 24",
+            "complexity": "O(n) unwind",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "frame-4",
+                "label": "factorial(4)",
+                "detail": "24",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      }
+    ]
   }
 }

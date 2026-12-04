@@ -18,6 +18,8 @@ const ROUTES = [
   "/course/foundations/big-o-notation",
   "/stack",
   "/big-o",
+  "/array",
+  "/call-stack",
 ];
 
 const WIDTHS = [375, 768, 1440];

@@ -27,6 +27,10 @@ function importVisualizer(kind: StructureKind): Promise<Visualizer<StructureMode
       return import("./graph").then((module) => module.graphVisualizer);
     case "big-o":
       return import("./big-o").then((module) => module.bigOVisualizer);
+    case "array":
+      return import("./array").then((module) => module.arrayVisualizer);
+    case "call-stack":
+      return import("./call-stack").then((module) => module.callStackVisualizer);
   }
 }
 

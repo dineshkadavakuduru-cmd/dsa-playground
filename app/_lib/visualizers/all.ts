@@ -18,6 +18,8 @@ import { avlVisualizer, insertAvlModel } from "./avl";
 import { heapVisualizer, heapify } from "./heap";
 import { graphVisualizer } from "./graph";
 import { bigOVisualizer } from "./big-o";
+import { arrayVisualizer } from "./array";
+import { callStackVisualizer } from "./call-stack";
 
 export type {
   StructureKind,
@@ -41,6 +43,8 @@ export type {
   GraphEdge,
   GraphModel,
   BigOModel,
+  ArrayModel,
+  CallStackModel,
   StructureModel,
   ParsedInt,
 } from "./shared";
@@ -61,6 +65,8 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   heap: heapVisualizer,
   graph: graphVisualizer,
   "big-o": bigOVisualizer,
+  array: arrayVisualizer,
+  "call-stack": callStackVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -124,5 +130,9 @@ export function randomizeModel(kind: StructureKind): StructureModel {
       // Keep the plotted point count small enough that the combined compare
       // frame stays under the 40-node hard limit (4 * 8 = 32).
       return { n: Math.floor(Math.random() * 5) + 4 };
+    case "array":
+      return { values: Array.from({ length: 6 }, pick) };
+    case "call-stack":
+      return { fn: "factorial", n: Math.floor(Math.random() * 7) };
   }
 }

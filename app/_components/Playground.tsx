@@ -54,6 +54,9 @@ const OPERATION_DEFAULTS: Record<string, string> = {
   "graph:bfs": "0",
   "graph:dfs": "0",
   "graph:dijkstra": "0 5",
+  "array:access": "3",
+  "array:append": "8",
+  "call-stack:factorial": "4",
 };
 
 const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
@@ -70,6 +73,8 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "heap:sift-down",
   "big-o:compare",
   "big-o:double",
+  "array:two-pointers",
+  "array:window",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -491,7 +496,7 @@ function readScenario(initialModel: StructureModel): Scenario | null {
 
 function isStructureModel(kind: StructureKind, value: unknown): value is StructureModel {
   if (typeof value !== "object" || value === null) return false;
-  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown; n?: unknown };
+  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown; n?: unknown; fn?: unknown };
   switch (kind) {
     case "stack":
     case "queue":
@@ -512,6 +517,14 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
       );
     case "big-o":
       return Number.isSafeInteger(candidate.n) && (candidate.n as number) > 0;
+    case "array":
+      return Array.isArray(candidate.values) &&
+        (candidate.values as unknown[]).every((item) => typeof item === "number" && Number.isFinite(item));
+    case "call-stack":
+      return candidate.fn === "factorial" &&
+        Number.isSafeInteger(candidate.n) &&
+        (candidate.n as number) >= 0 &&
+        (candidate.n as number) <= 6;
   }
 }
 
@@ -584,5 +597,9 @@ function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureMod
     }
     case "big-o":
       return { n: Math.floor(Math.random() * 5) + 4 };
+    case "array":
+      return { values: Array.from({ length: 6 }, pick) };
+    case "call-stack":
+      return { fn: "factorial", n: Math.floor(Math.random() * 7) };
   }
 }

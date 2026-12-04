@@ -108,6 +108,13 @@ const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
     ["compare", ""],
     ["double", ""],
   ],
+  array: [
+    ["access", "4"],
+    ["append", "8"],
+    ["two-pointers", ""],
+    ["window", ""],
+  ],
+  "call-stack": [["factorial", "4"]],
 };
 
 function serializeFrame(frame: StepFrame) {
