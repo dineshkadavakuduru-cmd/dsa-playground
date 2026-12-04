@@ -39,7 +39,7 @@ function PredictExercise({ exercise }: { exercise: Extract<PracticeExercise, { k
               type="button"
               onClick={() => setChoice(index)}
               data-testid={`practice-${exercise.id}-opt-${index}`}
-              className={`rounded-lab border px-3 py-2 font-mono text-[12px] transition-all active:translate-y-px ${stateClass}`}
+              className={`rounded-lab border px-3 py-2 font-mono text-[12px] transition-all active:translate-y-px max-md:min-h-11 max-md:min-w-11 ${stateClass}`}
             >
               {option}
             </button>
@@ -90,7 +90,7 @@ function OrderExercise({ exercise }: { exercise: Extract<PracticeExercise, { kin
                 disabled={position === 0}
                 aria-label={`Move "${exercise.steps[stepIndex]}" up`}
                 data-testid={`practice-${exercise.id}-up-${position}`}
-                className="h-7 w-7 rounded-lab border border-graphite font-mono text-[11px] text-mist transition-colors hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="h-7 w-7 rounded-lab border border-graphite font-mono text-[11px] text-mist transition-colors hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
               >
                 ↑
               </button>
@@ -100,7 +100,7 @@ function OrderExercise({ exercise }: { exercise: Extract<PracticeExercise, { kin
                 disabled={position === order.length - 1}
                 aria-label={`Move "${exercise.steps[stepIndex]}" down`}
                 data-testid={`practice-${exercise.id}-down-${position}`}
-                className="h-7 w-7 rounded-lab border border-graphite font-mono text-[11px] text-mist transition-colors hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-35"
+                className="h-7 w-7 rounded-lab border border-graphite font-mono text-[11px] text-mist transition-colors hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
               >
                 ↓
               </button>
@@ -113,7 +113,7 @@ function OrderExercise({ exercise }: { exercise: Extract<PracticeExercise, { kin
           type="button"
           onClick={() => setChecked(true)}
           data-testid={`practice-${exercise.id}-check`}
-          className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px"
+          className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px max-md:min-h-11"
         >
           CHECK ORDER
         </button>
@@ -157,13 +157,13 @@ function FillBlankExercise({ exercise }: { exercise: Extract<PracticeExercise, {
             }}
             data-testid={`practice-${exercise.id}-input`}
             aria-label="Your answer"
-            className="h-9 w-40 rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors focus:border-mist"
+            className="h-9 w-40 rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors focus:border-mist max-md:min-h-11"
           />
         </label>
         <button
           type="submit"
           data-testid={`practice-${exercise.id}-check`}
-          className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px"
+          className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px max-md:min-h-11"
         >
           CHECK
         </button>

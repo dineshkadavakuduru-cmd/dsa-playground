@@ -71,7 +71,7 @@ export function Quiz({ lessonId, questions, nextHref, nextLabel }: QuizProps) {
                       onChange={() => setSelected((current) => ({ ...current, [question.id]: optionIndex }))}
                       disabled={answered}
                       data-testid={`quiz-${question.id}-opt-${optionIndex}`}
-                      className="h-4 w-4 shrink-0 accent-accent disabled:cursor-not-allowed"
+                      className="quiz-radio disabled:cursor-not-allowed"
                     />
                     <span>{option}</span>
                   </label>
@@ -84,7 +84,7 @@ export function Quiz({ lessonId, questions, nextHref, nextLabel }: QuizProps) {
                 onClick={() => setSubmitted((current) => ({ ...current, [question.id]: true }))}
                 disabled={choice === undefined || answered}
                 data-testid={`quiz-${question.id}-submit`}
-                className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35"
+                className="rounded-lab bg-accent px-3 py-2 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11"
               >
                 {answered ? "ANSWERED" : "CHECK ANSWER"}
               </button>
@@ -118,14 +118,14 @@ export function Quiz({ lessonId, questions, nextHref, nextLabel }: QuizProps) {
               <Link
                 href={nextHref}
                 data-testid="lesson-next"
-                className="rounded-lab bg-accent px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px"
+                className="inline-flex items-center rounded-lab bg-accent px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.06em] text-void transition-all hover:brightness-110 active:translate-y-px max-md:min-h-11"
               >
                 NEXT LESSON → {nextLabel ? nextLabel.toUpperCase() : ""}
               </Link>
             )}
             <Link
               href="/course"
-              className="rounded-lab border border-graphite px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px"
+              className="inline-flex items-center rounded-lab border border-graphite px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px max-md:min-h-11"
             >
               BACK TO ROADMAP
             </Link>

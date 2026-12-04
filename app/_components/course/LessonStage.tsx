@@ -203,7 +203,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             disabled={!canBack}
             aria-label="Step back one frame"
             data-testid="lesson-step-back"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35"
+            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
           >
             ←
           </button>
@@ -213,7 +213,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             disabled={total < 2}
             aria-label={playing ? "Pause playback" : "Play frames"}
             data-testid="lesson-play"
-            className="h-10 w-10 rounded-lab bg-accent font-mono text-[13px] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35"
+            className="h-10 w-10 rounded-lab bg-accent font-mono text-[13px] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
           >
             {playing ? "Ⅱ" : "▶"}
           </button>
@@ -223,7 +223,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             disabled={!canForward}
             aria-label="Step forward one frame"
             data-testid="lesson-step-forward"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35"
+            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
           >
             →
           </button>
@@ -233,7 +233,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             disabled={frameIndex === 0}
             aria-label="Restart playback from first frame"
             data-testid="lesson-restart"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35"
+            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
           >
             ↺
           </button>
@@ -248,7 +248,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             value={speed}
             onChange={(event) => setSpeed(Number(event.target.value))}
             aria-label="Playback speed"
-            className="h-1 w-full min-w-[120px] cursor-pointer accent-accent"
+            className="h-1 w-full min-w-[120px] cursor-pointer accent-accent max-md:min-h-11"
           />
           <span className="w-10 shrink-0 text-right font-mono text-[10px] text-fog">{speed.toFixed(1)}x</span>
         </label>
@@ -264,7 +264,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
             aria-label={`${String(position + 1).padStart(2, "0")} — go to frame ${position + 1}`}
             aria-current={position === frameIndex ? "step" : undefined}
             data-testid={`lesson-frame-${position + 1}`}
-            className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-30 aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent"
+            className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone disabled:cursor-not-allowed disabled:opacity-30 aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent max-md:min-h-11 max-md:min-w-11"
           >
             {String(position + 1).padStart(2, "0")}
           </button>
@@ -292,7 +292,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
                 type="button"
                 onClick={() => answerGate(gate, choice)}
                 data-testid={`lesson-predict-opt-${choice}`}
-                className={`rounded-lab border px-3 py-2 font-mono text-[12px] transition-all active:translate-y-px ${
+                className={`rounded-lab border px-3 py-2 font-mono text-[12px] transition-all active:translate-y-px max-md:min-h-11 max-md:min-w-11 ${
                   wrong[frameIndex] && choice !== gate.answer
                     ? "border-coral/60 text-coral"
                     : "border-graphite bg-obsidian text-mist hover:border-mist hover:text-bone"

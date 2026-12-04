@@ -269,7 +269,7 @@ export function SearchTrigger({ className = "" }: { className?: string }) {
       onClick={open}
       title="Search lessons (Ctrl K)"
       aria-keyshortcuts="Control+K Meta+K"
-      className={`flex items-center gap-2 rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone ${className}`}
+      className={`flex items-center gap-2 rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11 ${className}`}
     >
       SEARCH
     </button>

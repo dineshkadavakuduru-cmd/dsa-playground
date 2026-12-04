@@ -23,6 +23,7 @@
 
 ### Added
 
+- **Programmatic visual assertions.** `tests/visual-assertions.spec.ts` checks every lesson at 375/768/1440 for horizontal overflow, a non-blank canvas (pixel-variance), sticky-control overlap, ≥44px mobile tap targets, and clipped overlay text.
 - **Big-O visualizer and the first complete lesson.** A `big-o` visualizer (growth curves drawn as 3D points on the shared stage) plus a fully complete Module 0 lesson, "Big-O notation" — hook through recap, a 5-question quiz, three practice exercises, and line-synced C++/Java/Python code tabs. The frame generator has 9 tests against an independent reference implementation.
 - **Snippet verification gate.** `npm run verify:snippets` compiles and runs every C++/Java/Python snippet in the course content once (dev-only `tsx`, ADR-0009).
 - **Live landing hero (D1).** The landing's decorative card is replaced by a React Three Fiber scene that morphs a stack into a tree and then a graph on scroll (GSAP + ScrollTrigger), with a "Start course" CTA and a progress-aware "Continue". Reduced-motion renders a static frame.

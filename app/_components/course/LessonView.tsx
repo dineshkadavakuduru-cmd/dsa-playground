@@ -46,7 +46,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href={`/course/${module.id}`}
-              className="font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone"
+              className="inline-flex items-center font-mono text-[11px] tracking-[0.16em] text-fog transition-colors hover:text-bone max-md:min-h-11"
             >
               ← {module.title.toUpperCase()}
             </Link>
@@ -66,7 +66,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
           {/* Phone: a native disclosure keeps every section reachable without a
               horizontal scroller (which was the old source of overflow). */}
           <details className="rounded-panel border border-graphite bg-carbon md:hidden">
-            <summary className="cursor-pointer list-none px-4 py-3 font-mono text-[11px] tracking-[0.14em] text-mist">
+            <summary className="flex cursor-pointer list-none items-center px-4 py-3 font-mono text-[11px] tracking-[0.14em] text-mist max-md:min-h-11">
               LESSON SECTIONS
             </summary>
             <nav aria-label="Lesson sections">
@@ -75,7 +75,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
                   <li key={entry.id}>
                     <a
                       href={`#${entry.id}`}
-                      className="block rounded-lab px-3 py-2 font-mono text-[11px] text-fog transition-colors hover:bg-obsidian hover:text-bone"
+                      className="flex items-center rounded-lab px-3 py-2 font-mono text-[11px] text-fog transition-colors hover:bg-obsidian hover:text-bone max-md:min-h-11"
                     >
                       {entry.title}
                     </a>
@@ -258,7 +258,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
               {prev ? (
                 <Link
                   href={`/course/${prev.module.id}/${prev.lesson.id}`}
-                  className="rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone"
+                  className="inline-flex items-center rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11"
                 >
                   ← {prev.lesson.title.toUpperCase()}
                 </Link>
@@ -268,7 +268,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
               {next && (
                 <Link
                   href={`/course/${next.module.id}/${next.lesson.id}`}
-                  className="rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone"
+                  className="inline-flex items-center rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11"
                 >
                   {next.lesson.title.toUpperCase()} →
                 </Link>

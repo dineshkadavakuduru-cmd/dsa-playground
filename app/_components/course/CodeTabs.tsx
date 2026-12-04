@@ -58,7 +58,7 @@ export function CodeTabs({ pseudocode, languages, highlight, activeFrame }: Code
               tabIndex={selected ? 0 : -1}
               onClick={() => setTab(item.id)}
               onKeyDown={(event) => onTabKeyDown(event, item.id)}
-              className={`rounded-lab px-3 py-1.5 font-mono text-[11px] transition-all ${
+              className={`rounded-lab px-3 py-1.5 font-mono text-[11px] transition-all max-md:min-h-11 max-md:min-w-11 ${
                 selected ? "bg-accent text-void" : "text-fog hover:text-bone"
               }`}
             >
