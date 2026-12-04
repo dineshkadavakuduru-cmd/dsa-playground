@@ -56,13 +56,16 @@ export const module00Foundations: Module = {
         title: "The stack's core operation",
         pseudocode: ["PUSH(S, x)", "  S.top <- S.top + 1", "  S[S.top] <- x"],
         languages: {
-          cpp: "void push(std::vector<int>& s, int x) {\n  s.push_back(x);\n}",
-          java: "void push(Deque<Integer> s, int x) {\n  s.push(x);\n}",
-          python: "def push(stack, x):\n    stack.append(x)",
+          cpp:
+            "#include <iostream>\n#include <vector>\n\nvoid push(std::vector<int>& s, int x) {\n  s.push_back(x);\n}\n\nint main() {\n  std::vector<int> s;\n  push(s, 7);\n  std::cout << s.back() << '\\n';\n  return 0;\n}",
+          java:
+            "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n  static void push(Deque<Integer> s, int x) {\n    s.push(x);\n  }\n\n  public static void main(String[] args) {\n    Deque<Integer> s = new ArrayDeque<>();\n    push(s, 7);\n    System.out.println(s.peek());\n  }\n}",
+          python:
+            "def push(stack, x):\n    stack.append(x)\n\nstack = []\npush(stack, 7)\nprint(stack[-1])",
         },
         highlight: [
-          { frame: 0, pseudocode: [1], cpp: [1], java: [1], python: [1] },
-          { frame: 1, pseudocode: [2, 3], cpp: [2], java: [2], python: [2] },
+          { frame: 0, pseudocode: [1], cpp: [4], java: [5], python: [1] },
+          { frame: 1, pseudocode: [2, 3], cpp: [5], java: [6], python: [2] },
         ],
       },
       complexity: {
@@ -203,6 +206,237 @@ export const module00Foundations: Module = {
           "A data structure is a set of rules plus the operations it promises.",
           "A stack promises last-in-first-out access at O(1).",
           "Choose a structure for the operations you use most.",
+        ],
+      },
+    },
+    {
+      id: "big-o-notation",
+      moduleId: "foundations",
+      index: 1,
+      title: "Big-O notation",
+      minutes: 9,
+      hook:
+        "Two programs can both be correct and still be worlds apart: one finishes instantly and the other never does. Big-O is the vocabulary for that gap, and the gap only appears as the input grows.",
+      concept: [
+        {
+          kind: "prose",
+          id: "growth-not-seconds",
+          title: "Growth, not seconds",
+          body:
+            "We never measure an algorithm in seconds — that depends on the machine. We measure how the number of operations grows as the input size n grows. Big-O keeps only the fastest-growing term and drops the constants, because that term dominates once n is large.",
+        },
+        {
+          kind: "prose",
+          id: "drop-constants",
+          title: "Why constants disappear",
+          body:
+            "3n + 20 and 100n + 5000 are both O(n): for large n they grow at the same rate, and the constants stop mattering. Comparing rates this way is what lets us say 'this scales' without arguing about the hardware.",
+        },
+        {
+          kind: "explainer",
+          id: "big-o-curve",
+          title: "How the curves separate",
+          explainer: "big-o-curve",
+          caption:
+            "At small n the curves sit close together. As n grows, n² runs away from n, and n runs away from log n and 1.",
+        },
+      ],
+      visualize: {
+        kind: "stage",
+        id: "big-o-stage",
+        title: "Watch the curves separate",
+        visualizer: "big-o",
+        scenario: { op: "compare", input: "" },
+        predict: [
+          {
+            frame: 2,
+            prompt: "We are about to plot O(n²). At n = 6, how many operations does n² represent?",
+            options: ["6", "12", "36", "216"],
+            answer: 2,
+            explain: "n² is n multiplied by n: 6 × 6 = 36.",
+          },
+        ],
+      },
+      code: {
+        kind: "code",
+        id: "big-o-code",
+        title: "Counting the operations",
+        pseudocode: [
+          "COUNT-STEPS(n)",
+          "  linear <- 0",
+          "  quadratic <- 0",
+          "  for i <- 1 to n:",
+          "    linear <- linear + 1",
+          "  for i <- 1 to n:",
+          "    for j <- 1 to n:",
+          "      quadratic <- quadratic + 1",
+          "  return (linear, quadratic)",
+        ],
+        languages: {
+          cpp:
+            "#include <iostream>\n\nint main() {\n  int n = 6;\n  int linear = 0;\n  for (int i = 0; i < n; ++i) ++linear;\n  int quadratic = 0;\n  for (int i = 0; i < n; ++i)\n    for (int j = 0; j < n; ++j) ++quadratic;\n  std::cout << linear << ' ' << quadratic << '\\n';\n  return 0;\n}",
+          java:
+            "public class Main {\n  public static void main(String[] args) {\n    int n = 6;\n    int linear = 0;\n    for (int i = 0; i < n; i++) linear++;\n    int quadratic = 0;\n    for (int i = 0; i < n; i++)\n      for (int j = 0; j < n; j++) quadratic++;\n    System.out.println(linear + \" \" + quadratic);\n  }\n}",
+          python:
+            "n = 6\nlinear = 0\nfor _ in range(n):\n    linear += 1\nquadratic = 0\nfor _ in range(n):\n    for _ in range(n):\n        quadratic += 1\nprint(linear, quadratic)",
+        },
+        highlight: [
+          { frame: 2, pseudocode: [4, 5], cpp: [6], java: [5], python: [3, 4] },
+          { frame: 3, pseudocode: [6, 7, 8], cpp: [8, 9], java: [7, 8], python: [6, 8] },
+        ],
+      },
+      complexity: {
+        kind: "complexity",
+        id: "big-o-complexity",
+        title: "The four rates, justified",
+        lines: [
+          {
+            label: "O(1)",
+            value: "constant",
+            justification: "The work does not depend on n at all — it is the same for one element or a million.",
+          },
+          {
+            label: "O(log n)",
+            value: "logarithmic",
+            justification: "Each step discards half of what remains, so the number of steps is how many times you can halve n.",
+          },
+          {
+            label: "O(n)",
+            value: "linear",
+            justification: "One pass over the input: double n and the work doubles with it.",
+          },
+          {
+            label: "O(n²)",
+            value: "quadratic",
+            justification: "A loop inside a loop touches every ordered pair, so the work is n × n.",
+          },
+        ],
+      },
+      pitfalls: {
+        kind: "pitfalls",
+        id: "big-o-pitfalls",
+        title: "Pitfalls and edge cases",
+        items: [
+          "Big-O ignores constants and lower-order terms, so 100n + 5000 is still O(n).",
+          "O(1) does not mean 'fast' — it means the work does not grow with n.",
+          "Best, average and worst case are different Big-O claims; an average-case O(n) search can be O(n) worst case.",
+          "Big-O describes the trend, not one run: on a tiny n, an O(n²) algorithm can beat an O(n log n) one.",
+        ],
+      },
+      practice: {
+        kind: "practice",
+        id: "big-o-practice",
+        title: "Practice",
+        exercises: [
+          {
+            kind: "predict-next-frame",
+            id: "predict-flat-curve",
+            prompt: "On the growth chart, which curve stays flat as n increases?",
+            options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+            answer: 0,
+            explain: "O(1) does the same amount of work for every n, so its value never rises.",
+          },
+          {
+            kind: "order-steps",
+            id: "order-growth-rates",
+            prompt: "Put the growth rates in order from slowest-growing to fastest-growing.",
+            steps: ["O(n²)", "O(1)", "O(n)", "O(log n)"],
+            answer: [1, 3, 2, 0],
+          },
+          {
+            kind: "fill-blank",
+            id: "fill-drop-constants",
+            prompt: "Big-O drops constant factors, so 3n + 20 is O(___).",
+            code: "3n + 20 = O(___)",
+            answer: "n",
+          },
+        ],
+      },
+      quiz: {
+        kind: "quiz",
+        id: "big-o-quiz",
+        title: "Quiz",
+        questions: [
+          {
+            id: "q1",
+            prompt: "What does Big-O describe?",
+            options: [
+              "Exact seconds on your machine",
+              "How work grows as the input size grows",
+              "The number of lines of code",
+              "Memory usage only",
+            ],
+            answer: 1,
+            explain: "Big-O captures the growth rate of work as n grows, independent of the machine.",
+          },
+          {
+            id: "q2",
+            prompt: "As n becomes large, which of these grows slowest?",
+            options: ["O(n²)", "O(n)", "O(log n)", "O(2ⁿ)"],
+            answer: 2,
+            explain: "log n grows more slowly than n or n²; 2ⁿ grows far faster than all of them.",
+          },
+          {
+            id: "q3",
+            prompt: "Simplify 3n² + 100n + 7 with Big-O.",
+            options: ["O(n)", "O(n²)", "O(n³)", "O(100)"],
+            answer: 1,
+            explain: "Keep the fastest-growing term and drop constants: 3n² dominates, so it is O(n²).",
+          },
+          {
+            id: "q4",
+            prompt: "Doubling n roughly doubles the work for which curve?",
+            options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+            answer: 2,
+            explain: "Linear work is proportional to n, so doubling n doubles the work.",
+          },
+          {
+            id: "q5",
+            prompt: "Which statement about O(1) is true?",
+            options: [
+              "It is always the fastest possible algorithm",
+              "The work does not grow with n",
+              "It performs exactly one operation",
+              "It uses constant memory",
+            ],
+            answer: 1,
+            explain: "O(1) means the work is independent of n — not that it is one operation or the fastest possible.",
+          },
+        ],
+      },
+      problems: {
+        kind: "problems",
+        id: "big-o-problems",
+        title: "Problems",
+        problems: [
+          {
+            title: "Contains Duplicate",
+            url: "https://leetcode.com/problems/contains-duplicate/",
+            difficulty: "easy",
+            pattern: "hashing vs O(n²) scan",
+          },
+          {
+            title: "Two Sum",
+            url: "https://leetcode.com/problems/two-sum/",
+            difficulty: "easy",
+            pattern: "trade space for time",
+          },
+          {
+            title: "Move Zeroes",
+            url: "https://leetcode.com/problems/move-zeroes/",
+            difficulty: "easy",
+            pattern: "single linear pass",
+          },
+        ],
+      },
+      recap: {
+        kind: "recap",
+        id: "big-o-recap",
+        title: "Recap",
+        points: [
+          "Big-O describes how work grows with n, not how many seconds it takes.",
+          "Drop constants and lower-order terms: 3n² + 100n is O(n²).",
+          "O(1) < O(log n) < O(n) < O(n²) in growth; the gap widens as n grows.",
         ],
       },
     },

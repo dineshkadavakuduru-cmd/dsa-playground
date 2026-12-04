@@ -12,6 +12,7 @@
 
 ### Changed
 
+- **Playwright never reuses an existing dev server**, so an unrelated app on the same port can no longer cause false passes; the port is read from `PORT`.
 - **Landing first-load JS 191 kB → 113 kB.** anime.js, GSAP + ScrollTrigger, the R3F hero, and the progress store (`zod`) are now deferred out of the initial bundle (dynamic import / `next/dynamic`). Budgets and per-route numbers are recorded in `docs/PERF.md`.
 - **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.
 - **React 19 / @react-three/fiber v9 upgrade (removes the React-internals bridge).** Upgraded `react`/`react-dom` 18.2 → 19.3.1, `@react-three/fiber` 8.17.11 → 9.8.2, `@react-three/drei` 9.122 → 10.7.9, `three` 0.173 → 0.180. Since fiber v9 drops `react-reconciler` and targets React 19 natively, the hand-written `app/_lib/react-polyfill.ts` bridge (which mutated `__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED`, `ReactCurrentActQueue`, `ReactDebugCurrentFrame`, etc.) was deleted along with its imports.
@@ -21,6 +22,8 @@
 
 ### Added
 
+- **Big-O visualizer and the first complete lesson.** A `big-o` visualizer (growth curves drawn as 3D points on the shared stage) plus a fully complete Module 0 lesson, "Big-O notation" — hook through recap, a 5-question quiz, three practice exercises, and line-synced C++/Java/Python code tabs. The frame generator has 9 tests against an independent reference implementation.
+- **Snippet verification gate.** `npm run verify:snippets` compiles and runs every C++/Java/Python snippet in the course content once (dev-only `tsx`, ADR-0009).
 - **Live landing hero (D1).** The landing's decorative card is replaced by a React Three Fiber scene that morphs a stack into a tree and then a graph on scroll (GSAP + ScrollTrigger), with a "Start course" CTA and a progress-aware "Continue". Reduced-motion renders a static frame.
 - **Roadmap motion and 3D lighting (D4).** `/course` gains a scroll-driven skill-path spine; the 3D stage gains an offline `Environment`/`Lightformer` IBL plus rim/key light so resting nodes read dimensionally (acid still means active).
 - **Cmd/Ctrl+K search** over lessons, modules, tags, and problem patterns, and **global keyboard transport** (Space play/pause, ←/→ step, `[`/`]` previous/next lesson).

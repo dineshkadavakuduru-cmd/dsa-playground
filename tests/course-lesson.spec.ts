@@ -50,9 +50,13 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
   // Completion state appears.
   await expect(page.getByTestId("lesson-complete")).toBeVisible();
 
-  // Progress persists across reload and the roadmap reflects completion.
+  // Progress persists across reload. Module 0 has more than one lesson, so
+  // completing one lesson leaves the module "in-progress"; the lesson itself
+  // is recorded as done.
   await page.goto("/course");
-  await expect(page.getByTestId(`module-node-${MODULE_ID}`)).toHaveAttribute("data-status", "complete");
+  await expect(page.getByTestId(`module-node-${MODULE_ID}`)).toHaveAttribute("data-status", "in-progress");
+  await page.getByTestId(`module-node-${MODULE_ID}`).click();
+  await expect(page.getByTestId(`lesson-${LESSON_ID}-done`)).toBeVisible();
 });
 
 test("practice exercises grade one of each kind", async ({ page }) => {

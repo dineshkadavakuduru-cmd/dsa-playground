@@ -15,7 +15,9 @@ const ROUTES = [
   "/",
   "/course",
   "/course/foundations/what-is-a-data-structure",
+  "/course/foundations/big-o-notation",
   "/stack",
+  "/big-o",
 ];
 
 const WIDTHS = [375, 768, 1440];
