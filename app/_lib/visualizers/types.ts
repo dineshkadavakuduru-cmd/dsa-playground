@@ -1,6 +1,6 @@
 import type { StructureModel } from "./shared";
 
-export type StructureKind = 'stack' | 'queue' | 'bst' | 'avl' | 'heap' | 'graph';
+export type StructureKind = 'stack' | 'queue' | 'bst' | 'avl' | 'heap' | 'graph' | 'big-o';
 
 export type Shape = 'box' | 'sphere';
 

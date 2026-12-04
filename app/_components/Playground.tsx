@@ -69,6 +69,8 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "heap:peek",
   "heap:sift-up",
   "heap:sift-down",
+  "big-o:compare",
+  "big-o:double",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -466,7 +468,7 @@ function readScenario(): Scenario | null {
 
 function isStructureModel(kind: StructureKind, value: unknown): value is StructureModel {
   if (typeof value !== "object" || value === null) return false;
-  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown };
+  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown; n?: unknown };
   switch (kind) {
     case "stack":
     case "queue":
@@ -485,6 +487,8 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
           Number.isSafeInteger((item as { to?: unknown }).to) &&
           Number.isSafeInteger((item as { weight?: unknown }).weight))
       );
+    case "big-o":
+      return Number.isSafeInteger(candidate.n) && (candidate.n as number) > 0;
   }
 }
 

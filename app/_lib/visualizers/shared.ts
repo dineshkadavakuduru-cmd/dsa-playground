@@ -41,12 +41,17 @@ export interface GraphModel {
   nextId: number;
 }
 
+export interface BigOModel {
+  n: number;
+}
+
 export type StructureModel =
   | StackModel
   | QueueModel
   | TreeModel
   | HeapModel
-  | GraphModel;
+  | GraphModel
+  | BigOModel;
 
 export const MAX_INPUT_VALUE = 100000;
 

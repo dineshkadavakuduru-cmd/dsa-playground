@@ -8,6 +8,7 @@ export default defineConfig({
     "**/structures-logic.spec.ts",
     "**/edge-cases-logic.spec.ts",
     "**/stage-isolation.spec.ts",
+    "**/big-o-logic.spec.ts",
     "**/engine-snapshot.spec.ts",
     "**/content-schema.spec.ts",
     "**/progress-store.spec.ts",

@@ -12,6 +12,7 @@ import { bstVisualizer, insertBstModel } from "./bst";
 import { avlVisualizer, insertAvlModel } from "./avl";
 import { heapVisualizer, heapify } from "./heap";
 import { graphVisualizer } from "./graph";
+import { bigOVisualizer } from "./big-o";
 
 export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   stack: stackVisualizer,
@@ -20,6 +21,7 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   avl: avlVisualizer,
   heap: heapVisualizer,
   graph: graphVisualizer,
+  "big-o": bigOVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -93,5 +95,9 @@ export function randomizeModel(kind: StructureKind): StructureModel {
       }
       return { vertices, edges, nextId: vertices.length };
     }
+    case 'big-o':
+      // Keep the plotted point count small enough that the combined compare
+      // frame stays under the 40-node hard limit (4 * 8 = 32).
+      return { n: Math.floor(Math.random() * 5) + 4 };
   }
 }

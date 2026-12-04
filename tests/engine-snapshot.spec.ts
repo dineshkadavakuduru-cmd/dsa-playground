@@ -104,6 +104,10 @@ const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
     ["remove-vertex", "4"],
     ["add-edge", "0 9 1"],
   ],
+  "big-o": [
+    ["compare", ""],
+    ["double", ""],
+  ],
 };
 
 function serializeFrame(frame: StepFrame) {

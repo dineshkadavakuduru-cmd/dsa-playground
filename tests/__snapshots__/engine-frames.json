@@ -49631,5 +49631,1242 @@
         ]
       }
     ]
+  },
+  "big-o": {
+    "initialModel": "{\"n\":6}",
+    "initialFrames": [
+      {
+        "id": "big-o-overview",
+        "title": "Big-O / growth curves",
+        "narration": "Each curve shows how the work grows with the input size n. Higher curves grow faster as n increases.",
+        "pseudocode": "plot growth(n) for each function",
+        "complexity": "O(1) < O(log n) < O(n) < O(n^2)",
+        "camera": "graph",
+        "array": null,
+        "nodes": [
+          {
+            "id": "big-o-constant-1",
+            "label": "n=1",
+            "detail": "1",
+            "shape": "sphere",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.5,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-constant-2",
+            "label": "n=2",
+            "detail": "1",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -2.1,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-constant-3",
+            "label": "n=3",
+            "detail": "1",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -0.7,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-constant-4",
+            "label": "n=4",
+            "detail": "1",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0.7,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-constant-5",
+            "label": "n=5",
+            "detail": "1",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 2.1,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-constant-6",
+            "label": "n=6",
+            "detail": "1",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.5,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-1",
+            "label": "n=1",
+            "detail": "1",
+            "shape": "sphere",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.5,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-2",
+            "label": "n=2",
+            "detail": "2",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -2.1,
+              "y": -1.7778,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-3",
+            "label": "n=3",
+            "detail": "2",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -0.7,
+              "y": -1.7778,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-4",
+            "label": "n=4",
+            "detail": "3",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0.7,
+              "y": -1.6667,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-5",
+            "label": "n=5",
+            "detail": "3",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 2.1,
+              "y": -1.6667,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-log-6",
+            "label": "n=6",
+            "detail": "3",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.5,
+              "y": -1.6667,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-1",
+            "label": "n=1",
+            "detail": "1",
+            "shape": "sphere",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.5,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-2",
+            "label": "n=2",
+            "detail": "2",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -2.1,
+              "y": -1.7778,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-3",
+            "label": "n=3",
+            "detail": "3",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -0.7,
+              "y": -1.6667,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-4",
+            "label": "n=4",
+            "detail": "4",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0.7,
+              "y": -1.5556,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-5",
+            "label": "n=5",
+            "detail": "5",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 2.1,
+              "y": -1.4444,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-linear-6",
+            "label": "n=6",
+            "detail": "6",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.5,
+              "y": -1.3333,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-1",
+            "label": "n=1",
+            "detail": "1",
+            "shape": "sphere",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.5,
+              "y": -1.8889,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-2",
+            "label": "n=2",
+            "detail": "4",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -2.1,
+              "y": -1.5556,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-3",
+            "label": "n=3",
+            "detail": "9",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -0.7,
+              "y": -1,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-4",
+            "label": "n=4",
+            "detail": "16",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0.7,
+              "y": -0.2222,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-5",
+            "label": "n=5",
+            "detail": "25",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 2.1,
+              "y": 0.7778,
+              "z": 0
+            }
+          },
+          {
+            "id": "big-o-quadratic-6",
+            "label": "n=6",
+            "detail": "36",
+            "shape": "sphere",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.5,
+              "y": 2,
+              "z": 0
+            }
+          }
+        ],
+        "edges": []
+      }
+    ],
+    "steps": [
+      {
+        "op": "compare",
+        "input": "",
+        "model": "{\"n\":6}",
+        "frames": [
+          {
+            "id": "big-o-compare-constant",
+            "title": "O(1) / constant",
+            "narration": "O(1) does the same amount of work no matter how large n gets. Each sphere marks the work at one input size n.",
+            "pseudocode": "work <- 1",
+            "complexity": "O(1)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-constant-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-2",
+                "label": "n=2",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-3",
+                "label": "n=3",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-4",
+                "label": "n=4",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-5",
+                "label": "n=5",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-6",
+                "label": "n=6",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "big-o-compare-log",
+            "title": "O(log n) / logarithmic",
+            "narration": "O(log n) does only a little more work each time n doubles. Each sphere marks the work at one input size n.",
+            "pseudocode": "work <- log2(n + 1)",
+            "complexity": "O(log n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-log-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-2",
+                "label": "n=2",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-3",
+                "label": "n=3",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-4",
+                "label": "n=4",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-5",
+                "label": "n=5",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-6",
+                "label": "n=6",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "big-o-compare-linear",
+            "title": "O(n) / linear",
+            "narration": "O(n) does work that grows in step with n. Each sphere marks the work at one input size n.",
+            "pseudocode": "work <- n",
+            "complexity": "O(n)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-linear-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-2",
+                "label": "n=2",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-3",
+                "label": "n=3",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-4",
+                "label": "n=4",
+                "detail": "4",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.5556,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-5",
+                "label": "n=5",
+                "detail": "5",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.4444,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-6",
+                "label": "n=6",
+                "detail": "6",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.3333,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "big-o-compare-quadratic",
+            "title": "O(n^2) / quadratic",
+            "narration": "O(n^2) does work that grows with n squared. Each sphere marks the work at one input size n.",
+            "pseudocode": "work <- n * n",
+            "complexity": "O(n^2)",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-quadratic-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-2",
+                "label": "n=2",
+                "detail": "4",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.5556,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-3",
+                "label": "n=3",
+                "detail": "9",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-4",
+                "label": "n=4",
+                "detail": "16",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -0.2222,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-5",
+                "label": "n=5",
+                "detail": "25",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": 0.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-6",
+                "label": "n=6",
+                "detail": "36",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "big-o-compare-all",
+            "title": "All functions / compare",
+            "narration": "Plotted together, the four curves separate quickly as n grows. The quadratic curve dwarfs the rest.",
+            "pseudocode": "compare growth(1), growth(log n), growth(n), growth(n^2)",
+            "complexity": "O(1) < O(log n) < O(n) < O(n^2)",
+            "camera": "graph",
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-constant-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-2",
+                "label": "n=2",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-3",
+                "label": "n=3",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-4",
+                "label": "n=4",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-5",
+                "label": "n=5",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-constant-6",
+                "label": "n=6",
+                "detail": "1",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-2",
+                "label": "n=2",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-3",
+                "label": "n=3",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-4",
+                "label": "n=4",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-5",
+                "label": "n=5",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-log-6",
+                "label": "n=6",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-2",
+                "label": "n=2",
+                "detail": "2",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-3",
+                "label": "n=3",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-4",
+                "label": "n=4",
+                "detail": "4",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -1.5556,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-5",
+                "label": "n=5",
+                "detail": "5",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": -1.4444,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-linear-6",
+                "label": "n=6",
+                "detail": "6",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": -1.3333,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-1",
+                "label": "n=1",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.5,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-2",
+                "label": "n=2",
+                "detail": "4",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -2.1,
+                  "y": -1.5556,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-3",
+                "label": "n=3",
+                "detail": "9",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -0.7,
+                  "y": -1,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-4",
+                "label": "n=4",
+                "detail": "16",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0.7,
+                  "y": -0.2222,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-5",
+                "label": "n=5",
+                "detail": "25",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 2.1,
+                  "y": 0.7778,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-quadratic-6",
+                "label": "n=6",
+                "detail": "36",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.5,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      },
+      {
+        "op": "double",
+        "input": "",
+        "model": "{\"n\":6}",
+        "frames": [
+          {
+            "id": "big-o-double-before",
+            "title": "Double n / before",
+            "narration": "At n = 6, linear work is 6 and quadratic work is 36.",
+            "pseudocode": "record work(n)",
+            "complexity": "n = 6",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-work-constant",
+                "label": "O(1)",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": -1.9722,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-log",
+                "label": "O(log n)",
+                "detail": "3",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": -1.9167,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-linear",
+                "label": "O(n)",
+                "detail": "6",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": -1.8333,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-quadratic",
+                "label": "O(n^2)",
+                "detail": "36",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": -1,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          },
+          {
+            "id": "big-o-double-after",
+            "title": "Double n / after",
+            "narration": "Doubling n to 12 doubles linear work to 12 but quadruples quadratic work to 144.",
+            "pseudocode": "record work(2n)",
+            "complexity": "n = 12",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "big-o-work-constant",
+                "label": "O(1)",
+                "detail": "1",
+                "shape": "sphere",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.3,
+                  "y": -1.9722,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-log",
+                "label": "O(log n)",
+                "detail": "4",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.1,
+                  "y": -1.8889,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-linear",
+                "label": "O(n)",
+                "detail": "12",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.1,
+                  "y": -1.6667,
+                  "z": 0
+                }
+              },
+              {
+                "id": "big-o-work-quadratic",
+                "label": "O(n^2)",
+                "detail": "144",
+                "shape": "sphere",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.3,
+                  "y": 2,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": []
+          }
+        ]
+      }
+    ]
   }
 }
