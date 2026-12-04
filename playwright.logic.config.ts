@@ -8,6 +8,7 @@ export default defineConfig({
     "**/structures-logic.spec.ts",
     "**/edge-cases-logic.spec.ts",
     "**/stage-isolation.spec.ts",
+    "**/engine-snapshot.spec.ts",
   ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

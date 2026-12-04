@@ -1,0 +1,185 @@
+import { expect, test } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  createInitialModel,
+  executeOperation,
+  initialFrames,
+  type StepFrame,
+  type StructureKind,
+  type StructureModel,
+} from "../app/_lib/structures";
+
+// T1 — Engine frame snapshot.
+//
+// Freezes the observable output of every visualizer BEFORE the registry split so
+// the refactor in T2-T6 can be proven behavior-preserving. A non-empty diff
+// between the committed snapshot and the current engine is a failure.
+//
+// Regenerate intentionally with: UPDATE_ENGINE_SNAPSHOT=1 npm run test:logic
+// (then review the diff in tests/__snapshots__/engine-frames.json).
+
+const SNAPSHOT_PATH = path.join(__dirname, "__snapshots__", "engine-frames.json");
+
+// A deterministic operation script per structure. Inputs are fixed so the
+// sequence exercises normal paths, invariants (rotations, sifts, deletion
+// cases) and held/underflow frames.
+const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
+  stack: [
+    ["push", "5"],
+    ["push", "9"],
+    ["push", "1"],
+    ["peek", ""],
+    ["pop", ""],
+    ["pop", ""],
+    ["pop", ""],
+    ["pop", ""],
+  ],
+  queue: [
+    ["enqueue", "5"],
+    ["enqueue", "9"],
+    ["peek", ""],
+    ["dequeue", ""],
+    ["enqueue", "1"],
+    ["dequeue", ""],
+    ["dequeue", ""],
+    ["dequeue", ""],
+  ],
+  bst: [
+    ["insert", "8"],
+    ["insert", "3"],
+    ["insert", "10"],
+    ["insert", "1"],
+    ["insert", "6"],
+    ["insert", "14"],
+    ["insert", "4"],
+    ["insert", "7"],
+    ["insert", "13"],
+    ["search", "6"],
+    ["search", "99"],
+    ["delete", "1"],
+    ["delete", "10"],
+    ["delete", "3"],
+    ["traverse", ""],
+  ],
+  avl: [
+    ["insert", "10"],
+    ["insert", "20"],
+    ["insert", "30"],
+    ["insert", "40"],
+    ["insert", "50"],
+    ["insert", "25"],
+    ["search", "25"],
+    ["delete", "20"],
+    ["rotate-left", ""],
+    ["rotate-right", ""],
+  ],
+  heap: [
+    ["insert", "5"],
+    ["insert", "3"],
+    ["insert", "8"],
+    ["insert", "1"],
+    ["insert", "9"],
+    ["insert", "2"],
+    ["extract", ""],
+    ["extract", ""],
+    ["peek", ""],
+    ["delete", "8"],
+    ["delete", "999"],
+    ["sift-up", ""],
+    ["sift-down", ""],
+  ],
+  graph: [
+    ["add-vertex", "7"],
+    ["add-vertex", ""],
+    ["add-edge", "0 1 4"],
+    ["add-edge", "1 2 3"],
+    ["add-edge", "0 2 9"],
+    ["add-edge", "2 3 1"],
+    ["add-edge", "3 4 2"],
+    ["bfs", "0"],
+    ["dfs", "0"],
+    ["dijkstra", "0 4"],
+    ["remove-edge", "0 2"],
+    ["remove-vertex", "4"],
+    ["add-edge", "0 9 1"],
+  ],
+};
+
+function serializeFrame(frame: StepFrame) {
+  return {
+    id: frame.id,
+    title: frame.title,
+    narration: frame.narration,
+    pseudocode: frame.pseudocode,
+    complexity: frame.complexity,
+    camera: frame.camera ?? null,
+    array: frame.array ?? null,
+    nodes: frame.nodes.map((node) => ({
+      id: node.id,
+      label: node.label,
+      detail: node.detail ?? null,
+      shape: node.shape,
+      active: node.active ?? false,
+      visited: node.visited ?? false,
+      path: node.path ?? false,
+      position: {
+        x: Number(node.position.x.toFixed(4)),
+        y: Number(node.position.y.toFixed(4)),
+        z: Number(node.position.z.toFixed(4)),
+      },
+    })),
+    edges: frame.edges.map((edge) => ({
+      id: edge.id,
+      from: edge.from,
+      to: edge.to,
+      active: edge.active ?? false,
+      path: edge.path ?? false,
+      weight: edge.weight ?? null,
+    })),
+  };
+}
+
+function serializeModel(model: StructureModel): string {
+  return JSON.stringify(model);
+}
+
+function buildSnapshot() {
+  const out: Record<string, unknown> = {};
+  for (const kind of Object.keys(SCRIPTS) as StructureKind[]) {
+    const start = createInitialModel(kind);
+    const entry: any = {
+      initialModel: serializeModel(start),
+      initialFrames: initialFrames(kind, start).map(serializeFrame),
+      steps: [] as unknown[],
+    };
+    let model = start;
+    for (const [op, input] of SCRIPTS[kind]) {
+      const result = executeOperation(kind, model, op, input);
+      entry.steps.push({
+        op,
+        input,
+        model: serializeModel(result.model),
+        frames: result.frames.map(serializeFrame),
+      });
+      model = result.model;
+    }
+    out[kind] = entry;
+  }
+  return out;
+}
+
+test("engine frame snapshot is unchanged", () => {
+  const current = buildSnapshot();
+  const update = process.env.UPDATE_ENGINE_SNAPSHOT === "1";
+
+  if (update || !fs.existsSync(SNAPSHOT_PATH)) {
+    fs.mkdirSync(path.dirname(SNAPSHOT_PATH), { recursive: true });
+    fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(current, null, 2) + "\n");
+    console.log(`[engine-snapshot] wrote ${SNAPSHOT_PATH}`);
+    return;
+  }
+
+  const baseline = JSON.parse(fs.readFileSync(SNAPSHOT_PATH, "utf8"));
+  expect(current).toEqual(baseline);
+});
