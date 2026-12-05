@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const budgets = JSON.parse(readFileSync(path.join(root, "docs", "perf-budgets.json"), "utf8"));
 
-const build = spawnSync("npx next build", {
+const build = spawnSync("npm run build", {
   cwd: root,
   encoding: "utf8",
   shell: true,
@@ -33,7 +33,8 @@ function stripAnsi(text) {
 function toKb(value, unit) {
   const normalized = unit.toLowerCase();
   if (normalized === "b") return value / 1024;
-  if (normalized === "mb" || normalized === "gb") return value * 1024;
+  if (normalized === "mb") return value * 1024;
+  if (normalized === "gb") return value * 1024 ** 2;
   return value;
 }
 

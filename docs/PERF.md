@@ -3,19 +3,21 @@
 Source of truth for budgets: `docs/perf-budgets.json` (machine-readable, enforced by `npm run check:budgets`).
 Prose rationale: `docs/COURSE_SPEC.md` §15 (Performance budgets).
 
-Measured with `npm run build` (Next.js 15.5.24, Turbopack). The **First Load JS** column is Next's route size (route chunk + shared runtime). `npm run check:budgets` re-runs the build, parses this table, and fails when any route exceeds its JSON budget.
+Measured with `npm run build` (Next.js 15.5.24). The **First Load JS** column is Next's route size (route chunk + shared runtime). `npm run check:budgets` runs the build, parses its route table, and fails if a budget is exceeded or a budgeted route is missing. GitHub Actions runs the check on pull requests and pushes to `main`.
 
 | Route | First Load JS | Budget | Status |
 | --- | ---: | ---: | --- |
 | `/` (landing) | **113 kB** | ≤ 130 kB | **within budget** |
-| `/course` (roadmap) | 144 kB | ≤ 150 kB | within budget |
+| `/course` (roadmap) | 147 kB | ≤ 150 kB | within budget |
 | `/course/[module]` | 137 kB | — | no explicit budget |
-| `/course/[module]/[lesson]` | **152 kB** | ≤ 180 kB | within budget |
-| `/[structure]` (lab playground, e.g. `/stack`) | 125 kB | ≤ 150 kB | within budget |
+| `/course/[module]/[lesson]` | **156 kB** | ≤ 180 kB | within budget |
+| `/[structure]` (lab playground, e.g. `/stack`) | 126 kB | ≤ 150 kB | within budget |
 | `/lab` (lab index) | 109 kB | ≤ 120 kB | within budget |
 | shared by all routes | 103 kB | ≤ 120 kB | within budget |
 
 ## Deferrals applied
+
+The first lazy-registry build measured 152 kB for lessons. With the four Foundations lesson drafts and the array and call-stack engines present, it measured 156 kB, 8 kB below the 164 kB eager baseline.
 
 - **Per-visualizer chunks** — `registry.ts` maps each `StructureKind` to its own `import("./<kind>")` chunk behind `loadVisualizer`, and `structures.ts` exposes only the pure `manifest.ts` catalog (`STRUCTURES`, `OPERATIONS`, `VISUALIZER_IDS`) to routes. A route that imports `app/_lib/structures` therefore no longer bundles all seven visualizers: `/[structure]` 136 → 125 kB and the lesson route 164 → 152 kB. The engines live in `all.ts`, which is test-only and never imported under `app/`.
 - **GSAP + ScrollTrigger** — dynamically `import()`ed inside the effects that set up the landing hero morph and the roadmap path. No top-level import; reduced motion never loads them. `/` 191 → 146 kB, `/course` 186 → 142 kB.
