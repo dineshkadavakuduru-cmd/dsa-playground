@@ -25,7 +25,7 @@ const GROWTH_FUNCTIONS: GrowthFunction[] = [
     key: "log",
     label: "O(log n)",
     title: "O(log n) / logarithmic",
-    pseudocode: "work <- log2(n + 1)",
+    pseudocode: "work <- max(1, ceil(log2(n + 1)))",
     fn: (n) => Math.max(1, Math.ceil(Math.log2(n + 1))),
   },
   { key: "linear", label: "O(n)", title: "O(n) / linear", pseudocode: "work <- n", fn: (n) => n },
@@ -88,7 +88,9 @@ function compareFrames(model: BigOModel): StepFrame[] {
     makeFrame(
       `big-o-compare-${fn.key}`,
       fn.title,
-      `${fn.label} does ${describeGrowth(fn.key)}. Each sphere marks the work at one input size n.`,
+      fn.key === "log"
+        ? "The chart rounds log₂(n + 1) up to a whole number. For n = 4 it plots 3, because log₂(5) is between 2 and 3."
+        : `${fn.label} does ${describeGrowth(fn.key)}. Each sphere marks the work at one input size n.`,
       fn.pseudocode,
       fn.label,
       curveNodes(fn, model.n, maxValue),

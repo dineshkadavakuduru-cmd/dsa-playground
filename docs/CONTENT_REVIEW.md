@@ -1,65 +1,43 @@
 # Content review log
 
-Independent fact-check of the Module 0 "Big-O notation" lesson
-(`content/dsa/module-00-foundations.ts`, lesson id `big-o-notation`) against the
-real `big-o` visualizer output (`app/_lib/visualizers/big-o.ts`) and the live
-web. I did not author the checked content.
+## Module 0 — Big-O notation (template)
 
-## Method
+A reviewer who did not write or edit the lesson checked its quiz, practice,
+complexity claims, stage frames, and practice links against the actual generator
+and LeetCode. The review included an independent recheck of the original
+rounding note.
 
-- Ran the generator directly:
-  `npx tsx -e "import {createInitialModel,executeOperation} from './app/_lib/visualizers/all'; const m=createInitialModel('big-o'); const r=executeOperation('big-o',m,'compare',''); for(const f of r.frames) console.log(f.title, f.nodes.map(n=>n.detail).join(','));"`
-- Read `app/_lib/visualizers/big-o.ts`, `shared.ts`, `all.ts`, `manifest.ts`,
-  `app/_lib/content/schema.ts`, `app/_components/course/LessonStage.tsx`, and
-  `docs/COURSE_SPEC.md` §6/§12.
-- Fetched each LeetCode URL with the web fetch tool; for the one that returned a
-  bot-block status, re-verified with the `/description/` URL and the public
-  GraphQL endpoint.
-- Cross-checked the visualizer against the independent reference implementation
-  pinned in `tests/big-o-logic.spec.ts`.
+### Findings and fixes
 
-## O(log n) ground truth (n = 1..6)
+| Finding | Fix |
+| --- | --- |
+| The stage plotted rounded `log₂(n + 1)` values, but the caption attributed rounding to whether `n` was a power of two. The stage pseudocode omitted the ceiling and its narration omitted the rounding. | The caption, pseudocode, and logarithmic frame narration now state the calculation explicitly. Added a regression assertion for the displayed values, plotted height, pseudocode, and narration. |
+| Quiz q3 accepted `O(n²)` but also listed `O(n³)`, a valid looser upper bound. | Asked for the tightest listed bound. The key remains `O(n²)`. |
+| Some explanations treated Big-O classes as exact operation counts. | Defined Big-O as an upper bound and separated the four representative curves from general bounds; made q2 and q5 precise and gave a concrete best/worst-case example. |
 
-`big-o.ts:29` computes O(log n) as `Math.max(1, Math.ceil(Math.log2(n + 1)))`.
-Generator output for n = 1..6 is **1, 2, 2, 3, 3, 3**. Every plotted value is the
-**ceiling (rounded up)** integer; the true `log2(n)` is 0, 1, 1.585, 2, 2.322,
-2.585, so the plotted value is rounded up for every n except the exact powers of
-two (n=1 gives log2(2)=1 and n=3 gives log2(4)=2 under the n+1 formula).
+### Evidence
 
-## Findings
+- For `n = 1…6` the actual logarithmic values are `1, 2, 2, 3, 3, 3`.
+  The stage plots `max(1, ceil(log₂(n + 1)))`, equivalent to
+  `floor(log₂(n)) + 1` at positive integer `n`. The ceiling only leaves
+  `log₂(n + 1)` unchanged when **`n + 1`** is a power of two (such as
+  `n = 3`). At `n = 4` the plotted value is `3`, even though `log₂(4) = 2`;
+  at `n = 5` the plotted value is also `3`, scaled to height
+  `-2 + (3 / 36) × 4` on the shared axis. Doubling `6` to `12` takes the
+  plotted count from `3` to `4`.
+- The constant, linear, and quadratic examples plot `1`, `n`, and `n²`,
+  respectively. A single pass with constant work per item is linear; two
+  full nested passes are quadratic. Repeatedly discarding half the remaining
+  input takes logarithmically many steps.
+- Quiz keys q1–q5, zero-based: `1, 2, 1, 2, 1`. Practice answers:
+  `O(1)`, `[1, 3, 2, 0]`, and `n`. The checkpoint on the linear frame
+  predicts the next frame's `36` operations at `n = 6`.
+- The reviewer performed a GET for each exact URL below and verified its
+  title, slug, and difficulty using LeetCode's problem metadata. All three
+  exact URLs appeared in LeetCode's official problem sitemap.
 
-| Lesson | Item | Finding | Evidence | Fix applied |
-|---|---|---|---|---|
-| big-o-notation | O(log n) rounding honesty | The lesson text and the generated frame narration never disclosed that the plotted O(log n) count is a rounded-up integer, not the true log. | Generator compare frame `O(log n) / logarithmic` = `1,2,2,3,3,3`; source `big-o.ts:29`; narration is "O(log n) does only a little more work each time n doubles. Each sphere marks the work at one input size n." (no rounding note). | Appended one sentence to the `big-o-curve` caption: the chart plots whole-number operation counts, so its O(log n) value is rounded up at inputs that are not powers of two. |
-| big-o-notation | Quiz q1 answer key | No mismatch. Correct option index 1 ("How work grows as the input size grows"). | Standard Big-O definition; stored `answer: 1`. Distractors all false. | none |
-| big-o-notation | Quiz q2 answer key | No mismatch. Correct option index 2 ("O(log n)"). | Among O(n²), O(n), O(log n), O(2ⁿ) the slowest-growing is O(log n); stored `answer: 2`. | none |
-| big-o-notation | Quiz q3 answer key | No mismatch. Correct option index 1 ("O(n²)"). | 3n² + 100n + 7 keeps 3n²; stored `answer: 1`. | none |
-| big-o-notation | Quiz q4 answer key | No mismatch. Correct option index 2 ("O(n)"). | Only linear work doubles when n doubles; stored `answer: 2`. | none |
-| big-o-notation | Quiz q5 answer key | No mismatch. Correct option index 1 ("The work does not grow with n"). | O(1) means work independent of n; stored `answer: 1`. The distractor "It uses constant memory" is not implied by O(1) time and is not correct in this context. | none |
-| big-o-notation | complexity.lines O(1) | Correct. | "same for one element or a million"; standard. | none |
-| big-o-notation | complexity.lines O(log n) | Correct and does not overstate. | "discards half of what remains"; standard binary-search-style reasoning. | none |
-| big-o-notation | complexity.lines O(n) | Correct. | "double n and the work doubles"; standard linear growth. | none |
-| big-o-notation | complexity.lines O(n²) | Correct. | "every ordered pair ... n × n"; standard quadratic growth. | none |
-| big-o-notation | Stage complexity strings | Correct. | Frame complexities are `O(1)`, `O(log n)`, `O(n)`, `O(n^2)`, and the combined/initial string is `O(1) < O(log n) < O(n) < O(n^2)`. Matches generator and standard ordering. | none |
-| big-o-notation | Problem: Contains Duplicate | Resolves; title and difficulty match. | Fetch HTTP 200, page title "Contains Duplicate - LeetCode", problem #217, badge "Easy". Stored title "Contains Duplicate", difficulty "easy". | none |
-| big-o-notation | Problem: Two Sum | Resolves; title and difficulty match. Plain fetch was bot-blocked, verified two other ways. | Plain fetch returned HTTP 403; `/problems/two-sum/description/` returned HTTP 200 with title "Two Sum - LeetCode", problem #1, badge "Easy"; GraphQL `question(titleSlug:"two-sum")` returned `{questionId: "1", title: "Two Sum", difficulty: "Easy"}`. Stored title "Two Sum", difficulty "easy". | none |
-| big-o-notation | Problem: Move Zeroes | Resolves; title and difficulty match. | Fetch HTTP 200, page title "Move Zeroes - LeetCode", problem #283, badge "Easy". Stored title "Move Zeroes", difficulty "easy". | none |
-| big-o-notation | Practice predict-flat-curve | Correct. | Answer index 0 ("O(1)"); the O(1) curve stays flat. | none |
-| big-o-notation | Practice order-growth-rates | Correct. | `answer: [1, 3, 2, 0]` maps steps to O(1), O(log n), O(n), O(n²) — slowest to fastest. | none |
-| big-o-notation | Practice fill-drop-constants | Correct. | 3n + 20 = O(n); stored `answer: "n"`. | none |
-| big-o-notation | Predict checkpoint (stage predict at frame 2) | Correct; predicts real output. | Compare frames are index 0=O(1), 1=O(log n), **2=O(n)**, **3=O(n²)**; frame 3 contains n=6 → 36 (`1,4,9,16,25,36`). `LessonStage.tsx:90` gates on 0-based `frameIndex`. Answer index 2 ("36"). | none |
-
-## Verified correct
-
-- O(log n) frame values (1,2,2,3,3,3), O(1) (all 1), O(n) (1..6), O(n²)
-  (1,4,9,...,36) — all consistent with `tests/big-o-logic.spec.ts`.
-- All 5 quiz answer keys and their distractors.
-- All 4 `complexity.lines` entries and all stage complexity strings.
-- All 3 LeetCode links resolve with matching title and difficulty.
-- All 3 practice exercise answers.
-- The stage predict checkpoint at frame 2 predicts the real frame-3 value (36).
-
-## Result
-
-One discrepancy found and fixed (O(log n) rounding honesty). All other checked
-items were verified correct.
+| Canonical URL | Problem and difficulty | Page GET |
+| --- | --- | --- |
+| <https://leetcode.com/problems/contains-duplicate/> | #217 Contains Duplicate — Easy | 200 |
+| <https://leetcode.com/problems/two-sum/> | #1 Two Sum — Easy | 403 bot challenge; `/description/` returned 200 and official GraphQL returned the matching metadata |
+| <https://leetcode.com/problems/move-zeroes/> | #283 Move Zeroes — Easy | 200 |

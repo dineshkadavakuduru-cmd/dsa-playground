@@ -223,7 +223,7 @@ export const module00Foundations: Module = {
           id: "growth-not-seconds",
           title: "Growth, not seconds",
           body:
-            "We never measure an algorithm in seconds — that depends on the machine. We measure how the number of operations grows as the input size n grows. Big-O keeps only the fastest-growing term and drops the constants, because that term dominates once n is large.",
+            "Timing in seconds depends on the machine. Big-O gives an upper bound on how work grows as input size n grows; to find the tightest polynomial bound, keep the highest-order term and ignore its constant factor.",
         },
         {
           kind: "prose",
@@ -238,7 +238,7 @@ export const module00Foundations: Module = {
           title: "How the curves separate",
           explainer: "big-o-curve",
           caption:
-            "At small n the curves sit close together. As n grows, n² runs away from n, and n runs away from log n and 1. The chart plots whole-number operation counts, so its O(log n) value is rounded up at inputs that are not powers of two.",
+            "The 3D stage plots ⌈log₂(n + 1)⌉ for its logarithmic curve, so n = 4 plots 3. The logarithm needs rounding exactly when n + 1 is not a power of two.",
         },
       ],
       visualize: {
@@ -293,7 +293,7 @@ export const module00Foundations: Module = {
           {
             label: "O(1)",
             value: "constant",
-            justification: "The work does not depend on n at all — it is the same for one element or a million.",
+            justification: "The work is bounded by a constant independent of n. The example uses exactly one operation.",
           },
           {
             label: "O(log n)",
@@ -303,12 +303,12 @@ export const module00Foundations: Module = {
           {
             label: "O(n)",
             value: "linear",
-            justification: "One pass over the input: double n and the work doubles with it.",
+            justification: "The example does exactly one operation per element, so doubling n doubles its work.",
           },
           {
             label: "O(n²)",
             value: "quadratic",
-            justification: "A loop inside a loop touches every ordered pair, so the work is n × n.",
+            justification: "When both loops run n times, the inner body executes once for each ordered pair: n × n times.",
           },
         ],
       },
@@ -319,7 +319,7 @@ export const module00Foundations: Module = {
         items: [
           "Big-O ignores constants and lower-order terms, so 100n + 5000 is still O(n).",
           "O(1) does not mean 'fast' — it means the work does not grow with n.",
-          "Best, average and worst case are different Big-O claims; an average-case O(n) search can be O(n) worst case.",
+          "Name the case your bound describes: a linear search can find the target immediately or need all n checks.",
           "Big-O describes the trend, not one run: on a tiny n, an O(n²) algorithm can beat an O(n log n) one.",
         ],
       },
@@ -371,14 +371,14 @@ export const module00Foundations: Module = {
           },
           {
             id: "q2",
-            prompt: "As n becomes large, which of these grows slowest?",
+            prompt: "As n becomes large, which representative growth curve rises slowest?",
             options: ["O(n²)", "O(n)", "O(log n)", "O(2ⁿ)"],
             answer: 2,
             explain: "log n grows more slowly than n or n²; 2ⁿ grows far faster than all of them.",
           },
           {
             id: "q3",
-            prompt: "Simplify 3n² + 100n + 7 with Big-O.",
+            prompt: "What is the tightest listed Big-O bound for 3n² + 100n + 7?",
             options: ["O(n)", "O(n²)", "O(n³)", "O(100)"],
             answer: 1,
             explain: "Keep the fastest-growing term and drop constants: 3n² dominates, so it is O(n²).",
@@ -395,12 +395,12 @@ export const module00Foundations: Module = {
             prompt: "Which statement about O(1) is true?",
             options: [
               "It is always the fastest possible algorithm",
-              "The work does not grow with n",
+              "The work is bounded by a constant independent of n",
               "It performs exactly one operation",
               "It uses constant memory",
             ],
             answer: 1,
-            explain: "O(1) means the work is independent of n — not that it is one operation or the fastest possible.",
+            explain: "O(1) time means there is a constant upper bound on work. It does not specify the exact operation count or memory use.",
           },
         ],
       },

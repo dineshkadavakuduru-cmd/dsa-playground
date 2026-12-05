@@ -64,6 +64,14 @@ test.describe("big-o: compare", () => {
     });
   });
 
+  test("the logarithmic frame explains the rounded values it plots", () => {
+    const frame = result.frames[1];
+    expect(frame.nodes.map((node) => node.detail)).toEqual(["1", "2", "2", "3", "3", "3"]);
+    expect(frame.nodes[4].position.y).toBeCloseTo(-2 + (3 / 36) * 4);
+    expect(frame.pseudocode).toContain("ceil(log2(n + 1))");
+    expect(frame.narration).toContain("rounds log₂(n + 1) up");
+  });
+
   test("the final frame combines all four curves (4n nodes) on the graph camera", () => {
     const combined = result.frames[result.frames.length - 1];
     expect(combined.nodes).toHaveLength(REF_FUNCTIONS.length * N);

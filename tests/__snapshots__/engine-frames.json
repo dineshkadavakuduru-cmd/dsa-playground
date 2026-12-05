@@ -50089,8 +50089,8 @@
           {
             "id": "big-o-compare-log",
             "title": "O(log n) / logarithmic",
-            "narration": "O(log n) does only a little more work each time n doubles. Each sphere marks the work at one input size n.",
-            "pseudocode": "work <- log2(n + 1)",
+            "narration": "The chart rounds log₂(n + 1) up to a whole number. For n = 4 it plots 3, because log₂(5) is between 2 and 3.",
+            "pseudocode": "work <- max(1, ceil(log2(n + 1)))",
             "complexity": "O(log n)",
             "camera": null,
             "array": null,
