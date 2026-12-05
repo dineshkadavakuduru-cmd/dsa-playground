@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { getLesson } from "../app/_lib/content";
+import { getLesson, getOrderedLessons } from "../app/_lib/content";
 
 const MODULE_ID = "foundations";
 const LESSON_ID = "what-is-a-data-structure";
@@ -30,14 +30,16 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
   await expect(page.getByRole("heading", { level: 1, name: /what is a data structure/i })).toBeVisible();
   await expect(page.locator("canvas")).toBeVisible({ timeout: 30_000 });
 
-  // Keyboard step forward lands on the predict checkpoint and pauses there.
+  // The prediction gates progress before the push result is shown.
+  await expect(page.getByTestId("lesson-frame-counter")).toHaveText("Frame 1 / 2");
+  const predict = page.getByTestId("lesson-predict");
+  await expect(predict).toBeVisible();
+  await expect(page.getByTestId("lesson-step-forward")).toBeDisabled();
+  await predict.getByRole("button", { name: "7", exact: true }).click();
+  await expect(page.getByTestId("lesson-predict")).toHaveCount(0);
   await page.getByTestId("lesson-stage-controls").focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.getByTestId("lesson-frame-counter")).toHaveText("Frame 2 / 2");
-  const predict = page.getByTestId("lesson-predict");
-  await expect(predict).toBeVisible();
-  await predict.getByRole("button", { name: "7", exact: true }).click();
-  await expect(page.getByTestId("lesson-predict")).toHaveCount(0);
 
   // Answer all five quiz questions correctly.
   const lesson = getLesson(MODULE_ID, LESSON_ID);
@@ -58,6 +60,31 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
   await page.getByTestId(`module-node-${MODULE_ID}`).click();
   await expect(page.getByTestId(`lesson-${LESSON_ID}-done`)).toBeVisible();
 });
+
+for (const { module, lesson } of getOrderedLessons()) {
+  test(`guided stage: ${module.id}/${lesson.id} reaches its final frame`, async ({ page }) => {
+    test.setTimeout(90_000);
+    const response = await page.goto(`/course/${module.id}/${lesson.id}`);
+    expect(response?.status()).toBe(200);
+    const counter = page.getByTestId("lesson-frame-counter");
+    const forward = page.getByTestId("lesson-step-forward");
+    await expect(counter).toBeVisible();
+    const total = Number((await counter.innerText()).split("/")[1]);
+    expect(total).toBeGreaterThan(1);
+    for (let frame = 0; frame < total; frame += 1) {
+      await expect(counter).toHaveText(`Frame ${frame + 1} / ${total}`);
+      const entry = lesson.visualize.predict?.find((prediction) => prediction.frame === frame);
+      if (entry) {
+        const predict = page.getByTestId("lesson-predict");
+        await expect(predict).toContainText(entry.prompt);
+        await expect(forward).toBeDisabled();
+        await predict.getByTestId(`lesson-predict-opt-${entry.answer}`).click();
+      }
+      if (frame < total - 1) await forward.click();
+    }
+    await expect(forward).toBeDisabled();
+  });
+}
 
 test("practice exercises grade one of each kind", async ({ page }) => {
   test.setTimeout(60_000);

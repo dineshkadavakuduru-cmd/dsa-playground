@@ -11,6 +11,13 @@ test("the shipped course parses and is non-empty", () => {
   expect(course.modules[0].lessons[0].quiz.questions).toHaveLength(5);
 });
 
+test("Big-O follows the introductory lesson in Module 0", () => {
+  const [intro, bigO] = getOrderedLessons();
+  expect(intro.lesson.id).toBe("what-is-a-data-structure");
+  expect(bigO.module.index).toBe(0);
+  expect(bigO.lesson).toMatchObject({ id: "big-o-notation", index: 1 });
+});
+
 test("every stage section names a visualizer that exists in the registry", () => {
   const ids = new Set<string>(VISUALIZER_IDS);
   for (const { lesson } of getOrderedLessons()) {

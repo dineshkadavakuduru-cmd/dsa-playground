@@ -137,6 +137,29 @@ test.describe("array: access", () => {
   });
 });
 
+test("array: direct indexing reads just the requested cell", () => {
+  const result = executeOperation("array", model, "index", "3");
+  expect(result.model).toEqual(model);
+  expect(result.frames).toHaveLength(2);
+  expect(result.frames[0].pseudocode).toContain("base + 3 * cellSize");
+  expect(activeIds(result.frames[0])).toEqual([]);
+  expect(activeIds(result.frames[1])).toEqual(["item-3"]);
+  expect(result.frames[1].nodes.find((node) => node.active)?.label).toBe("4");
+  for (const frame of result.frames) {
+    expect(visitedIds(frame)).toEqual([]);
+    expect(frame.complexity).toBe("O(1)");
+    expectFrameContract(frame);
+  }
+});
+
+test("array: direct indexing rejects a missing cell", () => {
+  const result = executeOperation("array", model, "index", "-1");
+  expect(result.model).toEqual(model);
+  expect(result.frames).toHaveLength(1);
+  expect(activeIds(result.frames[0])).toEqual([]);
+  expect(result.frames[0].narration).toContain("outside the valid range");
+});
+
 test.describe("array: append", () => {
   const result = executeOperation("array", model, "append", "8");
 

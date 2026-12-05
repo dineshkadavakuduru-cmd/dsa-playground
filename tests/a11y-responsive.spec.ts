@@ -1,8 +1,10 @@
 import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import { getOrderedLessons } from "../app/_lib/content";
+import { VISUALIZER_IDS } from "../app/_lib/visualizers/manifest";
 
-// axe-core is injected from node_modules (no new dependency). Only serious and
+// axe-core is injected from the pinned dev dependency. Only serious and
 // critical violations fail this gate, per COURSE_SPEC §14.
 const axeSource = fs.readFileSync(path.join(process.cwd(), "node_modules", "axe-core", "axe.min.js"), "utf8");
 
@@ -11,15 +13,18 @@ const axeSource = fs.readFileSync(path.join(process.cwd(), "node_modules", "axe-
 // than a real violation. Motion behaviour itself is covered by hero-motion.spec.
 test.use({ reducedMotion: "reduce" });
 
+const auditedModules = new Set<string>();
+const lessonRoutes = getOrderedLessons().flatMap(({ module, lesson }) => {
+  if (auditedModules.has(module.id)) return [];
+  auditedModules.add(module.id);
+  return [`/course/${module.id}/${lesson.id}`];
+});
 const ROUTES = [
   "/",
   "/course",
-  "/course/foundations/what-is-a-data-structure",
   "/course/foundations/big-o-notation",
-  "/stack",
-  "/big-o",
-  "/array",
-  "/call-stack",
+  ...lessonRoutes,
+  ...VISUALIZER_IDS.map((id) => `/${id}`),
 ];
 
 const WIDTHS = [375, 768, 1440];

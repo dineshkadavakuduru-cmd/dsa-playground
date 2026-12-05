@@ -15,7 +15,7 @@ const { label, short, description, complexity, operations } = MANIFEST.array;
 // value is the label, the index is the detail. Every operation is pure and
 // deterministic, so the same model and input always produce the same frames.
 
-const ROW_SPACING = 2.2;
+const ROW_SPACING = 1.6;
 const WINDOW_SIZE = 3;
 
 function arrayNodes(
@@ -45,7 +45,7 @@ function firstSentence(text: string): string {
   return text.split(/[.!?]/)[0].trim();
 }
 
-function accessFrames(model: ArrayModel, rawInput: string | undefined, randomize: boolean): OperationResult {
+function accessFrames(model: ArrayModel, rawInput: string | undefined, randomize: boolean, direct: boolean): OperationResult {
   const values = model.values;
   const parsed: ParsedInt = randomize
     ? { ok: true, value: values.length ? Math.floor(Math.random() * values.length) : 0 }
@@ -77,6 +77,29 @@ function accessFrames(model: ArrayModel, rawInput: string | undefined, randomize
           "require 0 <= index < n",
           "O(1)",
           arrayNodes(values),
+        ),
+      ],
+    };
+  }
+  if (direct) {
+    return {
+      model,
+      frames: [
+        makeFrame(
+          "array-index-address",
+          "Direct index / address",
+          `Compute the address of slot ${target} from the base and slot width. No array elements have been read.`,
+          `address <- base + ${target} * cellSize`,
+          "O(1)",
+          arrayNodes(values),
+        ),
+        makeFrame(
+          "array-index-read",
+          "Direct index / read",
+          `Read slot ${target} at the computed address to get ${values[target]}. Only the highlighted element slot is read.`,
+          "return memory[address]",
+          "O(1)",
+          arrayNodes(values, [target]),
         ),
       ],
     };
@@ -253,7 +276,9 @@ export const arrayVisualizer: Visualizer<ArrayModel> = {
   },
   operations,
   run(model, operation, input, randomize = false): OperationResult {
-    if (operation === "access") return accessFrames(model, input, randomize);
+    if (operation === "access" || operation === "index") {
+      return accessFrames(model, input, randomize, operation === "index");
+    }
     if (operation === "append") return appendFrames(model, input, randomize);
     if (operation === "two-pointers") return { model, frames: twoPointersFrames(model) };
     return { model, frames: windowFrames(model) };

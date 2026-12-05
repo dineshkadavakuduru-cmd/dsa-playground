@@ -295,6 +295,13 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
         placeholder: "3",
       },
       {
+        value: "index",
+        label: "Direct index",
+        description: "Compute a slot address and read only that element.",
+        inputLabel: "Index",
+        placeholder: "3",
+      },
+      {
         value: "append",
         label: "Append",
         description: "Add a value into a new cell at the end of the array.",

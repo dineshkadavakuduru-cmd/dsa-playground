@@ -37,7 +37,7 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
         frameloop="always"
         dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: "high-performance" }}
-        camera={{ position: [0, 2.2, 10.5], fov: 40 }}
+        camera={{ position: [0, 2.4, 12.5], fov: 40 }}
         onCreated={({ gl }) => {
           setReady(true);
           gl.domElement.addEventListener(

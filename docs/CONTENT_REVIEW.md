@@ -41,3 +41,28 @@ rounding note.
 | <https://leetcode.com/problems/contains-duplicate/> | #217 Contains Duplicate — Easy | 200 |
 | <https://leetcode.com/problems/two-sum/> | #1 Two Sum — Easy | 403 bot challenge; `/description/` returned 200 and official GraphQL returned the matching metadata |
 | <https://leetcode.com/problems/move-zeroes/> | #283 Move Zeroes — Easy | 200 |
+
+## Module 0 — Remaining Foundations lessons
+
+The same independent reviewer ran each stage generator, checked every quiz
+and practice key, and performed a GET against each of the nine problem URLs
+below. All exact URLs appeared in the official problem sitemap and matched
+the official GraphQL problem title, slug, number, and difficulty.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| What is a data structure? | `1, 2, 2, 1, 2` | The prediction showed the wrong starting stack and appeared after the answer. It now uses the actual `[12, 7, 19]` seed and appears before the push, with a note on how the drawing marks the logical top. Qualified resizing, pop/peek, and underflow, and scoped cheap linked insertion to a known location. |
+| The memory model | `1, 2, 2, 1, 1` | The stage walked four cells for a supposed direct read. The new `index` operation computes the address then highlights only slot 3 (`4`), with matching highlights and a checkpoint on the computation. Distinguished Python reference slots and language-specific bounds behavior, and gave the ordering exercise a single dependency-driven order. |
+| Recursion and the call stack | `1, 2, 1, 1, 2` | The code used `n <= 1` while the stage and quiz used `n == 0`. The code and exercises now match the stage, which calls `4 → 3 → 2 → 1 → 0` and returns `1, 1, 2, 6, 24`; peak depth is `n + 1`, with `n` non-base multiplications. Corrected the factorial equality, qualified the arithmetic cost model, and scoped repeated work to branching recursion and overflow to recursion that keeps adding frames. |
+
+| Canonical URL | Problem and difficulty | Page GET |
+| --- | --- | --- |
+| <https://leetcode.com/problems/valid-parentheses/> | #20 Valid Parentheses — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/min-stack/> | #155 Min Stack — Medium | 200 |
+| <https://leetcode.com/problems/evaluate-reverse-polish-notation/> | #150 Evaluate Reverse Polish Notation — Medium | 403 bot challenge |
+| <https://leetcode.com/problems/remove-duplicates-from-sorted-array/> | #26 Remove Duplicates from Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/merge-sorted-array/> | #88 Merge Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/squares-of-a-sorted-array/> | #977 Squares of a Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/fibonacci-number/> | #509 Fibonacci Number — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/climbing-stairs/> | #70 Climbing Stairs — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/powx-n/> | #50 Pow(x, n) — Medium | 403 bot challenge; `/description/` returned 200 |
