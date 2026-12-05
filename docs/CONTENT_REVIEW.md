@@ -66,3 +66,37 @@ the official GraphQL problem title, slug, number, and difficulty.
 | <https://leetcode.com/problems/fibonacci-number/> | #509 Fibonacci Number — Easy | 403 bot challenge |
 | <https://leetcode.com/problems/climbing-stairs/> | #70 Climbing Stairs — Easy | 403 bot challenge |
 | <https://leetcode.com/problems/powx-n/> | #50 Pow(x, n) — Medium | 403 bot challenge; `/description/` returned 200 |
+
+## Module 1 — Arrays and strings
+
+An independent reviewer ran the four stages, checked all quiz, practice, and
+checkpoint keys, and compiled and ran the four examples in all three
+languages. The reviewer fetched the exact URL in each lesson; all 12 returned
+HTTP 200 and matched title, slug, and difficulty. Plus One and Find Pivot
+Index intermittently triggered a bot challenge on a repeat GET; the exact
+URLs also returned 200 and official alternative paths confirmed their metadata.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Static and dynamic arrays | `2, 0, 1, 3, 2` | Aligned the frame-0 highlight to the old length rather than an invisible resize; made the fill-first practice order explicit and the tight amortized bound `Θ(1)`. |
+| Two pointers | `1, 3, 0, 2, 3` | Initialized the pseudocode counter, clarified that the counting scan visits all distinct pairs and that meeting at the center ends comparisons, and removed an ambiguous space distractor. Made the C++ example compile on the repository's local compiler. |
+| Sliding window | `0, 2, 3, 1, 2` | Replaced per-frame resumming with rolling updates; illustrated the sums `16, 15, 20, 12` and best-so-far totals `16, 16, 20, 20`. Tightened quiz wording and made the fill answer unambiguous. |
+| Prefix sums | `2, 1, 0, 3, 2` | Added a query frame and matching code highlight for `[2, 5) = 27 − 7 = 20`, tied the exercise to that frame, and clarified that the quiz formulas must hold for every valid input. |
+
+The stage rail now labels its figures as algorithm complexity: rendering and
+retaining scene snapshots have separate costs.
+
+| Problem | Difficulty | Verified slug |
+| --- | --- | --- |
+| #1929 Concatenation of Array | Easy | `concatenation-of-array` |
+| #66 Plus One | Easy | `plus-one` |
+| #27 Remove Element | Easy | `remove-element` |
+| #125 Valid Palindrome | Easy | `valid-palindrome` |
+| #344 Reverse String | Easy | `reverse-string` |
+| #167 Two Sum II - Input Array Is Sorted | Medium | `two-sum-ii-input-array-is-sorted` |
+| #643 Maximum Average Subarray I | Easy | `maximum-average-subarray-i` |
+| #209 Minimum Size Subarray Sum | Medium | `minimum-size-subarray-sum` |
+| #3 Longest Substring Without Repeating Characters | Medium | `longest-substring-without-repeating-characters` |
+| #1480 Running Sum of 1d Array | Easy | `running-sum-of-1d-array` |
+| #303 Range Sum Query - Immutable | Easy | `range-sum-query-immutable` |
+| #724 Find Pivot Index | Easy | `find-pivot-index` |

@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef } from "react";
-import { getModules, type Module } from "@/app/_lib/content";
+import { useEffect, useRef } from "react";
+import type { Lesson, Module } from "@/app/_lib/content";
 import { isLessonComplete } from "@/app/_lib/progress/store";
 import { useProgress } from "@/app/_lib/progress/useProgress";
 import { SearchTrigger } from "../SiteSearch";
 import { ProgressRing } from "./ProgressRing";
 
 type ModuleStatus = "locked" | "in-progress" | "complete";
+type RoadmapModule = Pick<Module, "id" | "title" | "blurb" | "tags"> & {
+  lessons: Pick<Lesson, "id" | "minutes">[];
+};
 
 const STATUS_LABEL: Record<ModuleStatus, string> = {
   locked: "Locked",
@@ -34,8 +37,7 @@ const STATUS_MARKER: Record<ModuleStatus, string> = {
   locked: "border-locked bg-void",
 };
 
-export function Roadmap() {
-  const modules = useMemo(() => getModules(), []);
+export function Roadmap({ modules }: { modules: RoadmapModule[] }) {
   const { progress } = useProgress();
   const listRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<HTMLDivElement>(null);
@@ -156,7 +158,7 @@ export function Roadmap() {
   );
 }
 
-function ModuleNode({ module, index, status }: { module: Module; index: number; status: ModuleStatus }) {
+function ModuleNode({ module, index, status }: { module: RoadmapModule; index: number; status: ModuleStatus }) {
   const locked = status === "locked";
 
   const body = (

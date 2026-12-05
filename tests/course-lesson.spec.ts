@@ -86,6 +86,17 @@ for (const { module, lesson } of getOrderedLessons()) {
   });
 }
 
+test("arrays-and-strings code panel can be focused and scrolled with the keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/course/arrays-and-strings/static-and-dynamic-arrays");
+  const panel = page.getByTestId("code-tab-panel");
+  await expect.poll(() => panel.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeGreaterThan(0);
+  await panel.focus();
+  await expect(panel).toBeFocused();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => panel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+});
+
 test("practice exercises grade one of each kind", async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto(`/course/${MODULE_ID}/${LESSON_ID}`, { timeout: 90_000 });

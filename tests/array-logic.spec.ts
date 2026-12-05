@@ -251,4 +251,34 @@ test.describe("array: window", () => {
     const again = executeOperation("array", model, "window", "");
     expect(again.frames).toEqual(result.frames);
   });
+
+  test("each slide explains the running maximum", () => {
+    expect(result.frames.map((frame) => frame.narration.match(/best so far is (\d+)/i)?.[1]))
+      .toEqual(["16", "16", "20", "20"]);
+    expect(result.frames[1].pseudocode).toContain("sum - a[0] + a[3]");
+  });
+});
+
+test("array: prefix sums start with zero and accumulate one element per frame", () => {
+  const values = [3, -5, 7];
+  const result = executeOperation("array", { values }, "prefix-sums", "");
+  expect(result.model).toEqual({ values });
+  expect(result.frames.map((frame) => frame.nodes.map((node) => Number(node.label)))).toEqual([
+    [0], [0, 3], [0, 3, -2], [0, 3, -2, 5],
+  ]);
+  for (const frame of result.frames) expectFrameContract(frame);
+});
+
+test("array: an empty input still has one prefix sum", () => {
+  const result = executeOperation("array", { values: [] }, "prefix-sums", "");
+  expect(result.frames).toHaveLength(1);
+  expect(result.frames[0].nodes.map((node) => node.label)).toEqual(["0"]);
+});
+
+test("array: a range query highlights both prefix boundaries", () => {
+  const result = executeOperation("array", model, "prefix-sums", "2 5");
+  const query = result.frames.at(-1)!;
+  expect(activeIds(query)).toEqual(["item-2", "item-5"]);
+  expect(query.pseudocode).toBe("prefix[5] - prefix[2] = 27 - 7 = 20");
+  expectFrameContract(query);
 });

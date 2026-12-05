@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { lessonOutline, totalLessons, type Lesson, type Module } from "@/app/_lib/content";
+import { useCallback, useEffect, useState } from "react";
+import type { Lesson, Module, OutlineEntry } from "@/app/_lib/content";
 import { completionRatio } from "@/app/_lib/progress/store";
 import { useProgress } from "@/app/_lib/progress/useProgress";
 import { SearchTrigger } from "../SiteSearch";
@@ -13,31 +13,29 @@ import { Practice } from "./Practice";
 import { ProgressRing } from "./ProgressRing";
 import { Quiz } from "./Quiz";
 
-type AdjacentLesson = { module: Module; lesson: Lesson };
+type AdjacentLesson = { href: string; title: string };
 
 type LessonViewProps = {
   lesson: Lesson;
-  module: Module;
+  module: Pick<Module, "id" | "title">;
+  outline: OutlineEntry[];
+  totalLessonCount: number;
   prev?: AdjacentLesson;
   next?: AdjacentLesson;
 };
 
-export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
+export function LessonView({ lesson, module, outline, totalLessonCount, prev, next }: LessonViewProps) {
   const { progress, visit } = useProgress();
   const [stageInfo, setStageInfo] = useState<StageFrameInfo | null>(null);
-  const outline = useMemo(() => lessonOutline(lesson), [lesson]);
   const handleFrameChange = useCallback((info: StageFrameInfo) => setStageInfo(info), []);
 
   useEffect(() => {
     visit(lesson.id);
   }, [lesson.id, visit]);
 
-  const nextHref = next ? `/course/${next.module.id}/${next.lesson.id}` : undefined;
-  const prevHref = prev ? `/course/${prev.module.id}/${prev.lesson.id}` : undefined;
-
   // `[` / `]` move between lessons from anywhere on the page (ShortcutProvider
   // ignores form fields and modifier combos).
-  useLessonNavShortcuts({ prev: prevHref, next: nextHref });
+  useLessonNavShortcuts({ prev: prev?.href, next: next?.href });
 
   return (
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
@@ -98,7 +96,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
               ))}
             </ol>
           </nav>
-          <ProgressRing value={completionRatio(progress, totalLessons())} label="Course complete" size={72} />
+          <ProgressRing value={completionRatio(progress, totalLessonCount)} label="Course complete" size={72} />
         </aside>
 
         <div className="flex min-w-0 flex-col gap-12">
@@ -210,8 +208,8 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
               <Quiz
                 lessonId={lesson.id}
                 questions={lesson.quiz.questions}
-                nextHref={nextHref}
-                nextLabel={next?.lesson.title}
+                nextHref={next?.href}
+                nextLabel={next?.title}
               />
             </div>
           </section>
@@ -257,20 +255,20 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
             <nav aria-label="Lesson navigation" className="mt-6 flex flex-wrap items-center justify-between gap-3">
               {prev ? (
                 <Link
-                  href={`/course/${prev.module.id}/${prev.lesson.id}`}
+                  href={prev.href}
                   className="inline-flex items-center rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11"
                 >
-                  ← {prev.lesson.title.toUpperCase()}
+                  ← {prev.title.toUpperCase()}
                 </Link>
               ) : (
                 <span />
               )}
               {next && (
                 <Link
-                  href={`/course/${next.module.id}/${next.lesson.id}`}
+                  href={next.href}
                   className="inline-flex items-center rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11"
                 >
-                  {next.lesson.title.toUpperCase()} →
+                  {next.title.toUpperCase()} →
                 </Link>
               )}
             </nav>
@@ -301,7 +299,7 @@ export function LessonView({ lesson, module, prev, next }: LessonViewProps) {
           </div>
           {stageInfo && (
             <div className="mt-4 flex items-center justify-between gap-3 border-t border-graphite pt-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog">Complexity</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog">Algorithm complexity</span>
               <span className="text-right font-mono text-[12px] text-mist">{stageInfo.complexity}</span>
             </div>
           )}

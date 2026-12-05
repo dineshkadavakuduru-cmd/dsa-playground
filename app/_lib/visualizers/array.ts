@@ -236,21 +236,71 @@ function windowFrames(model: ArrayModel): StepFrame[] {
       ),
     ];
   }
+  let sum = values.slice(0, WINDOW_SIZE).reduce((total, value) => total + value, 0);
+  let best = sum;
   return starts.map((start, step) => {
     const inWindow = range(WINDOW_SIZE, start);
-    const sum = inWindow.reduce((total, index) => total + values[index], 0);
-    const last = step === starts.length - 1;
+    const incoming = start + WINDOW_SIZE - 1;
+    if (start > 0) sum += values[incoming] - values[start - 1];
+    best = Math.max(best, sum);
     return makeFrame(
       `array-window-${step}`,
       `Window / start ${start}`,
-      last
-        ? `The window covers indices ${start} to ${start + WINDOW_SIZE - 1}, whose values sum to ${sum}. This is the final window position.`
-        : `The window covers indices ${start} to ${start + WINDOW_SIZE - 1}, whose values sum to ${sum}. Sliding right drops index ${start} and adds index ${start + WINDOW_SIZE}.`,
-      `window <- [${start}, ${start + WINDOW_SIZE})`,
+      start === 0
+        ? `The first ${WINDOW_SIZE} values sum to ${sum}. The best so far is ${best}.`
+        : `Drop ${values[start - 1]} and add ${values[incoming]} to get ${sum}. The best so far is ${best}.`,
+      start === 0 ? `sum <- a[0] + a[1] + a[2]` : `sum <- sum - a[${start - 1}] + a[${incoming}]`,
       "O(n)",
       arrayNodes(values, inWindow, range(start)),
     );
   });
+}
+
+function prefixSumFrames({ values }: ArrayModel, input = ""): StepFrame[] {
+  const prefix = [0];
+  const frames = [
+    makeFrame(
+      "array-prefix-empty",
+      "Prefix / empty prefix",
+      "The sum of the first zero elements is zero. This first entry lets the same subtraction formula work at the start of the array.",
+      "prefix[0] <- 0",
+      "O(n) total build",
+      arrayNodes(prefix, [0]),
+    ),
+  ];
+
+  values.forEach((value, index) => {
+    const next = prefix[index] + value;
+    prefix.push(next);
+    frames.push(
+      makeFrame(
+        `array-prefix-${index + 1}`,
+        `Prefix / first ${index + 1} entries`,
+        `Add array[${index}] = ${value} to the previous sum ${prefix[index]}. The first ${index + 1} entries now sum to ${next}.`,
+        `prefix[${index + 1}] <- prefix[${index}] + array[${index}]`,
+        "O(n) total build",
+        arrayNodes(prefix, [index + 1]),
+      ),
+    );
+  });
+  if (!input.trim()) return frames;
+  const boundaries = input.trim().split(/\s+/).map(parseStrictInt);
+  const [left, right] = boundaries;
+  if (boundaries.length !== 2 || !left.ok || !right.ok || left.value < 0 || left.value > right.value || right.value > values.length) {
+    frames.push(makeFrame(
+      "array-prefix-invalid", "Prefix / invalid range", `Provide two indices with 0 ≤ left ≤ right ≤ ${values.length}.`,
+      "require 0 <= left <= right <= n", "O(1) range check", arrayNodes(prefix),
+    ));
+    return frames;
+  }
+  const l = left.value;
+  const r = right.value;
+  const sum = prefix[r] - prefix[l];
+  frames.push(makeFrame(
+    "array-prefix-query", "Prefix / range sum", `The range from index ${l} up to but excluding ${r} sums to ${sum}. Subtract the two highlighted boundary totals.`,
+    `prefix[${r}] - prefix[${l}] = ${prefix[r]} - ${prefix[l]} = ${sum}`, "O(1) query", arrayNodes(prefix, [l, r]),
+  ));
+  return frames;
 }
 
 export const arrayVisualizer: Visualizer<ArrayModel> = {
@@ -281,6 +331,7 @@ export const arrayVisualizer: Visualizer<ArrayModel> = {
     }
     if (operation === "append") return appendFrames(model, input, randomize);
     if (operation === "two-pointers") return { model, frames: twoPointersFrames(model) };
+    if (operation === "prefix-sums") return { model, frames: prefixSumFrames(model, input) };
     return { model, frames: windowFrames(model) };
   },
 };

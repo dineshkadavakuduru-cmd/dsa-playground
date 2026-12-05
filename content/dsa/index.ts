@@ -1,5 +1,6 @@
 import type { Course } from "@/app/_lib/content/schema";
 import { module00Foundations } from "./module-00-foundations";
+import { module01Arrays } from "./module-01-arrays";
 
 export const dsaCourse: Course = {
   id: "dsa",
@@ -7,5 +8,5 @@ export const dsaCourse: Course = {
   title: "Data Structures and Algorithms",
   description:
     "A visual, hands-on course from first principles to interview patterns — learn by seeing and doing.",
-  modules: [module00Foundations],
+  modules: [module00Foundations, module01Arrays],
 };

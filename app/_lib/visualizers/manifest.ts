@@ -322,6 +322,13 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
         inputLabel: "Value",
         placeholder: "no input needed",
       },
+      {
+        value: "prefix-sums",
+        label: "Prefix sums",
+        description: "Build cumulative totals, then optionally subtract the two boundaries of a range.",
+        inputLabel: "Range (optional)",
+        placeholder: "2 5",
+      },
     ],
   },
   "call-stack": {

@@ -73,6 +73,10 @@ export function CodeTabs({ pseudocode, languages, highlight, activeFrame }: Code
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${tab}`}
         data-testid="code-tab-panel"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") event.stopPropagation();
+        }}
         className="overflow-x-auto p-4"
       >
         <ol className="min-w-max font-mono text-[12px] leading-relaxed">
