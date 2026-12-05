@@ -20,6 +20,7 @@ import { graphVisualizer } from "./graph";
 import { bigOVisualizer } from "./big-o";
 import { arrayVisualizer } from "./array";
 import { callStackVisualizer } from "./call-stack";
+import { linkedListVisualizer } from "./linked-list";
 
 export type {
   StructureKind,
@@ -67,6 +68,7 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   "big-o": bigOVisualizer,
   array: arrayVisualizer,
   "call-stack": callStackVisualizer,
+  "linked-list": linkedListVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -132,6 +134,8 @@ export function randomizeModel(kind: StructureKind): StructureModel {
       return { n: Math.floor(Math.random() * 5) + 4 };
     case "array":
       return { values: Array.from({ length: 6 }, pick) };
+    case "linked-list":
+      return { values: Array.from({ length: 5 }, pick) };
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };
   }

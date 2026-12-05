@@ -31,6 +31,8 @@ function importVisualizer(kind: StructureKind): Promise<Visualizer<StructureMode
       return import("./array").then((module) => module.arrayVisualizer);
     case "call-stack":
       return import("./call-stack").then((module) => module.callStackVisualizer);
+    case "linked-list":
+      return import("./linked-list").then((module) => module.linkedListVisualizer);
   }
 }
 

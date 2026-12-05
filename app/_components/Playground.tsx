@@ -55,8 +55,10 @@ const OPERATION_DEFAULTS: Record<string, string> = {
   "graph:dfs": "0",
   "graph:dijkstra": "0 5",
   "array:access": "3",
+  "array:index": "3",
   "array:append": "8",
   "call-stack:factorial": "4",
+  "linked-list:cycle": "2",
 };
 
 const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
@@ -75,6 +77,11 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "big-o:double",
   "array:two-pointers",
   "array:window",
+  "linked-list:singly",
+  "linked-list:doubly",
+  "linked-list:circular",
+  "linked-list:reverse",
+  "linked-list:middle",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -520,6 +527,9 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
     case "array":
       return Array.isArray(candidate.values) &&
         (candidate.values as unknown[]).every((item) => typeof item === "number" && Number.isFinite(item));
+    case "linked-list":
+      return Array.isArray(candidate.values) && candidate.values.length <= 12 &&
+        candidate.values.every((item) => Number.isSafeInteger(item));
     case "call-stack":
       return candidate.fn === "factorial" &&
         Number.isSafeInteger(candidate.n) &&
@@ -599,6 +609,8 @@ function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureMod
       return { n: Math.floor(Math.random() * 5) + 4 };
     case "array":
       return { values: Array.from({ length: 6 }, pick) };
+    case "linked-list":
+      return { values: Array.from({ length: 5 }, pick) };
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };
   }

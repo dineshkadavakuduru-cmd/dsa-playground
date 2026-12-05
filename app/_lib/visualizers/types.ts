@@ -9,7 +9,8 @@ export type StructureKind =
   | 'graph'
   | 'big-o'
   | 'array'
-  | 'call-stack';
+  | 'call-stack'
+  | 'linked-list';
 
 export type Shape = 'box' | 'sphere';
 
@@ -37,6 +38,7 @@ export interface SceneEdge {
   from: string;
   to: string;
   weight?: number;
+  direction?: "next" | "prev";
   active?: boolean;
   path?: boolean;
 }

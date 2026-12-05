@@ -53255,5 +53255,1335 @@
         ]
       }
     ]
+  },
+  "linked-list": {
+    "initialModel": "{\"values\":[12,7,19,4,9]}",
+    "initialFrames": [
+      {
+        "id": "list-ready",
+        "title": "Linked list / ready",
+        "narration": "Each next arrow references the successor of one node.",
+        "pseudocode": "node <- head",
+        "complexity": "O(n) traversal",
+        "camera": null,
+        "array": null,
+        "nodes": [
+          {
+            "id": "item-0",
+            "label": "12",
+            "detail": "head",
+            "shape": "box",
+            "active": true,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -3.6,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-1",
+            "label": "7",
+            "detail": "node 1",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": -1.8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-2",
+            "label": "19",
+            "detail": "node 2",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-3",
+            "label": "4",
+            "detail": "node 3",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 1.8,
+              "y": 0,
+              "z": 0
+            }
+          },
+          {
+            "id": "item-4",
+            "label": "9",
+            "detail": "node 4",
+            "shape": "box",
+            "active": false,
+            "visited": false,
+            "path": false,
+            "position": {
+              "x": 3.6,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "next-0-1",
+            "from": "item-0",
+            "to": "item-1",
+            "direction": "next",
+            "active": true,
+            "path": false,
+            "weight": null
+          },
+          {
+            "id": "next-1-2",
+            "from": "item-1",
+            "to": "item-2",
+            "direction": "next",
+            "active": false,
+            "path": false,
+            "weight": null
+          },
+          {
+            "id": "next-2-3",
+            "from": "item-2",
+            "to": "item-3",
+            "direction": "next",
+            "active": false,
+            "path": false,
+            "weight": null
+          },
+          {
+            "id": "next-3-4",
+            "from": "item-3",
+            "to": "item-4",
+            "direction": "next",
+            "active": false,
+            "path": false,
+            "weight": null
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "op": "reverse",
+        "input": "",
+        "model": "{\"values\":[9,4,19,7,12]}",
+        "frames": [
+          {
+            "id": "list-reverse-start",
+            "title": "Linked list / reverse start",
+            "narration": "The reversed prefix is empty. Save the current node's successor before changing its link.",
+            "pseudocode": "prev <- null; current <- head",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "current",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-0-1",
+                "from": "item-0",
+                "to": "item-1",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-reverse-0",
+            "title": "Linked list / reverse 0",
+            "narration": "Point node 0's next link at null. Continue from saved node 1.",
+            "pseudocode": "saved <- current.next; current.next <- prev; advance",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "prev",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "current",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-reverse-1",
+            "title": "Linked list / reverse 1",
+            "narration": "Point node 1's next link at node 0. Continue from saved node 2.",
+            "pseudocode": "saved <- current.next; current.next <- prev; advance",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "prev",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "current",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-1-0",
+                "from": "item-1",
+                "to": "item-0",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-reverse-2",
+            "title": "Linked list / reverse 2",
+            "narration": "Point node 2's next link at node 1. Continue from saved node 3.",
+            "pseudocode": "saved <- current.next; current.next <- prev; advance",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "prev",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "current",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-1-0",
+                "from": "item-1",
+                "to": "item-0",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-1",
+                "from": "item-2",
+                "to": "item-1",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-reverse-3",
+            "title": "Linked list / reverse 3",
+            "narration": "Point node 3's next link at node 2. Continue from saved node 4.",
+            "pseudocode": "saved <- current.next; current.next <- prev; advance",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "prev",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "current",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-1-0",
+                "from": "item-1",
+                "to": "item-0",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-1",
+                "from": "item-2",
+                "to": "item-1",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-2",
+                "from": "item-3",
+                "to": "item-2",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-reverse-4",
+            "title": "Linked list / reverse 4",
+            "narration": "Point node 4's next link at node 3. Node 4 is the new head.",
+            "pseudocode": "saved <- current.next; current.next <- prev; advance",
+            "complexity": "Θ(n) reversal time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "12",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "7",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "4",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "9",
+                "detail": "head",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-1-0",
+                "from": "item-1",
+                "to": "item-0",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-1",
+                "from": "item-2",
+                "to": "item-1",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-2",
+                "from": "item-3",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-4-3",
+                "from": "item-4",
+                "to": "item-3",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "cycle",
+        "input": "2",
+        "model": "{\"values\":[9,4,19,7,12]}",
+        "frames": [
+          {
+            "id": "list-walkers-start",
+            "title": "Linked list / walkers start",
+            "narration": "Both cursors start at head. Move before checking whether both cursors refer to the same node.",
+            "pseudocode": "slow <- head; fast <- head",
+            "complexity": "O(n) detection time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "9",
+                "detail": "slow · fast",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "4",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "7",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "12",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-0-1",
+                "from": "item-0",
+                "to": "item-1",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-4-2",
+                "from": "item-4",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-walkers-1",
+            "title": "Linked list / walkers 1",
+            "narration": "Slow moves to node 1. Fast moves to node 2.",
+            "pseudocode": "slow <- slow.next; fast <- fast.next.next",
+            "complexity": "O(n) detection time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "9",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "4",
+                "detail": "slow",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "fast",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "7",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "12",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-0-1",
+                "from": "item-0",
+                "to": "item-1",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-4-2",
+                "from": "item-4",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-walkers-2",
+            "title": "Linked list / walkers 2",
+            "narration": "Slow moves to node 2. Fast moves to node 4.",
+            "pseudocode": "slow <- slow.next; fast <- fast.next.next",
+            "complexity": "O(n) detection time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "9",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "4",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "slow",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "7",
+                "detail": "node 3",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "12",
+                "detail": "fast",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-0-1",
+                "from": "item-0",
+                "to": "item-1",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-4-2",
+                "from": "item-4",
+                "to": "item-2",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              }
+            ]
+          },
+          {
+            "id": "list-walkers-3",
+            "title": "Linked list / walkers 3",
+            "narration": "The cursors meet at node 3. A reachable cycle exists.",
+            "pseudocode": "if slow is fast: return true",
+            "complexity": "O(n) detection time, O(1) extra space",
+            "camera": null,
+            "array": null,
+            "nodes": [
+              {
+                "id": "item-0",
+                "label": "9",
+                "detail": "node 0",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-1",
+                "label": "4",
+                "detail": "node 1",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": -1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-2",
+                "label": "19",
+                "detail": "node 2",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 0,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-3",
+                "label": "7",
+                "detail": "slow · fast",
+                "shape": "box",
+                "active": true,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 1.8,
+                  "y": 0,
+                  "z": 0
+                }
+              },
+              {
+                "id": "item-4",
+                "label": "12",
+                "detail": "node 4",
+                "shape": "box",
+                "active": false,
+                "visited": false,
+                "path": false,
+                "position": {
+                  "x": 3.6,
+                  "y": 0,
+                  "z": 0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "next-0-1",
+                "from": "item-0",
+                "to": "item-1",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-1-2",
+                "from": "item-1",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-2-3",
+                "from": "item-2",
+                "to": "item-3",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-3-4",
+                "from": "item-3",
+                "to": "item-4",
+                "direction": "next",
+                "active": true,
+                "path": false,
+                "weight": null
+              },
+              {
+                "id": "next-4-2",
+                "from": "item-4",
+                "to": "item-2",
+                "direction": "next",
+                "active": false,
+                "path": false,
+                "weight": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

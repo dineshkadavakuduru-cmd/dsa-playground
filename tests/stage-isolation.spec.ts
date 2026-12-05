@@ -68,6 +68,7 @@ test.describe("stage isolation", () => {
       "big-o": ["graph", undefined as unknown as string],
       array: ["default", undefined as unknown as string],
       "call-stack": ["default", undefined as unknown as string],
+      "linked-list": ["default", undefined as unknown as string],
     };
     for (const kind of KINDS) {
       for (const frame of [overview(kind)]) {

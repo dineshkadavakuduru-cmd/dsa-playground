@@ -100,3 +100,42 @@ retaining scene snapshots have separate costs.
 | #1480 Running Sum of 1d Array | Easy | `running-sum-of-1d-array` |
 | #303 Range Sum Query - Immutable | Easy | `range-sum-query-immutable` |
 | #724 Find Pivot Index | Easy | `find-pivot-index` |
+
+## Module 2 — Linked lists
+
+An independent reviewer exercised all six registered scenarios, checked 30
+quiz answers, 18 practice answers, six checkpoints and nine complexity
+entries, and ran the three snippets per lesson. No answer key changed.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Singly linked lists | `1, 2, 0, 3, 1` | The narration gave away the successor before the question. It now directs learners to the arrow and reveals the new cursor position on the next frame. |
+| Doubly linked lists | `2, 3, 1, 0, 2` | The first reverse-traversal narration no longer names the answer. All four forward arrows have inverse `prev` arrows. |
+| Circular linked lists | `1, 3, 2, 0, 3` | The checkpoint no longer gives away the closing link in narration. The completion frame marks the returned head without highlighting a further hop. |
+| Reverse a linked list | `2, 0, 3, 1, 2` | Replaced the generic traversal label with the iterative reversal cost. The first step preserves the suffix before clearing the old head's link; the original tail becomes the new head. |
+| Fast and slow pointers | `2, 1, 3, 0, 2` | The opening no longer tells learners to compare pointer identities. The stage finds the odd-length middle; the snippets demonstrate the second middle of an even-length list. |
+| Detect a linked-list cycle | `2, 0, 3, 1, 2` | The meeting frame now shows the identity test and return. For the displayed list the cycle enters at node `2` and the walkers meet at node `3`. |
+
+All 15 distinct lesson URLs (18 occurrences) were fetched. The author's exact
+page GETs returned 200; the reviewer's GETs hit Cloudflare challenges, so the
+reviewer matched the title, slug and difficulty using HTTP-200 responses from
+LeetCode's official problem metadata endpoint. No URLs or metadata needed
+replacing.
+
+| Verified slug | Difficulty |
+| --- | --- |
+| `design-linked-list` | Medium |
+| `middle-of-the-linked-list` | Easy |
+| `merge-two-sorted-lists` | Easy |
+| `lru-cache` | Medium |
+| `flatten-a-multilevel-doubly-linked-list` | Medium |
+| `design-browser-history` | Medium |
+| `rotate-list` | Medium |
+| `design-circular-queue` | Medium |
+| `linked-list-cycle` | Easy |
+| `reverse-linked-list` | Easy |
+| `reverse-linked-list-ii` | Medium |
+| `palindrome-linked-list` | Easy |
+| `remove-nth-node-from-end-of-list` | Medium |
+| `linked-list-cycle-ii` | Medium |
+| `find-the-duplicate-number` | Medium |

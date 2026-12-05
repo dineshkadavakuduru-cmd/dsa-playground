@@ -230,6 +230,7 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
   const start = positions[edge.from] ?? { x: 0, y: 0, z: 0 };
   const end = positions[edge.to] ?? { x: 0, y: 0, z: 0 };
   const color = edge.active ? EDGE_ACTIVE : edge.path ? EDGE_PATH : EDGE_REST;
+  if (edge.direction) return <DirectedEdge start={start} end={end} color={color} edge={edge} />;
   const midpoint: [number, number, number] = [(start.x + end.x) / 2, (start.y + end.y) / 2 + 0.32, (start.z + end.z) / 2];
   return (
     <group>
@@ -250,6 +251,33 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
           </div>
         </Html>
       )}
+    </group>
+  );
+}
+
+function DirectedEdge({ start, end, color, edge }: { start: Vec3; end: Vec3; color: string; edge: SceneEdge }) {
+  const a = new THREE.Vector3(start.x, start.y, start.z);
+  const b = new THREE.Vector3(end.x, end.y, end.z);
+  const offset = a.y === b.y ? (edge.direction === "prev" ? 0.32 : -0.24) : 0;
+  a.y += offset;
+  b.y += offset;
+  let points = [a, b];
+  if (edge.from === edge.to) {
+    points = [a, a.clone().add(new THREE.Vector3(-0.8, -1, 0)), a.clone().add(new THREE.Vector3(0.8, -1, 0)), b];
+  } else if (Math.abs(a.x - b.x) > 3.2 && a.y === b.y) {
+    points = [a, a.clone().add(new THREE.Vector3(0, -1.1, 0)), b.clone().add(new THREE.Vector3(0, -1.1, 0)), b];
+  }
+  const rear = points[points.length === 4 ? 1 : 0];
+  const front = points[points.length === 4 ? 2 : 1];
+  const direction = front.clone().sub(rear).normalize();
+  const tip = rear.clone().lerp(front, 0.6);
+  const base = tip.clone().addScaledVector(direction, -0.23);
+  const side = new THREE.Vector3(-direction.y, direction.x, 0).multiplyScalar(0.13);
+  const arrow = [base.clone().add(side), tip, base.clone().sub(side)];
+  return (
+    <group>
+      <Line points={points} color={color} lineWidth={edge.active ? 3 : 1.6} />
+      <Line points={arrow} color={color} lineWidth={edge.active ? 3 : 1.6} />
     </group>
   );
 }

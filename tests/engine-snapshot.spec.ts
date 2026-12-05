@@ -115,6 +115,7 @@ const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
     ["window", ""],
   ],
   "call-stack": [["factorial", "4"]],
+  "linked-list": [["reverse", ""], ["cycle", "2"]],
 };
 
 function serializeFrame(frame: StepFrame) {
@@ -144,6 +145,7 @@ function serializeFrame(frame: StepFrame) {
       id: edge.id,
       from: edge.from,
       to: edge.to,
+      ...(edge.direction && { direction: edge.direction }),
       active: edge.active ?? false,
       path: edge.path ?? false,
       weight: edge.weight ?? null,

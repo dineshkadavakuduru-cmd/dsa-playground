@@ -346,6 +346,20 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
       },
     ],
   },
+  "linked-list": {
+    label: "Linked list",
+    short: "Node links",
+    description: "Follow one-way and two-way links, reverse a list, and trace two-cursor algorithms.",
+    complexity: "O(n) traversal",
+    operations: [
+      { value: "singly", label: "Walk next", description: "Follow next from head to null.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "doubly", label: "Walk prev", description: "Trace a doubly linked list from tail to head.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "circular", label: "One lap", description: "Follow the tail-to-head link in a circular list.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "reverse", label: "Reverse", description: "Save the suffix and turn each next link around.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "middle", label: "Find middle", description: "Move the fast pointer twice as quickly as the slow one.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "cycle", label: "Detect cycle", description: "Link the tail to an index, or use −1 for an acyclic list.", inputLabel: "Entry index", placeholder: "2" },
+    ],
+  },
 };
 
 export const VISUALIZER_IDS = Object.keys(MANIFEST) as StructureKind[];
