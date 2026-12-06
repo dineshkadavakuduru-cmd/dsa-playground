@@ -19,12 +19,12 @@ links remain supported.
 
 ## Numbers vs. baseline
 
-The first production build with all 20 lessons and 13 visualizers measured:
+The final local production build with all 20 lessons and 13 visualizers measured:
 
 | First Load JS | Baseline | M1 build | Change |
 | --- | ---: | ---: | ---: |
 | Landing | 191 kB | 113 kB | −78 kB |
-| Lesson route | 164 kB | 148 kB | −16 kB |
+| Lesson route | 164 kB | 149 kB | −15 kB |
 | Lab route | 136 kB | 127 kB | −9 kB |
 
 All configured bundle limits passed. See [performance budgets](PERF.md) for
