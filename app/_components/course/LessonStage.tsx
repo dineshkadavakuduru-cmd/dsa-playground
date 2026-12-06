@@ -182,76 +182,80 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
         </span>
       </div>
 
-      <div className="relative h-[300px] overflow-hidden bg-void md:h-[420px]">
-        <CanvasErrorBoundary>
-          <StageCanvas frame={frame} kind={kind} />
-        </CanvasErrorBoundary>
-      </div>
-
-      <div
-        role="toolbar"
-        aria-label="Playback controls"
-        aria-keyshortcuts="Space ArrowLeft ArrowRight"
-        tabIndex={0}
-        data-testid="lesson-stage-controls"
-        className="sticky top-0 z-20 flex flex-wrap items-center gap-3 rounded-b-panel border-t border-graphite bg-obsidian px-5 py-4"
-      >
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={stepBack}
-            disabled={!canBack}
-            aria-label="Step back one frame"
-            data-testid="lesson-step-back"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            onClick={togglePlayback}
-            disabled={total < 2}
-            aria-label={playing ? "Pause playback" : "Play frames"}
-            data-testid="lesson-play"
-            className="h-10 w-10 rounded-lab bg-accent font-mono text-[13px] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
-          >
-            {playing ? "Ⅱ" : "▶"}
-          </button>
-          <button
-            type="button"
-            onClick={stepForward}
-            disabled={!canForward}
-            aria-label="Step forward one frame"
-            data-testid="lesson-step-forward"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
-          >
-            →
-          </button>
-          <button
-            type="button"
-            onClick={restart}
-            disabled={frameIndex === 0}
-            aria-label="Restart playback from first frame"
-            data-testid="lesson-restart"
-            className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
-          >
-            ↺
-          </button>
+      {/* On mobile, keep the sticky toolbar within the canvas area so it
+          scrolls away before narration and predictions reach the top. */}
+      <div className="flex flex-col md:contents">
+        <div className="relative h-[300px] overflow-hidden bg-void md:h-[420px]">
+          <CanvasErrorBoundary>
+            <StageCanvas frame={frame} kind={kind} />
+          </CanvasErrorBoundary>
         </div>
-        <label className="flex flex-1 items-center gap-3">
-          <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-fog">Speed</span>
-          <input
-            type="range"
-            min="0.5"
-            max="2"
-            step="0.1"
-            value={speed}
-            onChange={(event) => setSpeed(Number(event.target.value))}
-            aria-label="Playback speed"
-            className="h-1 w-full min-w-[120px] cursor-pointer accent-accent max-md:min-h-11"
-          />
-          <span className="w-10 shrink-0 text-right font-mono text-[10px] text-fog">{speed.toFixed(1)}x</span>
-        </label>
+
+        <div
+          role="toolbar"
+          aria-label="Playback controls"
+          aria-keyshortcuts="Space ArrowLeft ArrowRight"
+          tabIndex={0}
+          data-testid="lesson-stage-controls"
+          className="sticky top-0 z-20 flex flex-wrap items-center gap-3 border-graphite bg-obsidian px-5 py-4 max-md:order-first max-md:border-b md:rounded-b-panel md:border-t"
+        >
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={stepBack}
+              disabled={!canBack}
+              aria-label="Step back one frame"
+              data-testid="lesson-step-back"
+              className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={togglePlayback}
+              disabled={total < 2}
+              aria-label={playing ? "Pause playback" : "Play frames"}
+              data-testid="lesson-play"
+              className="h-10 w-10 rounded-lab bg-accent font-mono text-[13px] text-void transition-all hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
+            >
+              {playing ? "Ⅱ" : "▶"}
+            </button>
+            <button
+              type="button"
+              onClick={stepForward}
+              disabled={!canForward}
+              aria-label="Step forward one frame"
+              data-testid="lesson-step-forward"
+              className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
+            >
+              →
+            </button>
+            <button
+              type="button"
+              onClick={restart}
+              disabled={frameIndex === 0}
+              aria-label="Restart playback from first frame"
+              data-testid="lesson-restart"
+              className="h-10 w-10 rounded-lab border border-graphite bg-obsidian font-mono text-[13px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px disabled:cursor-not-allowed disabled:opacity-35 max-md:min-h-11 max-md:min-w-11"
+            >
+              ↺
+            </button>
+          </div>
+          <label className="flex flex-1 items-center gap-3">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-fog">Speed</span>
+            <input
+              type="range"
+              min="0.5"
+              max="2"
+              step="0.1"
+              value={speed}
+              onChange={(event) => setSpeed(Number(event.target.value))}
+              aria-label="Playback speed"
+              className="h-1 w-full min-w-[120px] cursor-pointer accent-accent max-md:min-h-11"
+            />
+            <span className="w-10 shrink-0 text-right font-mono text-[10px] text-fog">{speed.toFixed(1)}x</span>
+          </label>
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-2 border-t border-graphite px-5 py-3">

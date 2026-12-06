@@ -12,6 +12,62 @@ const MOBILE_WIDTH = 375;
 const MIN_TAP_TARGET = 44;
 const ROUNDING_TOLERANCE = 1;
 
+const STICKY_LESSONS = [
+  "/course/foundations/big-o-notation",
+  "/course/arrays-and-strings/prefix-sums",
+  "/course/linked-lists/linked-list-cycle-detection",
+  "/course/stacks-and-queues/circular-queue",
+];
+
+for (const route of STICKY_LESSONS) {
+  test(`visual: pinned controls with an open prediction on ${route} @ 375px`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.setViewportSize({ width: MOBILE_WIDTH, height: 812 });
+    await page.goto(route);
+
+    const controls = page.getByTestId("lesson-stage-controls");
+    const predict = page.getByTestId("lesson-predict");
+    const forward = page.getByTestId("lesson-step-forward");
+    await expect(controls).toBeVisible();
+    while (!(await predict.isVisible())) {
+      await expect(forward).toBeEnabled();
+      await forward.click();
+    }
+    await expect(forward).toBeDisabled();
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    const controlsTop = await controls.evaluate((element) => element.getBoundingClientRect().top + window.scrollY);
+    for (const offset of [1, 35, 70, 125]) {
+      const scrollY = controlsTop + offset;
+      await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), scrollY);
+      expect(Math.abs(await page.evaluate(() => window.scrollY) - scrollY)).toBeLessThanOrEqual(ROUNDING_TOLERANCE);
+      await expect(predict).toBeInViewport();
+      const { top, overlaps } = await controls.evaluate((element, tolerance) => {
+        const toolbar = element.getBoundingClientRect();
+        const candidates = document.querySelectorAll(
+          "main section h2, main section h3, main section p:not(.sr-only), [data-testid='lesson-predict'] button",
+        );
+        const overlaps = Array.from(candidates).filter((candidate) => {
+          if (element.contains(candidate)) return false;
+          const rect = candidate.getBoundingClientRect();
+          const overlapX = Math.min(toolbar.right, rect.right) - Math.max(toolbar.left, rect.left);
+          const overlapY = Math.min(toolbar.bottom, rect.bottom) - Math.max(toolbar.top, rect.top);
+          return overlapX > tolerance && overlapY > tolerance;
+        }).map((candidate) => candidate.textContent?.trim());
+        return { top: toolbar.top, overlaps };
+      }, ROUNDING_TOLERANCE);
+      expect(Math.abs(top), `toolbar is pinned at scroll offset ${offset}`).toBeLessThanOrEqual(ROUNDING_TOLERANCE);
+      expect(overlaps, `content under the pinned toolbar at offset ${offset}`).toEqual([]);
+    }
+
+    const narration = page.locator(".current-narration");
+    await narration.evaluate((element) => element.scrollIntoView({ block: "start", behavior: "instant" }));
+    await expect(narration).toBeInViewport();
+    await expect(predict).toBeInViewport();
+    expect(await controls.evaluate((element) => element.getBoundingClientRect().bottom)).toBeLessThanOrEqual(0);
+  });
+}
+
 for (const route of LESSON_ROUTES) {
   for (const width of WIDTHS) {
     test(`visual: ${route} @ ${width}px`, async ({ page }) => {
