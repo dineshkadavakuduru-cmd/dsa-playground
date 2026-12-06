@@ -2,6 +2,7 @@
   "/": 130,
   "/[structure]": 150,
   "/course": 150,
+  "/course/[module]": 150,
   "/course/[module]/[lesson]": 180,
   "/lab": 120,
   "shared": 120

@@ -3,13 +3,13 @@
 Source of truth for budgets: `docs/perf-budgets.json` (machine-readable, enforced by `npm run check:budgets`).
 Prose rationale: `docs/COURSE_SPEC.md` §15 (Performance budgets).
 
-Measured with `npm run build` (Next.js 15.5.29). The **First Load JS** column is Next's route size (route chunk + shared runtime). `npm run check:budgets` runs the build, parses its route table, and fails if a budget is exceeded or a budgeted route is missing. GitHub Actions runs the check on pull requests and pushes to `main`.
+Measured with `npm run build` (Next.js 15.5.29). The **First Load JS** column is Next's route size (route chunk + shared runtime). `npm run check:budgets` runs the build, parses its route table, and fails if a budget is exceeded or a budgeted route is missing. On pull requests and pushes to `main`, GitHub Actions runs typecheck, lint, and logic tests before the budget check.
 
 | Route | First Load JS | Budget | Status |
 | --- | ---: | ---: | --- |
 | `/` (landing) | **113 kB** | ≤ 130 kB | **within budget** |
 | `/course` (roadmap) | 138 kB | ≤ 150 kB | within budget |
-| `/course/[module]` | 137 kB | — | no explicit budget |
+| `/course/[module]` | 137 kB | ≤ 150 kB | within budget |
 | `/course/[module]/[lesson]` | **149 kB** | ≤ 180 kB | within budget |
 | `/[structure]` (lab playground, e.g. `/stack`) | 127 kB | ≤ 150 kB | within budget |
 | `/lab` (lab index) | 109 kB | ≤ 120 kB | within budget |
