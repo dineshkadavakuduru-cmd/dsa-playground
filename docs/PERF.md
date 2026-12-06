@@ -8,10 +8,10 @@ Measured with `npm run build` (Next.js 15.5.24). The **First Load JS** column is
 | Route | First Load JS | Budget | Status |
 | --- | ---: | ---: | --- |
 | `/` (landing) | **113 kB** | ≤ 130 kB | **within budget** |
-| `/course` (roadmap) | 137 kB | ≤ 150 kB | within budget |
+| `/course` (roadmap) | 138 kB | ≤ 150 kB | within budget |
 | `/course/[module]` | 137 kB | — | no explicit budget |
-| `/course/[module]/[lesson]` | **146 kB** | ≤ 180 kB | within budget |
-| `/[structure]` (lab playground, e.g. `/stack`) | 126 kB | ≤ 150 kB | within budget |
+| `/course/[module]/[lesson]` | **148 kB** | ≤ 180 kB | within budget |
+| `/[structure]` (lab playground, e.g. `/stack`) | 127 kB | ≤ 150 kB | within budget |
 | `/lab` (lab index) | 109 kB | ≤ 120 kB | within budget |
 | shared by all routes | 103 kB | ≤ 120 kB | within budget |
 
@@ -23,6 +23,8 @@ Adding Module 1 exposed a separate eager dependency: the roadmap and lesson
 client shells pulled in the full curriculum. Passing module summaries and
 lesson navigation from the server brought `/course` from 153 to 137 kB and
 the lesson route from 162 to 146 kB, with all eight lessons present.
+The first production build with all 20 lessons and 13 visualizers measured
+148 kB for lessons, 16 kB below the eager baseline.
 
 - **Per-visualizer chunks** — `registry.ts` maps each `StructureKind` to its own `import("./<kind>")` chunk behind `loadVisualizer`, and `structures.ts` exposes only the pure `manifest.ts` catalog (`STRUCTURES`, `OPERATIONS`, `VISUALIZER_IDS`) to routes. A route that imports `app/_lib/structures` therefore no longer bundles all seven visualizers: `/[structure]` 136 → 125 kB and the lesson route 164 → 152 kB. The engines live in `all.ts`, which is test-only and never imported under `app/`.
 - **GSAP + ScrollTrigger** — dynamically `import()`ed inside the effects that set up the landing hero morph and the roadmap path. No top-level import; reduced motion never loads them. `/` 191 → 146 kB, `/course` 186 → 142 kB.

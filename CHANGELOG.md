@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Made horizontally scrolling code panels keyboard-focusable and kept arrow keys inside the focused listing.
+- Corrected the Big-O stage's logarithmic rounding explanation and clarified that the quiz asks for a tight upper bound.
 - **WCAG AA text contrast.** Muted metadata `--color-ash` was 3.45:1 on the canvas; it is now `#7c828b` (≥ 4.5:1 on every dark surface). axe `color-contrast` violations drop to zero on `/`, every lab route, `/course`, and a lesson.
 - **Frame-dot accessible names.** Playback frame buttons showed a zero-padded number ("01") but announced "Go to frame 1", so the accessible name did not contain the visible text. The name now includes it, on both the lab stage and the lesson stage; axe `label-content-name-mismatch` drops to zero.
 - **Cross-stage legend leak (BST).** The "bf N — balance factor" legend entry is now rendered only on the AVL stage. It previously appeared on the BST stage too, even though BST frames never emit a balance factor.
@@ -12,7 +14,7 @@
 
 ### Changed
 
-- **Visualizers are lazy-loaded per route.** Each visualizer is now its own dynamic-import chunk behind `loadVisualizer()`, with a pure-data `manifest.ts` for metadata. Lesson route 164 → 152 kB and `/[structure]` 136 → 125 kB. A bundle-budget check (`npm run check:budgets`, budgets in `docs/perf-budgets.json`) now fails CI when any route exceeds its budget.
+- **Visualizers are lazy-loaded per route.** Lesson and roadmap shells receive data from the server without eagerly importing the full curriculum. GitHub Actions enforces the [documented JavaScript budgets](docs/PERF.md).
 - **Playwright never reuses an existing dev server**, so an unrelated app on the same port can no longer cause false passes; the port is read from `PORT`.
 - **Landing first-load JS 191 kB → 113 kB.** anime.js, GSAP + ScrollTrigger, the R3F hero, and the progress store (`zod`) are now deferred out of the initial bundle (dynamic import / `next/dynamic`). Budgets and per-route numbers are recorded in `docs/PERF.md`.
 - **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.
@@ -23,8 +25,10 @@
 
 ### Added
 
+- **Modules 0–3:** 20 independently fact-checked lessons on foundations, arrays and strings, linked lists, and stacks and queues, with interactive checkpoints, quizzes, and 60 runnable code examples.
+- **Seven course visualizers in the free-play lab:** Big-O, array, call stack, linked list, circular queue, deque, and monotonic stack.
+- **Accessible concept diagrams.** SVG explainers honor reduced motion, and lessons provide a text alternative for the active 3D frame.
 - **Programmatic visual assertions.** `tests/visual-assertions.spec.ts` checks every lesson at 375/768/1440 for horizontal overflow, a non-blank canvas (pixel-variance), sticky-control overlap, ≥44px mobile tap targets, and clipped overlay text.
-- **Big-O visualizer and the first complete lesson.** A `big-o` visualizer (growth curves drawn as 3D points on the shared stage) plus a fully complete Module 0 lesson, "Big-O notation" — hook through recap, a 5-question quiz, three practice exercises, and line-synced C++/Java/Python code tabs. The frame generator has 9 tests against an independent reference implementation.
 - **Snippet verification gate.** `npm run verify:snippets` compiles and runs every C++/Java/Python snippet in the course content once (dev-only `tsx`, ADR-0009).
 - **Live landing hero (D1).** The landing's decorative card is replaced by a React Three Fiber scene that morphs a stack into a tree and then a graph on scroll (GSAP + ScrollTrigger), with a "Start course" CTA and a progress-aware "Continue". Reduced-motion renders a static frame.
 - **Roadmap motion and 3D lighting (D4).** `/course` gains a scroll-driven skill-path spine; the 3D stage gains an offline `Environment`/`Lightformer` IBL plus rim/key light so resting nodes read dimensionally (acid still means active).
@@ -44,4 +48,8 @@
 ### Test infrastructure
 
 - `playwright.config.ts` now runs single-worker and retries once locally, fixing intermittent `page` setup timeouts caused by headless Chromium sharing one SwiftShader GL context pool across parallel WebGL pages.
-- `playwright.logic.config.ts` matches the three pure-logic specs.
+- The server-free logic suite includes frame generators, registry and course validation, and progress tests.
+
+### Security
+
+- Patched Next.js to 15.5.29 and refreshed the affected transitive dependencies.
