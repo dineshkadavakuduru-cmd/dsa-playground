@@ -104,6 +104,8 @@ export function Playground({ kind }: PlaygroundProps) {
   // Set the moment a RUN/RANDOMIZE handler fires so the async initial load
   // cannot resolve later and overwrite the user's result.
   const userActedRef = useRef(false);
+  const benchEditedRef = useRef(false);
+  const [benchReady, setBenchReady] = useState(false);
   const [frames, setFrames] = useState<StepFrame[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [operation, setOperation] = useState(() => OPERATIONS[kind][0].value);
@@ -117,22 +119,25 @@ export function Playground({ kind }: PlaygroundProps) {
 
   useEffect(() => {
     let cancelled = false;
-    userActedRef.current = false;
     const frame = window.requestAnimationFrame(() => {
+      setBenchReady(true);
       void loadVisualizer(kind).then((visualizer) => {
         if (cancelled || userActedRef.current) return;
         visualizerRef.current = visualizer;
         const initial = visualizer.initialModel();
-        const scenario = readScenario(initial);
-        const scenarioModel = scenario?.kind === kind ? scenario.model : initial;
-        const scenarioOperation = scenario?.kind === kind ? scenario.operation : OPERATIONS[kind][0].value;
-        modelRef.current = scenarioModel;
-        setFrames(visualizer.initialFrames(scenarioModel));
-        setStepIndex(0);
-        setOperation(scenarioOperation);
-        setInput(scenario?.kind === kind ? scenario.input : defaultInputFor(kind, scenarioOperation));
-        setHistory(scenario?.kind === kind ? scenario.history ?? [] : []);
-        setPlaying(false);
+        const restored = readScenario(initial);
+        const scenario = restored?.kind === kind ? restored : null;
+        const model = scenario?.model ?? initial;
+        modelRef.current = model;
+        setFrames(visualizer.initialFrames(model));
+        if (scenario) {
+          setHistory(scenario.history ?? []);
+          // Restore the shared bench settings only if nobody has edited them.
+          if (!benchEditedRef.current) {
+            setOperation(scenario.operation);
+            setInput(scenario.input);
+          }
+        }
       });
     });
     return () => {
@@ -188,6 +193,17 @@ export function Playground({ kind }: PlaygroundProps) {
   }, []);
 
   const inputRequired = !NO_INPUT_OPERATIONS.has(`${kind}:${operation}`);
+
+  const changeOperation = (value: string) => {
+    benchEditedRef.current = true;
+    setOperation(value);
+    setInput(defaultInputFor(kind, value));
+  };
+
+  const changeInput = (value: string) => {
+    benchEditedRef.current = true;
+    setInput(value);
+  };
 
   const runOperation = async () => {
     userActedRef.current = true;
@@ -289,7 +305,7 @@ export function Playground({ kind }: PlaygroundProps) {
             <button type="button" onClick={shareScenario} data-testid="copy-scenario" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
               {copied ? "LINK COPIED" : "COPY SCENARIO"}
             </button>
-            <button type="button" onClick={randomizeStructure} data-testid="randomize-structure" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
+            <button type="button" onClick={randomizeStructure} disabled={!benchReady} data-testid="randomize-structure" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
               RANDOMIZE
             </button>
           </div>
@@ -340,7 +356,7 @@ export function Playground({ kind }: PlaygroundProps) {
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <label className="col-span-2" htmlFor="operation-select">
                   <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-ash">Operation</span>
-<select id="operation-select" value={operation} onChange={(event) => { setOperation(event.target.value); setInput(defaultInputFor(kind, event.target.value)); }} data-testid="operation-select" className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-mist outline-none transition-colors focus:border-mist">
+                    <select id="operation-select" value={operation} onChange={(event) => changeOperation(event.target.value)} disabled={!benchReady} data-testid="operation-select" className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-mist outline-none transition-colors focus:border-mist">
                       {OPERATIONS[kind].map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
                 </label>
@@ -351,7 +367,7 @@ export function Playground({ kind }: PlaygroundProps) {
                       <span data-testid="vertex-label-guidance" className="font-mono text-[10px] text-accent">Single integer or blank for auto</span>
                     )}
                   </div>
-                  <input id="operation-input" value={input} onChange={(event) => setInput(event.target.value)} disabled={mode === "random" || !inputRequired} placeholder={operationDefinition.placeholder} data-testid="operation-input" aria-describedby={`operation-description${kind === "graph" && operation === "add-vertex" ? " vertex-hint" : ""}`} className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors placeholder:text-ash focus:border-mist disabled:cursor-not-allowed disabled:text-ash" />
+                  <input id="operation-input" value={input} onChange={(event) => changeInput(event.target.value)} disabled={!benchReady || mode === "random" || !inputRequired} placeholder={operationDefinition.placeholder} data-testid="operation-input" aria-describedby={`operation-description${kind === "graph" && operation === "add-vertex" ? " vertex-hint" : ""}`} className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors placeholder:text-ash focus:border-mist disabled:cursor-not-allowed disabled:text-ash" />
                   {kind === "graph" && operation === "add-vertex" && (
                     <span id="vertex-hint" data-testid="vertex-label-hint" className="mt-1 block font-mono text-[10px] leading-relaxed text-fog">Labels must be a single integer or left blank for automatic assignment.</span>
                   )}
@@ -365,7 +381,8 @@ export function Playground({ kind }: PlaygroundProps) {
                     <button
                       key={value}
                       type="button"
-                      onClick={() => setMode(value)}
+                       onClick={() => setMode(value)}
+                       disabled={!benchReady}
                       data-testid={`mode-${value}`}
                       aria-pressed={mode === value}
                       className={`flex-1 rounded-[4px] px-2 py-1.5 font-mono text-[10px] transition-all ${mode === value ? "bg-accent text-void" : "text-fog hover:text-bone"}`}
@@ -375,7 +392,7 @@ export function Playground({ kind }: PlaygroundProps) {
                   ))}
                 </div>
               </div>
-              <button type="button" onClick={runOperation} data-testid="run-operation" className="mt-4 flex h-10 w-full items-center justify-center rounded-lab bg-accent px-4 font-mono text-[11px] font-medium tracking-[0.08em] text-void transition-all hover:brightness-110 active:translate-y-px">
+              <button type="button" onClick={runOperation} disabled={!benchReady} data-testid="run-operation" className="mt-4 flex h-10 w-full items-center justify-center rounded-lab bg-accent px-4 font-mono text-[11px] font-medium tracking-[0.08em] text-void transition-all hover:brightness-110 active:translate-y-px">
                 RUN {operationDefinition.label.toUpperCase()}
               </button>
               <div className="mt-5 border-t border-graphite pt-4">
