@@ -54,6 +54,12 @@ export interface CallStackModel {
   n: number;
 }
 
+export interface RingBufferModel {
+  slots: Array<number | null>;
+  head: number;
+  size: number;
+}
+
 export type StructureModel =
   | StackModel
   | QueueModel
@@ -62,7 +68,8 @@ export type StructureModel =
   | GraphModel
   | BigOModel
   | ArrayModel
-  | CallStackModel;
+  | CallStackModel
+  | RingBufferModel;
 
 export const MAX_INPUT_VALUE = 100000;
 

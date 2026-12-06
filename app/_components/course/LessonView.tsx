@@ -8,6 +8,7 @@ import { useProgress } from "@/app/_lib/progress/useProgress";
 import { SearchTrigger } from "../SiteSearch";
 import { useLessonNavShortcuts } from "../ShortcutProvider";
 import { CodeTabs } from "./CodeTabs";
+import { ConceptDiagram } from "./ConceptDiagram";
 import { LessonStage, type StageFrameInfo } from "./LessonStage";
 import { Practice } from "./Practice";
 import { ProgressRing } from "./ProgressRing";
@@ -116,9 +117,7 @@ export function LessonView({ lesson, module, outline, totalLessonCount, prev, ne
                 <p className="mt-3 max-w-[68ch] text-[15px] leading-relaxed text-fog">{section.body}</p>
               ) : (
                 <div className="mt-4 rounded-panel border border-graphite bg-carbon p-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog">
-                    Explainer / {section.explainer}
-                  </div>
+                  <ConceptDiagram diagram={section.explainer} />
                   {section.caption && (
                     <p className="mt-2 max-w-[68ch] text-[14px] leading-relaxed text-mist">{section.caption}</p>
                   )}

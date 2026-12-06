@@ -139,3 +139,41 @@ replacing.
 | `remove-nth-node-from-end-of-list` | Medium |
 | `linked-list-cycle-ii` | Medium |
 | `find-the-duplicate-number` | Medium |
+
+## Module 3 — Stacks and queues
+
+The independent reviewer checked all 30 quiz answers, 18 practice answers,
+six generated checkpoints, algorithms, code highlights, and all 18 runnable
+snippets. The answer keys were correct; two deque questions needed explicit
+preconditions.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Stacks | `2, 0, 3, 1, 2` | Qualified the reused engine and lab's dynamic-array push as amortized, and described the active end without implying a geometric direction. |
+| Queues | `2, 1, 0, 3, 2` | The first frame now selects `4`; the second shows `8` at the front and identifies the compaction as display only. Scoped constant-time dequeue to a linked queue and split the Java/Python peek and remove lines so each highlights the right frame. |
+| Circular queue | `0, 2, 1, 3, 2` | Fixed a C++ highlight that landed on the slot-array declaration. Distinguished the candidate insertion slot from the back marker, and identified the snippet's dequeue as a follow-up. Enqueue of `8` wraps to slot `0`; head stays `2` and size becomes `4`. |
+| Deque | `2, 0, 3, 1, 2` | Split locating the new front from writing and updating head. Quiz q4 now assumes free capacity and q5 assumes at least two items. Push-front of `4` wraps head from `0` to `4`. |
+| Monotonic stack | `1, 0, 3, 2, 1` | Included the displayed pop, wait assignment and push in code highlights, clarified the stack recheck and non-increasing temperature invariant, and corrected the stock-span practice tag. Equal temperatures stay pending; the final waits are `[1, 3, 2, 1, 0]`. |
+| Stack and queue applications | `1, 2, 0, 3, 2` | Highlighted the undo pop on the removal frame, marked inverse application and recording redo as outside the stage, and explained what redo reapplies and transfers. |
+
+All **15 distinct stored URLs** returned HTTP 200 to the reviewer, sometimes
+after a bot challenge. Official GraphQL confirmed the problem ID, slug, title
+and difficulty for every URL. No links needed replacing.
+
+| Problem | Difficulty | Verified slug |
+| --- | --- | --- |
+| #20 Valid Parentheses | Easy | `valid-parentheses` |
+| #155 Min Stack | Medium | `min-stack` |
+| #225 Implement Stack using Queues | Easy | `implement-stack-using-queues` |
+| #933 Number of Recent Calls | Easy | `number-of-recent-calls` |
+| #232 Implement Queue using Stacks | Easy | `implement-queue-using-stacks` |
+| #2073 Time Needed to Buy Tickets | Easy | `time-needed-to-buy-tickets` |
+| #622 Design Circular Queue | Medium | `design-circular-queue` |
+| #641 Design Circular Deque | Medium | `design-circular-deque` |
+| #239 Sliding Window Maximum | Hard | `sliding-window-maximum` |
+| #862 Shortest Subarray with Sum at Least K | Hard | `shortest-subarray-with-sum-at-least-k` |
+| #739 Daily Temperatures | Medium | `daily-temperatures` |
+| #496 Next Greater Element I | Easy | `next-greater-element-i` |
+| #901 Online Stock Span | Medium | `online-stock-span` |
+| #394 Decode String | Medium | `decode-string` |
+| #71 Simplify Path | Medium | `simplify-path` |

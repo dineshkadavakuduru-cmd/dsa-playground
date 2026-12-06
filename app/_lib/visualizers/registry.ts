@@ -33,6 +33,12 @@ function importVisualizer(kind: StructureKind): Promise<Visualizer<StructureMode
       return import("./call-stack").then((module) => module.callStackVisualizer);
     case "linked-list":
       return import("./linked-list").then((module) => module.linkedListVisualizer);
+    case "circular-queue":
+      return import("./circular-queue").then((module) => module.circularQueueVisualizer);
+    case "deque":
+      return import("./deque").then((module) => module.dequeVisualizer);
+    case "monotonic-stack":
+      return import("./monotonic-stack").then((module) => module.monotonicStackVisualizer);
   }
 }
 

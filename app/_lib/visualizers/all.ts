@@ -21,6 +21,9 @@ import { bigOVisualizer } from "./big-o";
 import { arrayVisualizer } from "./array";
 import { callStackVisualizer } from "./call-stack";
 import { linkedListVisualizer } from "./linked-list";
+import { circularQueueVisualizer } from "./circular-queue";
+import { dequeVisualizer } from "./deque";
+import { monotonicStackVisualizer } from "./monotonic-stack";
 
 export type {
   StructureKind,
@@ -69,6 +72,9 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   array: arrayVisualizer,
   "call-stack": callStackVisualizer,
   "linked-list": linkedListVisualizer,
+  "circular-queue": circularQueueVisualizer,
+  deque: dequeVisualizer,
+  "monotonic-stack": monotonicStackVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -135,6 +141,14 @@ export function randomizeModel(kind: StructureKind): StructureModel {
     case "array":
       return { values: Array.from({ length: 6 }, pick) };
     case "linked-list":
+      return { values: Array.from({ length: 5 }, pick) };
+    case "circular-queue":
+    case "deque": {
+      const visualizer = kind === "deque" ? dequeVisualizer : circularQueueVisualizer;
+      const model = visualizer.initialModel();
+      return { ...model, slots: model.slots.map((value) => value === null ? null : pick()) };
+    }
+    case "monotonic-stack":
       return { values: Array.from({ length: 5 }, pick) };
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };

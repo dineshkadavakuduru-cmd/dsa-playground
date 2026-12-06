@@ -97,6 +97,15 @@ test("arrays-and-strings code panel can be focused and scrolled with the keyboar
   await expect.poll(() => panel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
 });
 
+test("foundations exposes a static growth diagram and a text alternative under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/course/foundations/big-o-notation");
+  const diagram = page.getByRole("img", { name: /representative growth/i });
+  await expect(diagram).toBeVisible();
+  await expect(diagram.locator(".concept-trace").first()).toHaveCSS("animation-name", "none");
+  await expect(page.getByTestId("lesson-scene-summary")).toContainText("n=1 (1) active");
+});
+
 test("practice exercises grade one of each kind", async ({ page }) => {
   test.setTimeout(60_000);
   await page.goto(`/course/${MODULE_ID}/${LESSON_ID}`, { timeout: 90_000 });

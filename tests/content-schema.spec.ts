@@ -3,6 +3,7 @@ import { dsaCourse } from "../content/dsa";
 import { getOrderedLessons, lessonOutline, validateCourse } from "../app/_lib/content";
 import { Course as CourseSchema } from "../app/_lib/content/schema";
 import { VISUALIZER_IDS } from "../app/_lib/visualizers/manifest";
+import { loadVisualizer } from "../app/_lib/visualizers/registry";
 
 test("the shipped course parses and is non-empty", () => {
   const course = validateCourse();
@@ -22,6 +23,30 @@ test("every stage section names a visualizer that exists in the registry", () =>
   const ids = new Set<string>(VISUALIZER_IDS);
   for (const { lesson } of getOrderedLessons()) {
     expect(ids.has(lesson.visualize.visualizer)).toBe(true);
+  }
+});
+
+test("stage scenarios, checkpoints and code highlights reference playable frames", async () => {
+  for (const { lesson } of getOrderedLessons()) {
+    const { visualizer, scenario, predict } = lesson.visualize;
+    const id = VISUALIZER_IDS.find((candidate) => candidate === visualizer);
+    expect(id, lesson.id).toBeDefined();
+    const engine = await loadVisualizer(id!);
+    const model = engine.initialModel();
+    if (scenario) expect(engine.operations.map(({ value }) => value), lesson.id).toContain(scenario.op);
+    const frames = scenario ? engine.run(model, scenario.op, scenario.input).frames : engine.initialFrames(model);
+    for (const checkpoint of predict ?? []) {
+      expect(checkpoint.frame, lesson.id).toBeLessThan(frames.length - 1);
+      expect(checkpoint.answer, lesson.id).toBeLessThan(checkpoint.options.length);
+    }
+    for (const highlight of lesson.code.highlight) {
+      expect(highlight.frame, lesson.id).toBeLessThan(frames.length);
+      for (const line of highlight.pseudocode ?? []) expect(line, lesson.id).toBeLessThanOrEqual(lesson.code.pseudocode.length);
+      for (const language of ["cpp", "java", "python"] as const) {
+        const lines = lesson.code.languages[language].trimEnd().split("\n").length;
+        for (const line of highlight[language] ?? []) expect(line, lesson.id).toBeLessThanOrEqual(lines);
+      }
+    }
   }
 });
 

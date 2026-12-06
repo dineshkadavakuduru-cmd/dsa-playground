@@ -276,6 +276,11 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
         <p className="mt-2 text-[14px] leading-relaxed text-bone">{frame.narration}</p>
         <code className="mt-3 block font-mono text-[11px] leading-relaxed text-fog">{frame.pseudocode}</code>
       </div>
+      <p className="sr-only" data-testid="lesson-scene-summary">
+        {frame.nodes.length
+          ? `Stage values: ${frame.nodes.map((node) => `${node.label}${node.detail ? ` (${node.detail})` : ""}${node.active ? " active" : ""}`).join(", ")}.`
+          : "The stage has no nodes in this frame."}
+      </p>
 
       {gated && gate && (
         <div

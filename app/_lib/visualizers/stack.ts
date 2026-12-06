@@ -45,8 +45,8 @@ function executeStack(model: StackModel, operation: string, rawInput?: string, r
     return {
       model: { values },
       frames: [
-        makeFrame('stack-push-start', 'Push / approach', `Read ${numeric} as the incoming value.`, 'newNode.value <- key', 'O(1)', stackNodes(model.values)),
-        makeFrame('stack-push-end', 'Push / settle', `${numeric} becomes the new top (LIFO); the previous top is now below it.`, 'top <- top + 1', 'O(1)', stackNodes(values, values.length - 1)),
+        makeFrame('stack-push-start', 'Push / approach', `Read ${numeric} as the incoming value.`, 'newNode.value <- key', 'O(1) amortized for a resizable array', stackNodes(model.values)),
+        makeFrame('stack-push-end', 'Push / settle', `${numeric} becomes the new top (LIFO). The newest value is highlighted at the active end.`, 'top <- top + 1', 'O(1) amortized for a resizable array', stackNodes(values, values.length - 1)),
       ],
     };
   }

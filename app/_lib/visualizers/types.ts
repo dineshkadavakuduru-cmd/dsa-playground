@@ -10,7 +10,10 @@ export type StructureKind =
   | 'big-o'
   | 'array'
   | 'call-stack'
-  | 'linked-list';
+  | 'linked-list'
+  | 'circular-queue'
+  | 'deque'
+  | 'monotonic-stack';
 
 export type Shape = 'box' | 'sphere';
 

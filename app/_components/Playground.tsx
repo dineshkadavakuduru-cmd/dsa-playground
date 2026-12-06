@@ -59,6 +59,9 @@ const OPERATION_DEFAULTS: Record<string, string> = {
   "array:append": "8",
   "call-stack:factorial": "4",
   "linked-list:cycle": "2",
+  "circular-queue:enqueue": "8",
+  "deque:push-front": "4",
+  "deque:push-back": "8",
 };
 
 const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
@@ -82,6 +85,10 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "linked-list:circular",
   "linked-list:reverse",
   "linked-list:middle",
+  "circular-queue:dequeue",
+  "deque:pop-front",
+  "deque:pop-back",
+  "monotonic-stack:next-warmer",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -528,14 +535,29 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
       return Array.isArray(candidate.values) &&
         (candidate.values as unknown[]).every((item) => typeof item === "number" && Number.isFinite(item));
     case "linked-list":
+    case "monotonic-stack":
       return Array.isArray(candidate.values) && candidate.values.length <= 12 &&
         candidate.values.every((item) => Number.isSafeInteger(item));
+    case "circular-queue":
+    case "deque":
+      return isRingBuffer(value);
     case "call-stack":
       return candidate.fn === "factorial" &&
         Number.isSafeInteger(candidate.n) &&
         (candidate.n as number) >= 0 &&
         (candidate.n as number) <= 6;
   }
+}
+
+function isRingBuffer(value: object): value is { slots: Array<number | null>; size: number; head: number } {
+  const { slots, size, head } = value as { slots?: unknown; size?: unknown; head?: unknown };
+  if (!Array.isArray(slots) || slots.length < 1 || slots.length > 12) return false;
+  if (typeof size !== "number" || !Number.isInteger(size) || size < 0 || size > slots.length) return false;
+  if (typeof head !== "number" || !Number.isInteger(head) || head < 0 || head >= slots.length) return false;
+  return slots.every((slot, index) => {
+    const offset = (index - head + slots.length) % slots.length;
+    return offset < size ? Number.isSafeInteger(slot) : slot === null;
+  });
 }
 
 const MAX_SCENARIO_TREE_DEPTH = 32;
@@ -610,7 +632,14 @@ function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureMod
     case "array":
       return { values: Array.from({ length: 6 }, pick) };
     case "linked-list":
+    case "monotonic-stack":
       return { values: Array.from({ length: 5 }, pick) };
+    case "circular-queue":
+    case "deque": {
+      const model = visualizer.initialModel();
+      if (!("slots" in model)) return model;
+      return { ...model, slots: model.slots.map((value) => value === null ? null : pick()) };
+    }
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };
   }

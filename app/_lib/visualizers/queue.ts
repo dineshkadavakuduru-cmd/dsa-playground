@@ -57,8 +57,11 @@ function executeQueue(model: QueueModel, operation: string, rawInput?: string, r
   return {
     model: { values },
     frames: [
-      makeFrame('queue-dequeue-start', 'Dequeue / release', `The front value ${model.values[0]} leaves the queue (FIFO).`, 'value <- queue[front]', 'O(1)', queueNodes(model.values, 0)),
-      makeFrame('queue-dequeue-end', 'Dequeue / close', 'Every remaining value shifts forward to close the gap.', 'front <- front + 1', 'O(1)', queueNodes(values, 0)),
+      makeFrame('queue-dequeue-start', 'Dequeue / release', `Select ${model.values[0]} at the front for removal (FIFO).`, 'value <- queue[front]', 'O(1) in a linked queue', queueNodes(model.values, 0)),
+      makeFrame('queue-dequeue-end', 'Dequeue / close', values.length
+        ? `${values[0]} becomes the front. The display closes the gap without changing the order.`
+        : 'The last value has left. The queue is now empty.',
+      'front <- front.next', 'O(1) in a linked queue', queueNodes(values, 0)),
     ],
   };
 }

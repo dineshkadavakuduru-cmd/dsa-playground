@@ -19,7 +19,7 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
     label: "Stack",
     short: "LIFO",
     description: "Last in, first out. The interface exposes only the top and has no arbitrary index access.",
-    complexity: "O(1) push, pop, and peek at top",
+    complexity: "Amortized O(1) push, O(1) pop and peek at top without resizing",
     operations: [
       {
         value: "push",
@@ -48,7 +48,7 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
     label: "Queue",
     short: "FIFO",
     description: "First in, first out. The interface exposes only the ends and has no arbitrary index access.",
-    complexity: "O(1) enqueue at rear, dequeue and peek at front",
+    complexity: "O(1) enqueue at rear, dequeue and peek at front in a linked queue",
     operations: [
       {
         value: "enqueue",
@@ -358,6 +358,37 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
       { value: "reverse", label: "Reverse", description: "Save the suffix and turn each next link around.", inputLabel: "Value", placeholder: "no input needed" },
       { value: "middle", label: "Find middle", description: "Move the fast pointer twice as quickly as the slow one.", inputLabel: "Value", placeholder: "no input needed" },
       { value: "cycle", label: "Detect cycle", description: "Link the tail to an index, or use −1 for an acyclic list.", inputLabel: "Entry index", placeholder: "2" },
+    ],
+  },
+  "circular-queue": {
+    label: "Circular queue",
+    short: "Ring buffer",
+    description: "Enqueue and dequeue in a fixed set of slots that wrap around.",
+    complexity: "O(1) enqueue and dequeue at fixed capacity",
+    operations: [
+      { value: "enqueue", label: "Enqueue", description: "Write into the next free back slot.", inputLabel: "Value", placeholder: "8" },
+      { value: "dequeue", label: "Dequeue", description: "Remove the oldest value and advance the head.", inputLabel: "Value", placeholder: "no input needed" },
+    ],
+  },
+  deque: {
+    label: "Deque",
+    short: "Two ends",
+    description: "Insert and remove from both ends of a circular buffer.",
+    complexity: "O(1) operations at both ends at fixed capacity",
+    operations: [
+      { value: "push-front", label: "Push front", description: "Prepend before the current head.", inputLabel: "Value", placeholder: "4" },
+      { value: "push-back", label: "Push back", description: "Append after the current back.", inputLabel: "Value", placeholder: "8" },
+      { value: "pop-front", label: "Pop front", description: "Remove the logical front.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "pop-back", label: "Pop back", description: "Remove the logical back.", inputLabel: "Value", placeholder: "no input needed" },
+    ],
+  },
+  "monotonic-stack": {
+    label: "Monotonic stack",
+    short: "Next warmer",
+    description: "Resolve waiting indices when a strictly warmer value arrives.",
+    complexity: "O(n) time and O(n) auxiliary space for the scan",
+    operations: [
+      { value: "next-warmer", label: "Next warmer day", description: "Trace pending indices whose temperatures are non-increasing from bottom to top.", inputLabel: "Value", placeholder: "no input needed" },
     ],
   },
 };

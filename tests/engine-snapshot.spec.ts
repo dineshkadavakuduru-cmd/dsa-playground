@@ -116,6 +116,9 @@ const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
   ],
   "call-stack": [["factorial", "4"]],
   "linked-list": [["reverse", ""], ["cycle", "2"]],
+  "circular-queue": [["enqueue", "8"], ["dequeue", ""]],
+  "deque": [["push-front", "4"], ["pop-back", ""]],
+  "monotonic-stack": [["next-warmer", ""]],
 };
 
 function serializeFrame(frame: StepFrame) {

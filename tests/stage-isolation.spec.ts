@@ -69,6 +69,9 @@ test.describe("stage isolation", () => {
       array: ["default", undefined as unknown as string],
       "call-stack": ["default", undefined as unknown as string],
       "linked-list": ["default", undefined as unknown as string],
+      "circular-queue": ["default", undefined as unknown as string],
+      deque: ["default", undefined as unknown as string],
+      "monotonic-stack": ["default", undefined as unknown as string],
     };
     for (const kind of KINDS) {
       for (const frame of [overview(kind)]) {
