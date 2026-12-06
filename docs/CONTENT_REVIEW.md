@@ -1,5 +1,7 @@
 # Content review log
 
+For future modules, apply the [authoring and fact-check checklist](CONTENT_GUIDE.md) to every lesson before recording findings here.
+
 ## Module 0 — Big-O notation (template)
 
 A reviewer who did not write or edit the lesson checked its quiz, practice,

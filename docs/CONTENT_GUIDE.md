@@ -1,0 +1,21 @@
+# Lesson authoring and fact-check checklist
+
+Use this checklist when drafting a lesson and before handing it off. For every future module, the independent fact-check subagent should apply it lesson by lesson against the rendered stage, frame generator, snippets, quiz, and practice links. Record each finding, fix, and verification evidence in [CONTENT_REVIEW.md](CONTENT_REVIEW.md).
+
+- [ ] **Stage and code agree.** Trace the same input through the stage and each code sample. Check the operation, update order, intermediate values, output, pseudocode, and active line highlights.
+- [ ] **Predictions precede answers.** Put each checkpoint on a frame before its answer is visible. The current frame, narration, labels, and highlights must not give it away. Keep frame narration to at most two sentences.
+- [ ] **Complexity claims name their scope.** Say what is bounded (which operation or algorithm, time or space, and what `n` measures) and whether the bound is worst-case, average-case, or amortized. State assumptions and distinguish a tight bound from a looser Big-O upper bound.
+- [ ] **Quiz prompts state their preconditions.** Specify constraints that affect the answer, such as sorted input, indexing convention, or a known node reference. Solve each question under those conditions and verify that only the keyed answer is correct.
+- [ ] **Base cases match.** Compare the stage and pseudocode with all language tabs at empty, zero, and singleton inputs where applicable. Compile and run the snippets.
+- [ ] **Label display choices.** Explain which movements, compaction, labels, and rounding are for presentation and which represent actual operations. Never count presentation work as part of the algorithm or imply that it performs a different algorithm.
+- [ ] **Verify practice links.** Fetch the exact LeetCode problem URL and verify the title, slug, and difficulty. Record any blocked fetch and the official evidence used to verify the metadata.
+
+## Before and after: five findings from M1
+
+| Lesson | Before | After |
+| --- | --- | --- |
+| The memory model | The stage walked four cells while teaching constant-time array indexing. | It computes the address and reads only slot `3`. |
+| Big-O notation | The text tied logarithm rounding to whether `n` was a power of two; pseudocode omitted rounding. | Caption, pseudocode, and narration agree on `ceil(log₂(n + 1))`; for `n = 4` the plot shows `3`. |
+| Recursion and the call stack | Factorial snippets stopped at `n <= 1`, while the stage stopped at `n == 0`. | Snippets, stage, practice, and stack-depth explanation all use the zero base case. |
+| Sliding window | The stage recomputed each sum while the code used a rolling update. | The stage subtracts the outgoing value, adds the incoming value, and tracks the best sum. |
+| Queues | Narration described shifting every remaining item alongside an `O(1)` dequeue claim. | It labels compaction as a display choice and scopes constant-time dequeue to the linked implementation. |
