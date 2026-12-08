@@ -65,9 +65,9 @@ Ordered modules. M1 ships 0-3 fully; M2 ships 4-6; M3 ships 7-8; M4 ships 9-10; 
 | 1 | Arrays and strings | static/dynamic arrays · two pointers · sliding window · prefix sums | array + pointers/window |
 | 2 | Linked lists | singly · doubly · circular · reversal · fast/slow · cycle detection | linked list |
 | 3 | Stacks and queues | stack · queue · circular queue · deque · monotonic stack · applications | reuse stack/queue |
-| 4 | Hashing | hash functions · chaining vs open addressing · sets/maps · frequency patterns | hash table |
-| 5 | Recursion and backtracking | call stack · subsets · permutations · N-Queens | recursion tree |
-| 6 | Sorting and searching | bubble/selection/insertion · merge · quick · heap · counting · binary search + variants | sorting bars |
+| 4 | Hashing | hash functions · chaining · open addressing · load factor and rehashing · sets/maps, frequency counts and two-sum | hash table |
+| 5 | Recursion and backtracking | recursion trees and memoization · subsets · permutations · N-Queens · choose/explore/un-choose | recursion tree, backtracking board |
+| 6 | Sorting and searching | bubble · selection · insertion · merge · quick · heap · counting · binary search and bounds · search on the answer | sorting bars, counting array, reused heap tree and array |
 | 7 | Trees | binary tree · traversals · BST · AVL · Trie | reuse bst/avl; trie |
 | 8 | Heaps and priority queues | min-heap · heap sort · top-K | reuse heap |
 | 9 | Graphs | representations · BFS · DFS · topological sort · Dijkstra · Bellman-Ford · Prim · Kruskal · union-find · Floyd-Warshall | reuse graph; union-find |
@@ -79,15 +79,16 @@ Ordered modules. M1 ships 0-3 fully; M2 ships 4-6; M3 ships 7-8; M4 ships 9-10; 
 ### M2 stage limits
 
 - Hashing draws five chaining buckets and at most six chained keys. Linear
-  probing starts at five slots and can rebuild into ten. These are teaching
-  limits rather than library limits.
+  probing starts at five slots and can rebuild into ten. Map examples take
+  up to eight input keys. These are teaching limits rather than library limits.
 - Recursion-tree traces every choice for up to three distinct list items and
   reports exact counts for four through eight. Fibonacci traces support
   indices 0–6. The board traces every event through 4×4 and samples the first
   20 events and first solution for sizes 5×5–8×8 while counting every solution.
 - Sorting labs accept up to 16 values; counting sort needs an integer range
   of at most 16 keys. The Sort race uses the same 2–8 keys (0–9) in all lanes.
-  The array's binary-search variants show at most eight sorted values.
+  This keeps the seven lanes readable at 375px. The array's sorted search
+  variants and search on the answer show at most eight values or piles.
 
 ## 6. Lesson schema (typed content, zod-validated)
 

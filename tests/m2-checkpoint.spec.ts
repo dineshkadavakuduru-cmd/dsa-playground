@@ -15,6 +15,14 @@ const totals: Record<string, Record<string, number>> = {
   "n-queens": { checks: 60, prunes: 44, solutions: 2 },
   "backtracking-template": { outputs: 2 },
   "merge-sort": { Comparisons: 5, Swaps: 0, Writes: 16 },
+  "bubble-sort": { Comparisons: 6, Swaps: 4, Writes: 8 },
+  "selection-sort": { Comparisons: 6, Swaps: 2, Writes: 4 },
+  "insertion-sort": { Comparisons: 6, Swaps: 0, Writes: 7 },
+  quicksort: { Comparisons: 4, Swaps: 2, Writes: 4 },
+  "heap-sort": { Comparisons: 6, Swaps: 4, Writes: 8 },
+  "counting-sort": { Comparisons: 0, Swaps: 0, Writes: 16 },
+  "binary-search-and-bounds": { Comparisons: 4 },
+  "search-on-the-answer": { "Feasibility tests": 3, "Pile reads": 12 },
 };
 
 for (const { module, lesson } of getOrderedLessons().filter(({ lesson }) => lesson.id in totals)) {

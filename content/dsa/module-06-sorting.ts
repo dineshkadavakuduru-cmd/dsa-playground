@@ -1,5 +1,7 @@
 import type { Module } from "@/app/_lib/content/schema";
 import { courseLesson } from "./lesson";
+import { bubbleLesson, countingLesson, heapLesson, insertionLesson, quickLesson, selectionLesson } from "./comparison-sort-lessons";
+import { answerSearchLesson, binaryLesson } from "./search-lessons";
 
 const moduleId = "sorting-and-searching";
 
@@ -7,15 +9,15 @@ export const module06Sorting: Module = {
   id: moduleId,
   index: 6,
   title: "Sorting and searching",
-  blurb: "Build sorted runs and combine them without disturbing the order of tied records.",
-  tags: ["sorting", "divide-and-conquer", "stability"],
+  blurb: "Compare sorting strategies, track ties, and use a sorted or monotone range to halve a search.",
+  tags: ["sorting", "binary-search", "stability"],
   lessons: [
     courseLesson(moduleId, {
       id: "merge-sort", index: 0, title: "Merge sort", minutes: 9,
       hook: "Two signup lists are already sorted by time. Merge them into one list, preserving the original order whenever timestamps tie.",
       concept: {
         title: "Merge two sorted runs by comparing their fronts",
-        body: "Treat a range as [lo, hi): lo is included and hi is excluded. A range of length zero or one is already sorted. Split longer ranges at mid, sort both halves, then fill a buffer by taking the smaller available front. If the keys tie, take the left front, which came earlier in the input. Once one run is exhausted, drain the other, then copy the merged range back. At every write, the buffer has the smallest keys consumed so far in stable order.",
+        body: "Treat a range as [lo, hi): lo is included and hi is excluded. A range of length zero or one is already sorted. Split longer ranges at mid, sort both halves, then fill a buffer by taking the smaller available front. If the keys tie, take the left front, which came earlier in the input. Once one run is exhausted, drain the other, then copy the merged range back. After k buffer writes, the buffer prefix holds the k smallest records from the two runs in stable order.",
       },
       stage: {
         title: "Merge two runs with equal front keys",
@@ -158,5 +160,6 @@ assert a == [(2, "b"), (2, "c"), (3, "d"), (4, "a")]`,
         "The reusable buffer makes the merge straightforward at the cost of linear extra space.",
       ],
     }),
+    bubbleLesson, selectionLesson, insertionLesson, quickLesson, heapLesson, countingLesson, binaryLesson, answerSearchLesson,
   ],
 };

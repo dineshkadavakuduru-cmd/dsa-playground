@@ -324,6 +324,7 @@ function binarySearchFrames(model: ArrayModel, operation: string, input = "", ra
   const upper = operation === "upper-bound";
   let lo = 0;
   let hi = values.length;
+  let comparisons = 0;
   const add = (title: string, narration: string, pseudocode: string, active: number[] = [], final = false) => {
     const nodes = arrayNodes(values, active).map((node, index) => ({
       ...node,
@@ -332,12 +333,17 @@ function binarySearchFrames(model: ArrayModel, operation: string, input = "", ra
       position: { ...node.position, x: node.position.x * 0.67 },
     }));
     frames.push(makeFrame(`binary-${frames.length}`, title, narration, pseudocode, "O(log n) worst-case time; O(1) extra space", nodes, [], {
-      counts: { Comparisons: frames.length + (final ? 0 : 1) },
+      counts: { Comparisons: comparisons },
     }));
   };
+  const query = operation === "binary-search" ? "the first matching index" : upper ? "the upper bound" : "the lower bound";
+  add(`Binary search / [${lo}, ${hi})`,
+    `Find ${query} for ${target.value}. Start with lo at zero and hi at the array length.`,
+    "lo <- 0; hi <- length(a)");
   while (lo < hi) {
     const mid = lo + Math.floor((hi - lo) / 2);
     const goRight = upper ? values[mid] <= target.value : values[mid] < target.value;
+    comparisons++;
     add(`Binary search / [${lo}, ${hi})`,
       `Compare index ${mid} (${values[mid]}) with ${target.value}. ${goRight ? "Keep the slots after mid." : "Make mid the exclusive right boundary."}`,
       `mid <- lo + floor((hi - lo) / 2); ${goRight ? "lo <- mid + 1" : "hi <- mid"}`, [mid]);
@@ -346,15 +352,65 @@ function binarySearchFrames(model: ArrayModel, operation: string, input = "", ra
   }
   let result = lo;
   if (operation === "binary-search") {
-    if (lo < values.length) add("Binary search / confirm equality",
-      `The first candidate is at index ${lo}. Compare its value with ${target.value} to confirm a match.`,
-      "a[lo] == target", [lo]);
+    if (lo < values.length) {
+      comparisons++;
+      add("Binary search / confirm equality",
+        `The first candidate is at index ${lo}. Compare its value with ${target.value} to confirm a match.`,
+        "a[lo] == target", [lo]);
+    }
     if (lo === values.length || values[lo] !== target.value) result = -1;
   }
   add("Binary search / result", result < 0 ? "The key is absent, so exact search returns −1."
     : `Return index ${result}${result === values.length ? ", the position just after the last element" : ""}.`,
   `return ${result}`, result >= 0 && result < values.length ? [result] : [], true);
   return { model: { values }, frames };
+}
+
+function answerSearchFrames(model: ArrayModel, input: string, randomize: boolean): OperationResult {
+  const [rawHours, rawPiles, ...rest] = input.split("|");
+  const hours = parseStrictInt(randomize ? "7" : rawHours);
+  const parsed = rawPiles?.trim() ? rawPiles.trim().split(/\s+/).map(parseStrictInt) : [];
+  const piles = randomize
+    ? Array.from({ length: 4 }, () => Math.max(1, Math.abs(randomValue())))
+    : parsed.flatMap((pile) => pile.ok ? [pile.value] : []);
+  if (!hours.ok || hours.value < 0 || rest.length || (!randomize &&
+      (rawPiles === undefined || parsed.some((pile) => !pile.ok) || piles.length > 8 || piles.some((pile) => pile < 1)))) {
+    return { model, frames: [makeFrame("speed-invalid", "Speed search / held",
+      "Enter an hour budget and up to eight positive pile sizes, separated by a bar.",
+      "validate input", "O(n) lab validation", arrayNodes(model.values))] };
+  }
+  const frames: StepFrame[] = [];
+  const counts = { "Feasibility tests": 0, "Pile reads": 0 };
+  const emit = (title: string, narration: string, pseudocode: string, tested = false) => {
+    const nodes = arrayNodes(piles).map((node) => ({
+      ...node, position: { ...node.position, x: node.position.x * 0.67 },
+      scale: { x: 0.76, y: 0.85, z: 0.85 },
+    }));
+    frames.push(makeFrame(`speed-${frames.length}`, title, narration, pseudocode,
+      "O(n log(M+1)) time, where M is the largest pile; O(1) auxiliary space", nodes, [],
+      { counts: { ...counts }, array: piles.map(String), arrayLabel: tested ? "Tested piles" : "Piles" }));
+  };
+  if (!piles.length || hours.value < piles.length) {
+    emit("Speed search / no answer", "There is no answer for an empty input or when fewer hours than piles are available.", "return -1");
+    return { model, frames };
+  }
+  let lo = 1;
+  let hi = piles.reduce((largest, pile) => Math.max(largest, pile), 1);
+  emit(`Speed search / [${lo}, ${hi}]`, `Find the minimum speed that fits ${hours.value} hours. The largest pile sets the feasible upper bound.`, "lo <- 1; hi <- max(piles)");
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    const needed = piles.reduce((total, pile) => total + 1 + Math.floor((pile - 1) / mid), 0);
+    counts["Feasibility tests"]++;
+    counts["Pile reads"] += piles.length;
+    const feasible = needed <= hours.value;
+    emit(`Speed search / [${lo}, ${hi}]`,
+      `Speed ${mid} takes ${needed} hours. ${feasible ? "Keep this feasible speed as the upper bound." : "Exclude this speed and all smaller speeds."}`,
+      feasible ? "hi <- mid" : "lo <- mid + 1", true);
+    if (feasible) hi = mid;
+    else lo = mid + 1;
+  }
+  emit("Speed search / result", `The smallest feasible speed is ${lo}.`, `return ${lo}`);
+  return { model: { values: piles }, frames };
 }
 
 export const arrayVisualizer: Visualizer<ArrayModel> = {
@@ -380,6 +436,7 @@ export const arrayVisualizer: Visualizer<ArrayModel> = {
   },
   operations,
   run(model, operation, input, randomize = false): OperationResult {
+    if (operation === "answer-search") return answerSearchFrames(model, input ?? "", randomize);
     if (["binary-search", "lower-bound", "upper-bound"].includes(operation)) {
       return binarySearchFrames(model, operation, input, randomize);
     }

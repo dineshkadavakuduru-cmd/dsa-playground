@@ -1,5 +1,6 @@
 import type { OperationResult, SceneNode, StepFrame, Visualizer } from "./types";
 import { makeFrame, nodeId, parseStrictInt, type ArrayModel } from "./shared";
+import { heapScene } from "./heap-scene";
 
 const sortInfo = {
   bubble: { label: "Bubble sort", complexity: "O(n²) worst case, O(n) best case" },
@@ -53,8 +54,26 @@ function sortFrame(
   counts: Record<string, number>,
   step: SortStep,
 ): StepFrame {
-  const { phase, narration, pseudocode, activeIndices = [], motion, extraNodes = [], fixed, pivot } = step;
+  const { phase, narration, pseudocode, activeIndices = [], motion, extraNodes = [], fixed, pivot, barsOnly } = step;
   const { label, complexity } = sortInfo[algorithm];
+  if (algorithm === "heap" && !barsOnly) {
+    const [tree, edges] = heapScene(items.map(({ value }) => value), activeIndices);
+    const recordIds = new Map(tree.map((node, index) => [node.id, items[index].id]));
+    const nodes = tree.map((node, index): SceneNode => {
+      const sorted = phase === "sorted" || fixed?.has(index);
+      const id = items[index].id;
+      return {
+        ...node, id, detail: `${recordTag(id)} · ${index}`,
+        path: sorted, sortState: sorted ? "sorted" : undefined, motion: node.active ? motion : undefined,
+      };
+    });
+    const connected = new Set(tree.filter((_, index) => !nodes[index].path).map(({ id }) => id));
+    return makeFrame(`sort-${algorithm}-${sequence}`, `${label} / ${phase}`, narration, pseudocode, complexity,
+      nodes, edges.filter(({ to }) => connected.has(to)).map((edge) => ({
+        ...edge, from: recordIds.get(edge.from)!, to: recordIds.get(edge.to)!,
+      })),
+      { array: items.map(({ value }) => String(value)), arrayLabel: "Heap prefix and sorted suffix", activeIndices, counts: { ...counts } });
+  }
   const largest = items.reduce((max, { value }) => Number.isFinite(value) ? Math.max(max, Math.abs(value)) : max, 1);
   const marked = new Set(activeIndices);
   const activeSlots = new Map(activeIndices.map((index) => [items[index].id, index]));
@@ -70,7 +89,7 @@ function sortFrame(
     return {
       id: ghost ? `copy-${index}-${id}` : id,
       label: String(value),
-      detail: algorithm === "merge" ? `${recordTag(id)} · ${index}` : String(index),
+      detail: `${recordTag(id)} · ${index}`,
       position: { x: barX(index, items.length), y: Number.isFinite(value) ? Math.sign(value) * height / 2 : 0, z: 0 },
       scale: { x: barSpacing(items.length) * 0.76, y: height, z: 0.65 },
       shape: "box",
@@ -98,6 +117,7 @@ type SortStep = {
   extraNodes?: SceneNode[];
   fixed?: ReadonlySet<number>;
   pivot?: string;
+  barsOnly?: boolean;
 };
 
 function tagged(values: readonly number[]): Item[] {
@@ -138,7 +158,7 @@ function traceSort(algorithm: SortAlgorithm, values: readonly number[], race = f
   const frames = [initialSortFrame(values, algorithm)];
   const record = (step: SortStep) => {
     if (race && ["split", "pivot", "buckets"].includes(step.phase)) return;
-    frames.push(sortFrame(algorithm, items, frames.length, counts, { ...step, fixed, pivot: pivotId }));
+    frames.push(sortFrame(algorithm, items, frames.length, counts, { ...step, fixed, pivot: pivotId, barsOnly: race }));
   };
 
   const hold = (error: string) => {
@@ -306,8 +326,8 @@ function traceSort(algorithm: SortAlgorithm, values: readonly number[], race = f
       }
       for (let root = Math.floor(items.length / 2) - 1; root >= 0; root -= 1) siftDown(root, items.length);
       for (let end = items.length - 1; end > 0; end -= 1) {
-        swap(0, end, "swap(a[0], a[end]); shrink the heap");
         fixed.add(end);
+        swap(0, end, "swap(a[0], a[end]); shrink the heap");
         siftDown(0, end);
       }
       break;
@@ -332,7 +352,7 @@ function traceSort(algorithm: SortAlgorithm, values: readonly number[], race = f
           extraNodes.push(auxiliaryCell(slot, output.length, -3.65, {
             id: `output-${item?.id ?? slot}`,
             label: item ? String(item.value) : "·",
-            detail: String(slot),
+            detail: item ? `${recordTag(item.id)} · ${slot}` : String(slot),
             ghost: !item,
             active: item !== undefined && item.id === items[index]?.id,
           }));

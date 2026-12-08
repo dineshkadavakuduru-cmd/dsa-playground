@@ -332,6 +332,7 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
       { value: "binary-search", label: "Binary search", description: "Find the leftmost match or return −1.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
       { value: "lower-bound", label: "Lower bound", description: "Find the first index whose key is at least the target.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
       { value: "upper-bound", label: "Upper bound", description: "Find the first index whose key exceeds the target.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
+      { value: "answer-search", label: "Search speeds", description: "Find the minimum speed that processes positive piles within a budget.", inputLabel: "Hours | piles", placeholder: "7 | 3 6 7 11" },
     ],
   },
   "call-stack": {

@@ -116,6 +116,7 @@ export function SortRace() {
         }} className="min-h-11 rounded-lab border border-graphite px-3 text-sm text-bone disabled:opacity-40">Reset race</button>
         <span className="font-mono text-xs text-fog">Tick {index} / {last}</span>
       </div>
+      {last > 0 && <p className="mb-3 text-xs text-fog">Prepared input: {values.join(", ")}</p>}
       {last > 0 && index === last && (
         <section aria-labelledby="race-ranking" className="mb-5 rounded-panel border border-graphite p-4">
           <h2 id="race-ranking" className="text-sm font-medium text-bone">Operations to finish on this input</h2>

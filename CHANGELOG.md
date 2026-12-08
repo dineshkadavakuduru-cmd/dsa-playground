@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- M2 Checkpoint A adds guided lessons on separate chaining, subsets and merge sort, five free-play visualizers, binary-search variants in the array lab, and a seven-lane Sort race.
+- M2 adds 19 guided lessons covering hashing, backtracking, sorting, and searching; five free-play visualizers; and a seven-lane Sort race ranked by recorded comparisons and writes on the selected input.
 
 ## M1 — Foundations through stacks and queues
 

@@ -265,3 +265,36 @@ The reviewer reached all eight official descriptions. A separate CLI returned
 403 on the five new exact `/description/` URLs; official GraphQL confirmed
 #509 Fibonacci Number (Easy), #70 Climbing Stairs (Easy), #47 Permutations II
 (Medium), #51 N-Queens (Hard), and #52 N-Queens II (Hard).
+
+### Module 6 — Sorting and searching completion
+
+Independent review checked all nine lesson traces, 45 quiz keys, 27 practice
+keys and nine prediction gates. It derived operation totals separately from
+the engine. Module 6 uses the same sort variants as the seven-lane race.
+
+| Lesson | Reference totals | Review corrections |
+| --- | --- | --- |
+| Bubble sort | 6 comparisons, 4 swaps, 8 writes | Placed the no-swap stop inside the outer pass in pseudocode. |
+| Selection sort | 6 comparisons, 2 swaps, 4 writes | Record letters now make the separate instability example observable. |
+| Insertion sort | 6 comparisons, 0 swaps, 7 writes | Added the outer iteration to pseudocode. |
+| Merge sort | 5 comparisons, 0 swaps, 16 writes | Clarified the invariant for the first k buffer writes. |
+| Lomuto quicksort | 4 comparisons, 2 swaps, 4 writes | Added the initial range to the pseudocode and supplied an equal-record reversal example. |
+| Heap sort | 6 comparisons, 4 swaps, 8 writes | Reused the heap tree layout and detached the sorted suffix. Added an equal-record reversal example. |
+| Stable counting sort | 0 ordering comparisons, 0 swaps, 16 writes | Corrected the prefix/placement highlight boundary, completed pseudocode, and visibly tagged output records. |
+| Binary search and bounds | 4 exact-search comparisons, first 2 at index 1 | Added a neutral setup frame before the prediction. Highlighted the correct boundary updates and equality confirmation. |
+| Binary search on the answer | 3 feasibility tests, 12 pile reads; minimum speed 6 | Added the array operation, no-answer handling, and highlights for both infeasible tests. |
+
+The exact `/description/` URLs for the nine additional problems returned
+HTTP 403. Official GraphQL verified their titles, slugs, and difficulties:
+
+| Problem | Difficulty | Slug |
+| --- | --- | --- |
+| #75 Sort Colors | Medium | `sort-colors` |
+| #455 Assign Cookies | Easy | `assign-cookies` |
+| #215 Kth Largest Element in an Array | Medium | `kth-largest-element-in-an-array` |
+| #704 Binary Search | Easy | `binary-search` |
+| #35 Search Insert Position | Easy | `search-insert-position` |
+| #34 Find First and Last Position of Element in Sorted Array | Medium | `find-first-and-last-position-of-element-in-sorted-array` |
+| #875 Koko Eating Bananas | Medium | `koko-eating-bananas` |
+| #1011 Capacity To Ship Packages Within D Days | Medium | `capacity-to-ship-packages-within-d-days` |
+| #410 Split Array Largest Sum | Hard | `split-array-largest-sum` |

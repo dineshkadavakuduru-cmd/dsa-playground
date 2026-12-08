@@ -43,3 +43,21 @@ test("binary search rejects an unsorted array instead of sorting it inside the s
   expect(result.model).toEqual(model);
   expect(result.frames[0].narration).toContain("ascending order");
 });
+
+test("answer search matches an exhaustive scan of speeds and counts predicate work", () => {
+  const model = arrayVisualizer.initialModel();
+  for (const piles of [[1], [4], [2, 8], [3, 6, 7, 11], [11, 3, 11], [8, 8, 8, 8]]) {
+    const largest = Math.max(...piles);
+    for (let hours = 0; hours <= 25; hours++) {
+      const expected = Array.from({ length: largest }, (_, index) => index + 1).find((speed) =>
+        piles.reduce((sum, pile) => sum + Math.ceil(pile / speed), 0) <= hours) ?? -1;
+      const { frames } = arrayVisualizer.run(model, "answer-search", `${hours}|${piles.join(" ")}`);
+      const tested = frames.filter(({ pseudocode }) => pseudocode === "hi <- mid" || pseudocode === "lo <- mid + 1").length;
+      expect(frames.at(-1)?.pseudocode).toBe(`return ${expected}`);
+      expect(tested).toBeLessThanOrEqual(Math.ceil(Math.log2(largest)));
+      expect(frames.at(-1)?.counts).toEqual({ "Feasibility tests": tested, "Pile reads": tested * piles.length });
+    }
+  }
+  expect(arrayVisualizer.run(model, "answer-search", "5|").frames.at(-1)?.pseudocode).toBe("return -1");
+  expect(arrayVisualizer.run(model, "answer-search", "5|0 1").model).toBe(model);
+});

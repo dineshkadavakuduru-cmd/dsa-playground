@@ -99,6 +99,21 @@ test("bubble and insertion compare only neighbors on already sorted input", () =
   expect(runSort("insertion", values).frames.at(-1)?.counts).toEqual({ Comparisons: 4, Swaps: 0, Writes: 4 });
 });
 
+test("selection, Lomuto quicksort, and heap sort can reverse tied record identities", () => {
+  for (const [algorithm, values] of [
+    ["selection", [2, 2, 1]], ["quick", [2, 2, 1]], ["heap", [1, 1]],
+  ] as const) {
+    const { frames } = runSort(algorithm, values);
+    const [earlier, later] = frames[0].nodes.map(({ id }) => id);
+    const ids = frames.at(-1)!.nodes.map(({ id }) => id);
+    expect(ids.indexOf(later), algorithm).toBeLessThan(ids.indexOf(earlier));
+    if (algorithm === "heap") {
+      expect(frames[0].edges).toHaveLength(1);
+      expect(frames.at(-1)?.edges).toHaveLength(0);
+    }
+  }
+});
+
 test("counting writes grow linearly with the number of records when the range stays fixed", () => {
   const writes = (n: number) =>
     runSort("counting", Array.from({ length: n }, (_, i) => i % 3 - 1)).frames.at(-1)!.counts!.Writes;
@@ -145,7 +160,10 @@ test("counting renders the negative-offset buckets and builds the output from ri
 test("the merge-sort lesson passes the content schema and runs its stage scenario", () => {
   const sortingModule = Module.parse(module06Sorting);
   expect(sortingModule.id).toBe("sorting-and-searching");
-  expect(sortingModule.lessons.map(({ id }) => id)).toEqual(["merge-sort"]);
+  expect(sortingModule.lessons.map(({ id }) => id)).toEqual([
+    "merge-sort", "bubble-sort", "selection-sort", "insertion-sort", "quicksort", "heap-sort",
+    "counting-sort", "binary-search-and-bounds", "search-on-the-answer",
+  ]);
   const [lesson] = sortingModule.lessons;
   const { scenario } = lesson.visualize;
   expect(scenario?.op).toBe("merge");
