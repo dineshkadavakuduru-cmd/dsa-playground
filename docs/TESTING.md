@@ -16,6 +16,11 @@ advances playback to frame two, and verifies the exact original labels after
 reset. A missing WebGL scene fails this test. The separate no-WebGL test
 intentionally disables WebGL and verifies the fallback.
 
+The N-Queens lesson opens on an empty board, so that frame has no node
+labels. Its visual check waits for the renderer, verifies the board is
+unlabeled, and steps to the first placement to verify the `Q` label before
+checking the canvas.
+
 To audit the deployed production site at mobile width without starting a local
 server, set `TEST_BASE_URL` to its URL and run:
 
