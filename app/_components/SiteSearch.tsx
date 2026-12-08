@@ -27,17 +27,18 @@ type SearchEntry = {
   patterns: string[];
 };
 
-type SearchContextValue = { open: () => void };
+type SearchContextValue = { open: () => void; shortcutReady: boolean };
 
 const SearchContext = createContext<SearchContextValue | null>(null);
 
 export function useSearchTrigger(): SearchContextValue {
-  return useContext(SearchContext) ?? { open: () => {} };
+  return useContext(SearchContext) ?? { open: () => {}, shortcutReady: false };
 }
 
 export function SearchProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [shortcutReady, setShortcutReady] = useState(false);
   const [entries, setEntries] = useState<SearchEntry[] | null>(null);
   const [query, setQuery] = useState("");
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -87,6 +88,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
       }
     };
     window.addEventListener("keydown", onKeyDown);
+    setShortcutReady(true);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen, open, close]);
 
@@ -174,7 +176,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <SearchContext.Provider value={{ open }}>
+    <SearchContext.Provider value={{ open, shortcutReady }}>
       {children}
       {isOpen && (
         <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]">
@@ -262,13 +264,14 @@ export function SearchProvider({ children }: { children: ReactNode }) {
 }
 
 export function SearchTrigger({ className = "" }: { className?: string }) {
-  const { open } = useSearchTrigger();
+  const { open, shortcutReady } = useSearchTrigger();
   return (
     <button
       type="button"
       onClick={open}
+      disabled={!shortcutReady}
       title="Search lessons (Ctrl K)"
-      aria-keyshortcuts="Control+K Meta+K"
+      aria-keyshortcuts={shortcutReady ? "Control+K Meta+K" : undefined}
       className={`flex items-center gap-2 rounded-lab border border-graphite px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone max-md:min-h-11 ${className}`}
     >
       SEARCH

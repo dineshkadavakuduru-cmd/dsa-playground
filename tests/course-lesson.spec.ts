@@ -61,6 +61,37 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
   await expect(page.getByTestId(`lesson-${LESSON_ID}-done`)).toBeVisible();
 });
 
+test("guided Big-O stage waits for its lazy scenario before handling playback keys", async ({ page }) => {
+  const requested = Promise.withResolvers<void>();
+  const release = Promise.withResolvers<void>();
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    const response = await route.fetch();
+    if ((await response.text()).includes("work <- max(1, ceil(log2(n + 1)))")) {
+      requested.resolve();
+      await release.promise;
+    }
+    await route.fulfill({ response });
+  });
+
+  try {
+    await page.goto("/course/foundations/big-o-notation", { waitUntil: "domcontentloaded" });
+    await requested.promise;
+    await expect(page.getByTestId("lesson-stage-controls")).toHaveCount(0);
+    const unhandled = await page.evaluate(() => window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: " ", cancelable: true }),
+    ));
+    expect(unhandled).toBe(true);
+  } finally {
+    release.resolve();
+  }
+
+  const counter = page.getByTestId("lesson-frame-counter");
+  await expect(counter).toHaveText("Frame 1 / 5");
+  await expect(page.getByTestId("lesson-play")).toHaveAccessibleName("Play frames");
+  await page.keyboard.press("ArrowRight");
+  await expect(counter).toHaveText("Frame 2 / 5");
+});
+
 for (const { module, lesson } of getOrderedLessons()) {
   test(`guided stage: ${module.id}/${lesson.id} reaches its final frame`, async ({ page }) => {
     test.setTimeout(90_000);

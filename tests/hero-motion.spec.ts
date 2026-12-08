@@ -25,8 +25,10 @@ test("lesson stage does not autoplay when motion is reduced", async ({ page }) =
 test("Cmd/Ctrl+K opens search and navigates to a lesson", async ({ page }) => {
   test.setTimeout(180_000);
   await page.goto("/", { waitUntil: "load", timeout: 120_000 });
-  // This switches from the server default after React runs the mount effects.
-  await expect(page.getByTestId("hero-motion-status")).toHaveAttribute("data-motion", "static");
+  await expect(page.getByRole("button", { name: /^search$/i })).toHaveAttribute(
+    "aria-keyshortcuts",
+    "Control+K Meta+K",
+  );
   await page.keyboard.press("Control+k");
   const dialog = page.getByRole("dialog", { name: "Search lessons" });
   await expect(dialog).toBeVisible();

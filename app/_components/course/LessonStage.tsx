@@ -157,7 +157,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
   // handler ignores form fields and interactive targets, so a focused button
   // still activates with Space. The toolbar below stays focusable and keeps
   // aria-keyshortcuts for discoverability.
-  useTransportShortcuts({ toggle: togglePlayback, stepBack, stepForward });
+  useTransportShortcuts(total > 0 ? { toggle: togglePlayback, stepBack, stepForward } : null);
 
   if (!known || total === 0 || !frame) {
     return (

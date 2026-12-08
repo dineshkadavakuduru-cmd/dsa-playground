@@ -115,23 +115,24 @@ export function ShortcutProvider({ children }: { children: ReactNode }) {
 // Register/replace the active stage's transport while it is mounted. The latest
 // handlers are read through a ref so the effect runs once and does not churn on
 // every render.
-export function useTransportShortcuts(handlers: TransportHandlers): void {
+export function useTransportShortcuts(handlers: TransportHandlers | null): void {
   const context = useContext(ShortcutContext);
+  const enabled = handlers !== null;
   const latest = useRef(handlers);
   latest.current = handlers;
 
   useEffect(() => {
-    if (!context) return;
+    if (!context || !enabled) return;
     const stable: TransportHandlers = {
-      toggle: () => latest.current.toggle(),
-      stepBack: () => latest.current.stepBack(),
-      stepForward: () => latest.current.stepForward(),
+      toggle: () => latest.current?.toggle(),
+      stepBack: () => latest.current?.stepBack(),
+      stepForward: () => latest.current?.stepForward(),
     };
     context.transport.current = stable;
     return () => {
       if (context.transport.current === stable) context.transport.current = null;
     };
-  }, [context]);
+  }, [context, enabled]);
 }
 
 // Register prev/next lesson links for the `[` / `]` shortcuts while a lesson is
