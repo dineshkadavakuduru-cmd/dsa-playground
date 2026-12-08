@@ -2,8 +2,12 @@
 
 ## [Unreleased]
 
+## M1 — Foundations through stacks and queues
+
 ### Fixed
 
+- Preserve lab inputs entered while a visualizer loads; guided stages activate playback shortcuts only after their authored frames are ready.
+- Keep pinned mobile playback controls clear of narration and prediction prompts. Search exposes its keyboard shortcut once the listener is attached.
 - Made horizontally scrolling code panels keyboard-focusable and kept arrow keys inside the focused listing.
 - Corrected the Big-O stage's logarithmic rounding explanation and clarified that the quiz asks for a tight upper bound.
 - **WCAG AA text contrast.** Muted metadata `--color-ash` was 3.45:1 on the canvas; it is now `#7c828b` (≥ 4.5:1 on every dark surface). axe `color-contrast` violations drop to zero on `/`, every lab route, `/course`, and a lesson.
@@ -15,6 +19,7 @@
 ### Changed
 
 - **Visualizers are lazy-loaded per route.** Lesson and roadmap shells receive data from the server without eagerly importing the full curriculum. GitHub Actions enforces the [documented JavaScript budgets](docs/PERF.md).
+- GitHub Actions runs typecheck, lint, and logic tests before the bundle check, including the new 150 kB module overview limit.
 - **Playwright never reuses an existing dev server**, so an unrelated app on the same port can no longer cause false passes; the port is read from `PORT`.
 - **Landing first-load JS 191 kB → 113 kB.** anime.js, GSAP + ScrollTrigger, the R3F hero, and the progress store (`zod`) are now deferred out of the initial bundle (dynamic import / `next/dynamic`). Budgets and per-route numbers are recorded in `docs/PERF.md`.
 - **Engine split for the course build.** `app/_lib/structures.ts` was a 1,923-line monolith; it is now a thin re-export facade over one module per visualizer (`app/_lib/visualizers/<id>.ts`) behind `app/_lib/visualizers/registry.ts`. Behavior is unchanged: `tests/engine-snapshot.spec.ts` freezes every operation's frames and the post-op model, and the snapshot is byte-identical before and after the split. This is the foundation for adding the course's new visualizers.
@@ -26,6 +31,7 @@
 ### Added
 
 - **Modules 0–3:** 20 independently fact-checked lessons on foundations, arrays and strings, linked lists, and stacks and queues, with interactive checkpoints, quizzes, and 60 runnable code examples.
+- [Lesson authoring and fact-check checklist](docs/CONTENT_GUIDE.md), with five before-and-after examples from M1 reviews.
 - **Seven course visualizers in the free-play lab:** Big-O, array, call stack, linked list, circular queue, deque, and monotonic stack.
 - **Accessible concept diagrams.** SVG explainers honor reduced motion, and lessons provide a text alternative for the active 3D frame.
 - **Programmatic visual assertions.** `tests/visual-assertions.spec.ts` checks every lesson at 375/768/1440 for horizontal overflow, a non-blank canvas (pixel-variance), sticky-control overlap, ≥44px mobile tap targets, and clipped overlay text.

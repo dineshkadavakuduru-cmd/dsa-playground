@@ -1,7 +1,7 @@
 # M1 — Foundations through stacks and queues
 
 Release branch: [`feat/course-m1`](https://github.com/dineshkadavakuduru-cmd/dsa-playground/tree/feat/course-m1).
-Production deployment and live verification are pending sign-off.
+Release destination: [DSA Playground](https://dsa-playground-puce.vercel.app).
 
 ## What shipped on the branch
 
@@ -19,13 +19,14 @@ links remain supported.
 
 ## Numbers vs. baseline
 
-The final local production build with all 20 lessons and 13 visualizers measured:
+The local production build with all 20 lessons and 13 visualizers measured:
 
-| First Load JS | Baseline | M1 build | Change |
+| First Load JS | [Phase 0](AUDIT.md#4-performance-baseline-production-build-local) | Pre-deferral M1 | M1 build |
 | --- | ---: | ---: | ---: |
-| Landing | 191 kB | 113 kB | −78 kB |
-| Lesson route | 164 kB | 149 kB | −15 kB |
-| Lab route | 136 kB | 127 kB | −9 kB |
+| Landing | 115 kB | 191 kB | 113 kB |
+| Lesson route | — | 164 kB | 149 kB |
+| Lab route | 132 kB | 136 kB | 128 kB |
+| Shared runtime | 103 kB | — | 103 kB |
 
 All configured bundle limits passed. See [performance budgets](PERF.md) for
 roadmap and shared-runtime measurements. The server-free suite passed 116

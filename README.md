@@ -4,7 +4,7 @@ Learn data structures in a guided course, then try the same visualizers in the f
 
 ## Course
 
-Open `/course` to start. The first milestone contains 20 lessons across four modules:
+Open the [course roadmap](https://dsa-playground-puce.vercel.app/course) to start. M1 includes 20 independently reviewed lessons across four modules:
 
 | Module | Route | Topics |
 |---|---|---|
@@ -20,7 +20,7 @@ frames, and `[` / `]` navigate between lessons.
 
 ## Free-play lab
 
-Open `/lab` to choose a visualizer. Pick an operation and enter its input or
+Open the [lab index](https://dsa-playground-puce.vercel.app/lab) to choose from 13 visualizers. Pick an operation and enter its input or
 use **Random**; then step through the resulting frames. **Copy scenario**
 produces a `?scenario=` URL that restores the example.
 
@@ -59,7 +59,8 @@ npm run check:budgets
 npm run test:e2e
 ```
 
-`check:budgets` includes a production build and is enforced on GitHub pull requests.
+GitHub pull requests run typecheck, lint, the logic suite, and `check:budgets`,
+which includes a production build. The module overview has a 150 kB first-load budget.
 `test:e2e` covers the guided stages, progress persistence, and responsive
 visual assertions at 375, 768, and 1440 pixels, plus axe on the roadmap,
 representative lessons, and each lab. To test a built application, set
@@ -70,7 +71,7 @@ representative lessons, and each lab. To test a built application, set
 - `content/dsa/`: typed lessons, quizzes and runnable code examples.
 - `app/_lib/visualizers/`: frame generators, metadata, and lazy registry.
 - `app/_components/`: guided course and lab interfaces, sharing the React Three Fiber stage.
-- `docs/`: [course spec](docs/COURSE_SPEC.md), [content reviews](docs/CONTENT_REVIEW.md), [performance budgets](docs/PERF.md), and [M1 report](docs/M1_REPORT.md).
+- `docs/`: [course spec](docs/COURSE_SPEC.md), [authoring checklist](docs/CONTENT_GUIDE.md), [content reviews](docs/CONTENT_REVIEW.md), [performance budgets](docs/PERF.md), and [M1 report](docs/M1_REPORT.md).
 - `design/DESIGN.md`: design tokens and interaction rules.
 
 ## License

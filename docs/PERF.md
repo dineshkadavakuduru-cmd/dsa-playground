@@ -11,7 +11,7 @@ Measured with `npm run build` (Next.js 15.5.29). The **First Load JS** column is
 | `/course` (roadmap) | 138 kB | ≤ 150 kB | within budget |
 | `/course/[module]` | 137 kB | ≤ 150 kB | within budget |
 | `/course/[module]/[lesson]` | **149 kB** | ≤ 180 kB | within budget |
-| `/[structure]` (lab playground, e.g. `/stack`) | 127 kB | ≤ 150 kB | within budget |
+| `/[structure]` (lab playground, e.g. `/stack`) | 128 kB | ≤ 150 kB | within budget |
 | `/lab` (lab index) | 109 kB | ≤ 120 kB | within budget |
 | shared by all routes | 103 kB | ≤ 120 kB | within budget |
 
