@@ -24,6 +24,11 @@ import { linkedListVisualizer } from "./linked-list";
 import { circularQueueVisualizer } from "./circular-queue";
 import { dequeVisualizer } from "./deque";
 import { monotonicStackVisualizer } from "./monotonic-stack";
+import { recursionTreeVisualizer } from "./recursion-tree";
+import { backtrackingBoardVisualizer } from "./backtracking-board";
+import { hashTableVisualizer } from "./hash-table";
+import { sortingVisualizer } from "./sorting";
+import { countingArrayVisualizer } from "./counting-array";
 
 export type {
   StructureKind,
@@ -75,6 +80,11 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   "circular-queue": circularQueueVisualizer,
   deque: dequeVisualizer,
   "monotonic-stack": monotonicStackVisualizer,
+  "recursion-tree": recursionTreeVisualizer,
+  "backtracking-board": backtrackingBoardVisualizer,
+  "hash-table": hashTableVisualizer,
+  sorting: sortingVisualizer,
+  "counting-array": countingArrayVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -152,5 +162,11 @@ export function randomizeModel(kind: StructureKind): StructureModel {
       return { values: Array.from({ length: 5 }, pick) };
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };
+    case "recursion-tree":
+    case "backtracking-board":
+    case "hash-table":
+    case "sorting":
+    case "counting-array":
+      return getVisualizer(kind).initialModel();
   }
 }

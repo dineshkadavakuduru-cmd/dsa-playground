@@ -91,7 +91,7 @@ export function CodeTabs({ pseudocode, languages, highlight, activeFrame }: Code
                   isHighlighted ? "border-l-2 border-accent bg-accent/10 text-bone" : "text-fog"
                 }`}
               >
-                <span className="w-6 shrink-0 select-none text-right text-fog/70" aria-hidden="true">
+                <span className="w-6 shrink-0 select-none text-right text-fog" aria-hidden="true">
                   {lineNumber}
                 </span>
                 <span className="whitespace-pre">{line || " "}</span>

@@ -76,6 +76,19 @@ Ordered modules. M1 ships 0-3 fully; M2 ships 4-6; M3 ships 7-8; M4 ships 9-10; 
 | 12 | Advanced | segment tree · Fenwick · KMP · bit manipulation | (optional) segtree/fenwick |
 | 13 | Capstone | interview pattern map · mock quiz · curated problem list | reuse |
 
+### M2 stage limits
+
+- Hashing draws five chaining buckets and at most six chained keys. Linear
+  probing starts at five slots and can rebuild into ten. These are teaching
+  limits rather than library limits.
+- Recursion-tree traces every choice for up to three distinct list items and
+  reports exact counts for four through eight. Fibonacci traces support
+  indices 0–6. The board traces every event through 4×4 and samples the first
+  20 events and first solution for sizes 5×5–8×8 while counting every solution.
+- Sorting labs accept up to 16 values; counting sort needs an integer range
+  of at most 16 keys. The Sort race uses the same 2–8 keys (0–9) in all lanes.
+  The array's binary-search variants show at most eight sorted values.
+
 ## 6. Lesson schema (typed content, zod-validated)
 
 Content is typed TS in `/content`, never hardcoded in components.

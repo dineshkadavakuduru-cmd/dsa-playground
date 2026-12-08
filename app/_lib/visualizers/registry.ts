@@ -39,6 +39,16 @@ function importVisualizer(kind: StructureKind): Promise<Visualizer<StructureMode
       return import("./deque").then((module) => module.dequeVisualizer);
     case "monotonic-stack":
       return import("./monotonic-stack").then((module) => module.monotonicStackVisualizer);
+    case "recursion-tree":
+      return import("./recursion-tree").then((module) => module.recursionTreeVisualizer);
+    case "backtracking-board":
+      return import("./backtracking-board").then((module) => module.backtrackingBoardVisualizer);
+    case "hash-table":
+      return import("./hash-table").then((module) => module.hashTableVisualizer);
+    case "sorting":
+      return import("./sorting").then((module) => module.sortingVisualizer);
+    case "counting-array":
+      return import("./counting-array").then((module) => module.countingArrayVisualizer);
   }
 }
 

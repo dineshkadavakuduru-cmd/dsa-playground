@@ -136,7 +136,7 @@ function FillBlankExercise({ exercise }: { exercise: Extract<PracticeExercise, {
     <div data-testid={`practice-${exercise.id}`} className="rounded-panel border border-graphite bg-carbon p-5">
       <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog">Fill the blank</div>
       <p className="mt-2 text-[15px] leading-relaxed text-bone">{exercise.prompt}</p>
-      <pre className="mt-3 overflow-x-auto rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[12px] text-mist">
+      <pre className="mt-3 whitespace-pre-wrap break-words rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[12px] text-mist">
         {exercise.code}
       </pre>
       <form

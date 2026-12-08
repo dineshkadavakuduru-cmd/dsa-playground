@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import anime from "animejs";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
+import { FrameArray, FrameCounts } from "./FrameCounts";
 import { SearchTrigger } from "./SiteSearch";
 import { useTransportShortcuts } from "./ShortcutProvider";
 import {
@@ -57,11 +58,18 @@ const OPERATION_DEFAULTS: Record<string, string> = {
   "array:access": "3",
   "array:index": "3",
   "array:append": "8",
+  "array:binary-search": "4 | 1 2 4 4 7 9",
+  "array:lower-bound": "4 | 1 2 4 4 7 9",
+  "array:upper-bound": "4 | 1 2 4 4 7 9",
   "call-stack:factorial": "4",
   "linked-list:cycle": "2",
   "circular-queue:enqueue": "8",
   "deque:push-front": "4",
   "deque:push-back": "8",
+  "hash-table:chaining": "11",
+  "hash-table:linear-probe": "16",
+  "hash-table:search": "11",
+  "hash-table:delete": "6",
 };
 
 const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
@@ -89,6 +97,7 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "deque:pop-front",
   "deque:pop-back",
   "monotonic-stack:next-warmer",
+  "hash-table:rehash",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -335,6 +344,8 @@ export function Playground({ kind }: PlaygroundProps) {
                 <span className="text-accent">▣</span> CAMERA / ORBIT
               </div>
             </div>
+            <FrameCounts counts={frame?.counts} />
+            <FrameArray label={frame?.arrayLabel} values={frame?.array} />
             {kind === "heap" && frame?.array && <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />}
             <div className="border-t border-graphite bg-obsidian/60 px-5 py-3" aria-label="Stage legend">
               <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10px] text-fog">
@@ -553,8 +564,16 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
         (candidate.values as unknown[]).every((item) => typeof item === "number" && Number.isFinite(item));
     case "linked-list":
     case "monotonic-stack":
+    case "recursion-tree":
+    case "backtracking-board":
       return Array.isArray(candidate.values) && candidate.values.length <= 12 &&
         candidate.values.every((item) => Number.isSafeInteger(item));
+    case "sorting":
+    case "counting-array":
+      return Array.isArray(candidate.values) && candidate.values.length <= 16 &&
+        candidate.values.every(isHashKey);
+    case "hash-table":
+      return isHashTable(value);
     case "circular-queue":
     case "deque":
       return isRingBuffer(value);
@@ -564,6 +583,30 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
         (candidate.n as number) >= 0 &&
         (candidate.n as number) <= 6;
   }
+}
+
+function isHashKey(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && Math.abs(value) <= 100000;
+}
+
+function isHashTable(value: object): boolean {
+  const { mode, buckets, slots } = value as { mode?: unknown; buckets?: unknown; slots?: unknown };
+  if (mode !== "chaining" && mode !== "linear-probe") return false;
+  if (!Array.isArray(buckets) || buckets.length !== 5 || !buckets.every(Array.isArray)) return false;
+  const chain = buckets.flat();
+  if (chain.length > 6 || !chain.every(isHashKey) || new Set(chain).size !== chain.length) return false;
+  if (!buckets.every((bucket, index) => bucket.every((key) => ((key % 5) + 5) % 5 === index))) return false;
+  if (!Array.isArray(slots) || (slots.length !== 5 && slots.length !== 10) ||
+      !slots.every((slot) => slot === null || slot === "deleted" || isHashKey(slot))) return false;
+  const keys = slots.filter(isHashKey);
+  if (new Set(keys).size !== keys.length) return false;
+  return slots.every((key, index) => {
+    if (!isHashKey(key)) return true;
+    for (let slot = ((key % slots.length) + slots.length) % slots.length; slot !== index; slot = (slot + 1) % slots.length) {
+      if (slots[slot] === null) return false;
+    }
+    return true;
+  });
 }
 
 function isRingBuffer(value: object): value is { slots: Array<number | null>; size: number; head: number } {
@@ -659,5 +702,15 @@ function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureMod
     }
     case "call-stack":
       return { fn: "factorial", n: Math.floor(Math.random() * 7) };
+    case "recursion-tree":
+    case "backtracking-board":
+      return visualizer.run(visualizer.initialModel(), OPERATIONS[kind][0].value, "", true).model;
+    case "hash-table": {
+      const model = visualizer.initialModel();
+      return visualizer.run(model, "chaining", "", true).model;
+    }
+    case "sorting":
+    case "counting-array":
+      return { values: Array.from({ length: 8 }, () => Math.floor(Math.random() * 13) - 6) };
   }
 }

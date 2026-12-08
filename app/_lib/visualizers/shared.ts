@@ -3,6 +3,7 @@ import type {
   SceneNode,
   StepFrame,
 } from "./types";
+import type { HashTableModel } from "./hash-table";
 
 export interface TreeNode {
   id: number;
@@ -69,6 +70,7 @@ export type StructureModel =
   | BigOModel
   | ArrayModel
   | CallStackModel
+  | HashTableModel
   | RingBufferModel;
 
 export const MAX_INPUT_VALUE = 100000;

@@ -13,7 +13,12 @@ export type StructureKind =
   | 'linked-list'
   | 'circular-queue'
   | 'deque'
-  | 'monotonic-stack';
+  | 'monotonic-stack'
+  | 'hash-table'
+  | 'recursion-tree'
+  | 'backtracking-board'
+  | 'sorting'
+  | 'counting-array';
 
 export type Shape = 'box' | 'sphere';
 
@@ -34,6 +39,9 @@ export interface SceneNode {
   path?: boolean;
   ghost?: boolean;
   opacity?: number;
+  scale?: Vec3;
+  motion?: 'arc' | 'pulse';
+  sortState?: 'sorted' | 'pivot';
 }
 
 export interface SceneEdge {
@@ -42,6 +50,7 @@ export interface SceneEdge {
   to: string;
   weight?: number;
   direction?: "next" | "prev";
+  arc?: boolean;
   active?: boolean;
   path?: boolean;
 }
@@ -68,9 +77,11 @@ export interface StepFrame {
   activeId?: string | number;
   activeIndices?: number[];
   array?: string[];
+  arrayLabel?: string;
   pathEdges?: string[];
   camera?: CameraPreset;
   lesson?: LessonHooks;
+  counts?: Record<string, number>;
 }
 
 export interface OperationDefinition {

@@ -2,6 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 const port = Number(process.env.PORT ?? 3000);
 const useProdServer = process.env.TEST_SERVER === "prod";
+const testBaseURL = process.env.TEST_BASE_URL;
 
 export default defineConfig({
   testDir: "./tests",
@@ -11,11 +12,11 @@ export default defineConfig({
   // suite runs single-worker (still fully parallel within a file).
   workers: 1,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 1,
+  retries: 0,
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
   expect: { timeout: 10_000 },
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: testBaseURL ?? `http://localhost:${port}`,
     trace: "on-first-retry",
   },
   projects: [
@@ -24,7 +25,7 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
+  webServer: testBaseURL ? undefined : {
     command: useProdServer ? `npx next start -p ${port}` : `npm run dev -- --port ${port}`,
     url: `http://localhost:${port}`,
     // Never reuse an existing server. A stray app already on the port would

@@ -72,6 +72,11 @@ test.describe("stage isolation", () => {
       "circular-queue": ["default", undefined as unknown as string],
       deque: ["default", undefined as unknown as string],
       "monotonic-stack": ["default", undefined as unknown as string],
+      "hash-table": ["default", undefined as unknown as string],
+      sorting: ["default", undefined as unknown as string],
+      "counting-array": ["default", undefined as unknown as string],
+      "recursion-tree": ["default", undefined as unknown as string],
+      "backtracking-board": ["default", undefined as unknown as string],
     };
     for (const kind of KINDS) {
       for (const frame of [overview(kind)]) {

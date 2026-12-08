@@ -329,6 +329,9 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
         inputLabel: "Range (optional)",
         placeholder: "2 5",
       },
+      { value: "binary-search", label: "Binary search", description: "Find the leftmost match or return −1.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
+      { value: "lower-bound", label: "Lower bound", description: "Find the first index whose key is at least the target.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
+      { value: "upper-bound", label: "Upper bound", description: "Find the first index whose key exceeds the target.", inputLabel: "Target | sorted values", placeholder: "4 | 1 2 4 4 7 9" },
     ],
   },
   "call-stack": {
@@ -389,6 +392,63 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
     complexity: "O(n) time and O(n) auxiliary space for the scan",
     operations: [
       { value: "next-warmer", label: "Next warmer day", description: "Trace pending indices whose temperatures are non-increasing from bottom to top.", inputLabel: "Value", placeholder: "no input needed" },
+    ],
+  },
+  "recursion-tree": {
+    label: "Recursion tree",
+    short: "Calls",
+    description: "Follow branching calls as they return, backtrack, or reuse a memoized result.",
+    complexity: "Work depends on the number of calls and the output size",
+    operations: [
+      { value: "subsets", label: "Subsets", description: "Trace exclude and include branches, then undo the choice.", inputLabel: "Distinct comma-separated integers", placeholder: "1,2,3" },
+      { value: "permutations", label: "Permutations", description: "Choose each unused value in turn and backtrack.", inputLabel: "Distinct comma-separated integers", placeholder: "1,2,3" },
+      { value: "fibonacci-naive", label: "Fibonacci", description: "See the same Fibonacci subproblem reached from different calls.", inputLabel: "n (0–6)", placeholder: "5" },
+      { value: "fibonacci-memo", label: "Fibonacci with memoization", description: "Reuse a stored result instead of opening a repeated subtree.", inputLabel: "n (0–6)", placeholder: "5" },
+    ],
+  },
+  "backtracking-board": {
+    label: "Backtracking board",
+    short: "N-Queens",
+    description: "Place one queen per row, prune attacks in columns and diagonals, and undo choices.",
+    complexity: "O(n!) upper bound on placements; O(n) search state excluding output",
+    operations: [
+      { value: "n-queens", label: "Solve N-Queens", description: "See row-by-row choices; larger boards sample a bounded prefix of the full search.", inputLabel: "Board size (1–8)", placeholder: "4" },
+    ],
+  },
+  "hash-table": {
+    label: "Hash table",
+    short: "Hashing",
+    description: "Resolve collisions with separate chaining or linear probing, then rebuild a table without tombstones.",
+    complexity: "Expected O(1) key operations under good distribution and bounded load; rehashing is separate work",
+    operations: [
+      { value: "chaining", label: "Chain insert", description: "Compare keys in the home bucket before appending.", inputLabel: "Key", placeholder: "11" },
+      { value: "linear-probe", label: "Linear probe insert", description: "Find a free slot and reuse a tombstone when safe.", inputLabel: "Key", placeholder: "16" },
+      { value: "search", label: "Probe search", description: "Look up a key without stopping at tombstones.", inputLabel: "Key", placeholder: "11" },
+      { value: "delete", label: "Probe delete", description: "Remove a key and leave a tombstone.", inputLabel: "Key", placeholder: "6" },
+      { value: "rehash", label: "Rehash", description: "Reinsert live keys into a fresh table of up to ten slots.", inputLabel: "Key", placeholder: "no input needed" },
+    ],
+  },
+  sorting: {
+    label: "Sorting",
+    short: "Sort",
+    description: "Step through comparison sorts and track the order of individual items.",
+    complexity: "O(n²) or O(n log n), depending on the algorithm and input order",
+    operations: [
+      ["bubble", "Bubble sort", "Swap adjacent items and grow the sorted suffix."],
+      ["selection", "Selection sort", "Find the minimum of the remaining items."],
+      ["insertion", "Insertion sort", "Shift larger keys right and insert into the gap."],
+      ["merge", "Merge sort", "Merge two sorted runs into a temporary buffer."],
+      ["quick", "Quick sort", "Partition around the last element using Lomuto's rule."],
+      ["heap", "Heap sort", "Build a max-heap and move each maximum to the suffix."],
+    ].map(([value, label, description]) => ({ value, label, description, inputLabel: "Integer list (up to 16)", placeholder: "5, 2, 4, 2, 1, 3" })),
+  },
+  "counting-array": {
+    label: "Counting sort",
+    short: "Count",
+    description: "Tally a bounded range of integer keys and place records in stable order.",
+    complexity: "O(n + k) time and space for n items and k possible keys",
+    operations: [
+      { value: "counting", label: "Counting sort", description: "Tally keys, accumulate prefix counts, then place items right to left.", inputLabel: "Integer list (range up to 16)", placeholder: "3, -2, 0, -2, 1, 3" },
     ],
   },
 };

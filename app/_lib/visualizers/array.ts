@@ -303,6 +303,60 @@ function prefixSumFrames({ values }: ArrayModel, input = ""): StepFrame[] {
   return frames;
 }
 
+function binarySearchFrames(model: ArrayModel, operation: string, input = "", randomize = false): OperationResult {
+  const [rawKey, rawValues, ...rest] = input.split("|");
+  const target = parseStrictInt(String(randomize ? randomValue() : rawKey));
+  const parsed = rawValues === undefined || !rawValues.trim() ? [] : rawValues.trim().split(/\s+/).map(parseStrictInt);
+  const values = randomize
+    ? Array.from({ length: 6 }, randomValue).sort((a, b) => a - b)
+    : rawValues === undefined
+      ? model.values
+      : parsed.flatMap((entry) => entry.ok ? [entry.value] : []);
+  if (!target.ok || rest.length || values.length > 8 || parsed.some((entry) => !entry.ok) ||
+      values.some((value, index) => index > 0 && value < values[index - 1])) {
+    return { model, frames: [makeFrame(
+      "binary-invalid", "Binary search / held",
+      "Enter an integer target and up to eight integers in ascending order; use a bar to separate the target from a new array.",
+      "require sorted input", "O(n) lab input validation", arrayNodes(model.values),
+    )] };
+  }
+  const frames: StepFrame[] = [];
+  const upper = operation === "upper-bound";
+  let lo = 0;
+  let hi = values.length;
+  const add = (title: string, narration: string, pseudocode: string, active: number[] = [], final = false) => {
+    const nodes = arrayNodes(values, active).map((node, index) => ({
+      ...node,
+      ghost: !final && (index < lo || index >= hi),
+      scale: { x: 0.76, y: 0.85, z: 0.85 },
+      position: { ...node.position, x: node.position.x * 0.67 },
+    }));
+    frames.push(makeFrame(`binary-${frames.length}`, title, narration, pseudocode, "O(log n) worst-case time; O(1) extra space", nodes, [], {
+      counts: { Comparisons: frames.length + (final ? 0 : 1) },
+    }));
+  };
+  while (lo < hi) {
+    const mid = lo + Math.floor((hi - lo) / 2);
+    const goRight = upper ? values[mid] <= target.value : values[mid] < target.value;
+    add(`Binary search / [${lo}, ${hi})`,
+      `Compare index ${mid} (${values[mid]}) with ${target.value}. ${goRight ? "Keep the slots after mid." : "Make mid the exclusive right boundary."}`,
+      `mid <- lo + floor((hi - lo) / 2); ${goRight ? "lo <- mid + 1" : "hi <- mid"}`, [mid]);
+    if (goRight) lo = mid + 1;
+    else hi = mid;
+  }
+  let result = lo;
+  if (operation === "binary-search") {
+    if (lo < values.length) add("Binary search / confirm equality",
+      `The first candidate is at index ${lo}. Compare its value with ${target.value} to confirm a match.`,
+      "a[lo] == target", [lo]);
+    if (lo === values.length || values[lo] !== target.value) result = -1;
+  }
+  add("Binary search / result", result < 0 ? "The key is absent, so exact search returns −1."
+    : `Return index ${result}${result === values.length ? ", the position just after the last element" : ""}.`,
+  `return ${result}`, result >= 0 && result < values.length ? [result] : [], true);
+  return { model: { values }, frames };
+}
+
 export const arrayVisualizer: Visualizer<ArrayModel> = {
   id: "array",
   label,
@@ -326,6 +380,9 @@ export const arrayVisualizer: Visualizer<ArrayModel> = {
   },
   operations,
   run(model, operation, input, randomize = false): OperationResult {
+    if (["binary-search", "lower-bound", "upper-bound"].includes(operation)) {
+      return binarySearchFrames(model, operation, input, randomize);
+    }
     if (operation === "access" || operation === "index") {
       return accessFrames(model, input, randomize, operation === "index");
     }

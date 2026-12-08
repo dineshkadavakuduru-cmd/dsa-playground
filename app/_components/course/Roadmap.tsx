@@ -19,6 +19,11 @@ const STATUS_LABEL: Record<ModuleStatus, string> = {
   complete: "Complete",
 };
 
+const UPCOMING_MODULES = [
+  "Trees", "Heaps and priority queues", "Graphs", "Greedy and divide & conquer",
+  "Dynamic programming", "Advanced", "Capstone",
+];
+
 const STATUS_BADGE: Record<ModuleStatus, string> = {
   complete: "border-done/60 text-done",
   "in-progress": "border-progress/60 text-progress",
@@ -153,6 +158,12 @@ export function Roadmap({ modules }: { modules: RoadmapModule[] }) {
             })}
           </ol>
         </div>
+        <section aria-labelledby="upcoming-modules" className="mt-8 rounded-panel border border-graphite bg-carbon p-5">
+          <h2 id="upcoming-modules" className="text-lg text-bone">Coming soon</h2>
+          <ol start={7} className="mt-3 grid list-decimal gap-2 pl-6 text-sm text-fog sm:grid-cols-2">
+            {UPCOMING_MODULES.map((title) => <li key={title}>{title}</li>)}
+          </ol>
+        </section>
       </div>
     </main>
   );

@@ -179,3 +179,39 @@ and difficulty for every URL. No links needed replacing.
 | #901 Online Stock Span | Medium | `online-stock-span` |
 | #394 Decode String | Medium | `decode-string` |
 | #71 Simplify Path | Medium | `simplify-path` |
+
+## M2 Checkpoint A — Hashing, recursion and backtracking, sorting and searching
+
+Independent reviewers checked the three authored lessons against the actual
+traces, code in all three languages, assessment keys, and official LeetCode
+metadata. All nine snippets passed. Quiz keys below are zero-based.
+
+| Lesson | Quiz keys | Findings and corrections |
+| --- | --- | --- |
+| Separate chaining | `1, 2, 2, 3, 0` | Language highlights omitted initialization, advancing the cursor, and completion. They now cover those statements. The fixed five-bucket example explicitly separates its growing load from the amortized cost of geometric growth. Scan/move counters now show only during rehash. The visible snippet fixture uses another bucket so it does not disclose the checkpoint's home. |
+| Subsets | `2, 1, 1, 2, 0` | Registered the module for normal course navigation. Changed visible code self-checks to use `[3, 7]` so they do not print the exact prediction answer. Made the fill-in Python-specific, labeled the working path and retained calls, and distinguished amortized appends, empty input, full enumeration, and count-only display. |
+| Merge sort | `1, 2, 0, 3, 2` | The comparison frame and highlighted condition disclosed the left-on-equality answer. The comparison is now neutral and the condition highlights on the reveal. Original record letters stay visible in the input and buffer. The fill-in now uniquely asks for `<=`; the lesson defines counters and excludes rendering costs, and drain frames copy the remaining front without claiming a comparison. |
+
+Independent reference checks: chaining appended `11` after `1 → 6` with one
+bucket probe, two comparisons, one collision and one write; on ten input
+fixtures the counts matched. Subsets visited include before exclude, produced
+`[2,5]`, `[2]`, `[5]`, `[]`, and agreed with an independent bit-mask
+reference through eight inputs. Merge chose record `2b` before `2c` at the
+tie, finished with five comparisons, zero swaps and sixteen writes, and
+matched an independent instrumented reference over 3,292 inputs.
+
+The responsive axe sweep found low-contrast snippet line numbers at all three
+widths and a fill-in prompt that required horizontal scrolling on mobile.
+Line numbers now use the full text color and fill-in code wraps.
+
+| Exact page fetched | GET evidence | Official metadata |
+| --- | --- | --- |
+| <https://leetcode.com/problems/design-hashset/description/> | 403 bot challenge | GraphQL 200: #705 Design HashSet, Easy |
+| <https://leetcode.com/problems/design-hashmap/description/> | 403 bot challenge | GraphQL 200: #706 Design HashMap, Easy |
+| <https://leetcode.com/problems/two-sum/description/> | 403 bot challenge | GraphQL 200: #1 Two Sum, Easy |
+| <https://leetcode.com/problems/subsets/description/> | 403; slashless official request reached exact URL with 200 | Official solutions page and official catalogue: #78 Subsets, Medium |
+| <https://leetcode.com/problems/subsets-ii/description/> | 403 on curl; 200 on a second client | Exact page and official catalogue: #90 Subsets II, Medium |
+| <https://leetcode.com/problems/permutations/description/> | 403 bot challenge | Official problem root and official catalogue 200: #46 Permutations, Medium |
+| <https://leetcode.com/problems/merge-sorted-array/description/> | 403 bot challenge | GraphQL 200: #88 Merge Sorted Array, Easy |
+| <https://leetcode.com/problems/merge-two-sorted-lists/description/> | 403 bot challenge | GraphQL 200: #21 Merge Two Sorted Lists, Easy |
+| <https://leetcode.com/problems/sort-an-array/description/> | 403 bot challenge | GraphQL 200: #912 Sort an Array, Medium |

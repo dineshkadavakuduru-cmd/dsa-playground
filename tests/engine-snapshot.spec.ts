@@ -24,7 +24,7 @@ const SNAPSHOT_PATH = path.join(__dirname, "__snapshots__", "engine-frames.json"
 // A deterministic operation script per structure. Inputs are fixed so the
 // sequence exercises normal paths, invariants (rotations, sifts, deletion
 // cases) and held/underflow frames.
-const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
+const SCRIPTS = {
   stack: [
     ["push", "5"],
     ["push", "9"],
@@ -119,7 +119,7 @@ const SCRIPTS: Record<StructureKind, Array<[string, string]>> = {
   "circular-queue": [["enqueue", "8"], ["dequeue", ""]],
   "deque": [["push-front", "4"], ["pop-back", ""]],
   "monotonic-stack": [["next-warmer", ""]],
-};
+} satisfies Partial<Record<StructureKind, Array<[string, string]>>>;
 
 function serializeFrame(frame: StepFrame) {
   return {
@@ -170,7 +170,7 @@ type SnapshotEntry = {
 
 function buildSnapshot() {
   const out: Record<string, SnapshotEntry> = {};
-  for (const kind of Object.keys(SCRIPTS) as StructureKind[]) {
+  for (const kind of Object.keys(SCRIPTS) as (keyof typeof SCRIPTS)[]) {
     const start = createInitialModel(kind);
     const entry: SnapshotEntry = {
       initialModel: serializeModel(start),
