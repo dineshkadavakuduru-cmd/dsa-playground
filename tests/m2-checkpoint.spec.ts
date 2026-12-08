@@ -10,6 +10,10 @@ const totals: Record<string, Record<string, number>> = {
   "load-factor-and-rehashing": { probes: 4, scanned: 5, moved: 3 },
   "hash-set-and-map-patterns": { lookups: 7, writes: 6 },
   subsets: { outputs: 4 },
+  "recursion-trees-and-memoization": { calls: 7, cacheHits: 2, value: 3 },
+  permutations: { outputs: 2 },
+  "n-queens": { checks: 60, prunes: 44, solutions: 2 },
+  "backtracking-template": { outputs: 2 },
   "merge-sort": { Comparisons: 5, Swaps: 0, Writes: 16 },
 };
 

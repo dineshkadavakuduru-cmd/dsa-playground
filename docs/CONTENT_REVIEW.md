@@ -245,3 +245,23 @@ Sum (Easy), and #347 Top K Frequent Elements (Medium). The exact
 | <https://leetcode.com/problems/merge-sorted-array/description/> | 403 bot challenge | GraphQL 200: #88 Merge Sorted Array, Easy |
 | <https://leetcode.com/problems/merge-two-sorted-lists/description/> | 403 bot challenge | GraphQL 200: #21 Merge Two Sorted Lists, Easy |
 | <https://leetcode.com/problems/sort-an-array/description/> | 403 bot challenge | GraphQL 200: #912 Sort an Array, Medium |
+
+### Module 5 — Recursion and backtracking completion
+
+Independent review checked five lesson traces, 25 quiz keys, 15 practice
+keys and five prediction gates. It checked both Fibonacci variants for
+0–6, list counts through eight items, and the board against a pairwise
+attack reference for all eight supported sizes.
+
+| Lesson | Evidence | Findings and corrections |
+| --- | --- | --- |
+| Subsets | Four outputs for two input values, including the empty subset | The undo quiz now names the current call’s entry path. |
+| Recursion trees and memoization | F(4) = 3, naive 9 calls; memoized 7 calls and 2 hits | The gate asks about a repeated non-base argument under a neutral heading. Cache-and-return highlights cover both actions. |
+| Permutations | Two orders, with the input order first | Narration now marks before appending. Highlights include mark, recurse, pop and release; the fill-in avoids case-insensitive grading of a Python keyword. |
+| N-Queens | 4 → 2, 5 → 10, 6 → 4, 8 → 92 solutions; 60 checks and 44 prunes for size four | Added the base-case return and expanded constraint, undo and solution highlights. The answer names the candidate column identifier used in the snippets. |
+| Choose, explore, un-choose | Two orders, and the restore event frees the last chosen position | Replaced the answer-cue heading and asked for the exact restored state. Scoped the output quiz to permutation recording. |
+
+The reviewer reached all eight official descriptions. A separate CLI returned
+403 on the five new exact `/description/` URLs; official GraphQL confirmed
+#509 Fibonacci Number (Easy), #70 Climbing Stairs (Easy), #47 Permutations II
+(Medium), #51 N-Queens (Hard), and #52 N-Queens II (Hard).

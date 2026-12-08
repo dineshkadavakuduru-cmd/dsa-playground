@@ -137,7 +137,7 @@ function listFrames(values: number[], op: "subsets" | "permutations"): StepFrame
       used.add(i);
       path.push(value);
       const child = trace.call(`+${i + 1}`, id);
-      trace.record(child, "choose", `Append ${value} from position ${i + 1}, mark that position used, and recurse.`,
+      trace.record(child, "choose", `Mark position ${i + 1} used, append ${value}, and recurse.`,
         "used.add(i); path.push(nums[i]); dfs()", { outputs }, path);
       visitPermutations(child);
       path.pop();

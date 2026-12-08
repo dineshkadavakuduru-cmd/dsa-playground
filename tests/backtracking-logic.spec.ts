@@ -92,6 +92,27 @@ test("N-Queens exhaustively counts solutions while sampling large boards", () =>
   }
 });
 
+test("board counters agree with an independent row history check", () => {
+  for (let n = 1; n <= 8; n++) {
+    const counts = { checks: 0, prunes: 0, solutions: 0 };
+    function enumerate(columns: number[]) {
+      if (columns.length === n) {
+        counts.solutions++;
+        return;
+      }
+      for (let col = 0; col < n; col++) {
+        counts.checks++;
+        const conflict = columns.some((placed, row) =>
+          placed === col || Math.abs(placed - col) === columns.length - row);
+        if (conflict) counts.prunes++;
+        else enumerate([...columns, col]);
+      }
+    }
+    enumerate([]);
+    expect(queens(n).at(-1)?.counts).toEqual(counts);
+  }
+});
+
 test("the full N=4 board trace prunes conflicting positions and undoes placements", () => {
   const frames = queens(4);
   expect(frames.filter(({ title }) => title === "N-Queens / solution").map(({ array }) => array)).toEqual([
@@ -129,7 +150,9 @@ test("invalid inputs and operation names hold the current model", () => {
 test("Subsets lesson attaches a prediction before any output and highlights real code lines", () => {
   const courseModule = Module.parse(module05Backtracking);
   expect(courseModule.id).toBe("recursion-and-backtracking");
-  expect(courseModule.lessons.map(({ id }) => id)).toEqual(["subsets"]);
+  expect(courseModule.lessons.map(({ id }) => id)).toEqual([
+    "subsets", "recursion-trees-and-memoization", "permutations", "n-queens", "backtracking-template",
+  ]);
   const [lesson] = courseModule.lessons;
   const { op, input } = lesson.visualize.scenario!;
   const frames = tree(op, input);

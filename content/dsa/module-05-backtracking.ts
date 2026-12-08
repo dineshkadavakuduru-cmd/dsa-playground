@@ -1,5 +1,6 @@
 import type { Module } from "@/app/_lib/content/schema";
 import { courseLesson } from "./lesson";
+import { fibonacciLesson, permutationLesson, queensLesson, templateLesson } from "./backtracking-lessons";
 
 const moduleId = "recursion-and-backtracking";
 
@@ -160,7 +161,7 @@ assert subsets([]) == [[]]`,
         ["How many subsets can be formed from four distinct values?", ["4", "8", "16", "24"], 2, "There are two independent decisions for each position, giving 2⁴ leaves."],
         ["For [2, 5] with include-first traversal, what is emitted second?", ["[]", "[2]", "[5]", "[2, 5]"], 1, "After emitting [2, 5], undo the choice of 5 and explore its exclude branch while retaining 2."],
         ["What does the algorithm return for an empty input?", ["[]", "[[]]", "[[0]]", "It has no base case"], 1, "The first call is already at the base case and saves a copy of the empty path."],
-        ["What does popping before the exclude branch restore?", ["The output count", "The original input order", "The parent call's working path", "The deepest call frame"], 2, "The pop removes the current call's most recent decision so its sibling starts with the correct prefix."],
+        ["What does popping before the exclude branch restore?", ["The output count", "The original input order", "The path as it was when this call began", "The deepest call frame"], 2, "The pop removes the current call’s include choice so its exclude child starts with the original prefix."],
         ["What does each leaf represent when the inputs are distinct?", ["One complete set of include/exclude decisions", "One input position", "An incomplete path", "One swap"], 0, "Every position has been decided exactly once when the call reaches i = n."],
       ],
       problems: [
@@ -174,5 +175,6 @@ assert subsets([]) == [[]]`,
         "At a leaf, copy the path; the binary choices give exactly 2ⁿ leaves.",
       ],
     }),
+    fibonacciLesson, permutationLesson, queensLesson, templateLesson,
   ],
 };
