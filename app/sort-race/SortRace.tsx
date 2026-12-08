@@ -8,7 +8,13 @@ const LANES = [
   ["bubble", "Bubble sort"], ["selection", "Selection sort"], ["insertion", "Insertion sort"],
   ["merge", "Merge sort"], ["quick", "Quick sort"], ["heap", "Heap sort"], ["counting", "Counting sort"],
 ] as const;
-const DEFAULT_VALUES = [7, 2, 5, 2, 8, 3];
+const PRESETS = [
+  { name: "Random", values: [7, 2, 5, 1, 8, 3, 6, 4], caption: "On this mixed input, selection sort makes more key comparisons than merge sort." },
+  { name: "Nearly sorted", values: [1, 2, 3, 5, 4, 6, 7, 8], caption: "Insertion sort shifts just one key." },
+  { name: "Reversed", values: [8, 7, 6, 5, 4, 3, 2, 1], caption: "Last-element pivots give quicksort 28 comparisons, its worst case at eight keys." },
+  { name: "Few unique values", values: [2, 1, 2, 1, 2, 1, 2, 1], caption: "Counting sort uses two buckets and records zero key-order comparisons." },
+];
+const DEFAULT_VALUES = PRESETS[0].values;
 const ZERO_COUNTS = { Comparisons: 0, Swaps: 0, Writes: 0 };
 
 export function SortRace() {
@@ -19,7 +25,10 @@ export function SortRace() {
   const [playing, setPlaying] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [preset, setPreset] = useState("Random");
   const last = Math.max(0, ...runs.map((run) => run.length));
+  const ranking = LANES.map(([, title], lane) => ({ title, operations: runs[lane]?.length ?? 0 }))
+    .sort((a, b) => a.operations - b.operations);
 
   useEffect(() => {
     if (!playing) return;
@@ -31,9 +40,8 @@ export function SortRace() {
     return () => window.clearTimeout(timer);
   }, [playing, index, last]);
 
-  async function prepare(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const fields = input.trim().split(/[\s,]+/);
+  async function prepare(text: string) {
+    const fields = text.trim().split(/[\s,]+/);
     const next = fields.map(Number);
     if (fields.length < 2 || fields.length > 8 ||
         fields.some((field) => !/^\d+$/.test(field)) ||
@@ -45,8 +53,8 @@ export function SortRace() {
     setError("");
     setBusy(true);
     try {
-      const { runSort } = await import("@/app/_lib/visualizers/sorting");
-      setRuns(LANES.map(([algorithm]) => runSort(algorithm, next).frames));
+      const { runSortRace } = await import("@/app/_lib/visualizers/sorting");
+      setRuns(LANES.map(([algorithm]) => runSortRace(algorithm, next)));
       setValues(next);
       setIndex(0);
     } catch {
@@ -58,17 +66,38 @@ export function SortRace() {
 
   return (
     <>
-      <form onSubmit={prepare} className="flex flex-wrap items-end gap-3">
+      <div role="group" aria-label="Input presets" className="mb-2 flex flex-wrap gap-2">
+        {PRESETS.map(({ name, values }) => (
+          <button key={name} type="button" disabled={busy} aria-pressed={preset === name}
+            onClick={() => {
+              const text = values.join(" ");
+              setPreset(name);
+              setInput(text);
+              void prepare(text);
+            }}
+            className="min-h-11 rounded-lab border border-graphite px-3 text-sm text-bone aria-pressed:border-mist">
+            {name}
+          </button>
+        ))}
+      </div>
+      <p className="mb-4 min-h-5 text-sm text-fog">{PRESETS.find(({ name }) => name === preset)?.caption}</p>
+      <form onSubmit={(event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        void prepare(input);
+      }} className="flex flex-wrap items-end gap-3">
         <label className="min-w-0 flex-1 basis-48 text-sm text-mist">
           Shared sort input
           <input className="mt-1 min-h-11 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono"
-            value={input} onChange={(event) => setInput(event.target.value)} aria-describedby="race-input-help" />
+            value={input} onChange={(event) => {
+              setInput(event.target.value);
+              setPreset("");
+            }} aria-describedby="race-input-help" />
         </label>
         <button type="submit" className="min-h-11 rounded-lab border border-graphite bg-carbon px-3 text-sm text-bone" disabled={busy}>
           {busy ? "Preparing…" : "Prepare race"}
         </button>
       </form>
-      <p id="race-input-help" className="mt-2 text-xs text-fog">2–8 keys, each from 0 to 9, so counting sort can use the same input.</p>
+      <p id="race-input-help" className="mt-2 text-xs text-fog">2–8 keys from 0 to 9. The eight-key cap keeps all labels readable at 375px.</p>
       {error && <p role="alert" className="mt-2 text-sm text-coral">{error}</p>}
       <div className="my-5 flex flex-wrap items-center gap-2">
         <button type="button" disabled={!last || busy} onClick={() => {
@@ -87,6 +116,16 @@ export function SortRace() {
         }} className="min-h-11 rounded-lab border border-graphite px-3 text-sm text-bone disabled:opacity-40">Reset race</button>
         <span className="font-mono text-xs text-fog">Tick {index} / {last}</span>
       </div>
+      {last > 0 && index === last && (
+        <section aria-labelledby="race-ranking" className="mb-5 rounded-panel border border-graphite p-4">
+          <h2 id="race-ranking" className="text-sm font-medium text-bone">Operations to finish on this input</h2>
+          <ul className="mt-2 grid gap-1 text-sm text-mist sm:grid-cols-2">
+            {ranking.map(({ title, operations }) => (
+              <li key={title}>{ranking.findIndex((entry) => entry.operations === operations) + 1}. {title}: {operations} operations</li>
+            ))}
+          </ul>
+        </section>
+      )}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {LANES.map(([algorithm, title], lane) => {
           const run = runs[lane];

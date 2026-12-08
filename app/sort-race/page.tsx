@@ -12,8 +12,10 @@ export default function SortRacePage() {
       <Link href="/lab" className="inline-flex min-h-11 items-center text-sm text-mist hover:text-bone">← Free-play labs</Link>
       <h1 className="mt-3 font-mono text-3xl font-semibold text-bone">Sort race</h1>
       <p className="mb-6 mt-2 max-w-2xl text-sm text-fog">
-        One input, seven algorithms. Each tick advances one recorded frame per lane.
-        Compare the operation counts; finish order is a feature of the animation, not a speed benchmark.
+        One input, seven algorithms. Each tick is one key-order comparison or one array write per
+        unfinished lane, including writes to temporary arrays. A swap counts as two writes.
+        Setup, including counting sort’s range scan and zero-fill, is excluded.
+        The final ranking measures counted operations on this input only, not runtime.
       </p>
       <SortRace />
     </main>

@@ -204,6 +204,16 @@ The responsive axe sweep found low-contrast snippet line numbers at all three
 widths and a fill-in prompt that required horizontal scrolling on mobile.
 Line numbers now use the full text color and fill-in code wraps.
 
+### Sort race follow-up
+
+An independent reference matched comparison, swap, and write totals for all
+28 algorithm/preset pairs. The caption review confirmed selection versus
+merge (28 versus 17 comparisons), insertion's one shift on nearly sorted
+input, Lomuto quicksort's 28 comparisons on the reversed eight-key input,
+and counting sort's two buckets and zero recorded key-order comparisons on
+the two-key alphabet. The counting caption now says “records” because setup
+is outside the displayed metric.
+
 | Exact page fetched | GET evidence | Official metadata |
 | --- | --- | --- |
 | <https://leetcode.com/problems/design-hashset/description/> | 403 bot challenge | GraphQL 200: #705 Design HashSet, Easy |

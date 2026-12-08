@@ -11,10 +11,13 @@ separate multi-viewport WebGL renderer. Neither is needed for indexed bars.
 ## Decision
 
 The race renders SVG bars and DOM counters from the same lazy-loaded
-instrumented sorting engines used by the labs. Each lane advances one trace
-frame per shared tick and holds its last frame after finishing. Frame counts
-and timings are teaching aids: comparisons, swaps, and writes are the
-algorithmic measurements. Play is opt-in, and reduced motion snaps bars to
+instrumented sorting engines used by the labs. Each unfinished lane performs
+one counted key-order comparison or array write per shared tick. This splits
+swaps into two writes and omits presentation-only frames and setup work.
+The final ranking uses comparisons plus writes on the current input; tied
+lanes share rank, and no runtime inference is made. The input is capped at
+eight single-digit keys so each lane's labels fit at 375px.
+Play is opt-in, and reduced motion snaps bars to
 each state. The race creates zero WebGL contexts and adds no dependency.
 
 ## Alternatives considered

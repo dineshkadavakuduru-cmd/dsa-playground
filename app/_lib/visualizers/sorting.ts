@@ -122,13 +122,24 @@ export function runSort(algorithm: SortAlgorithm, values: readonly number[]): { 
   return { frames, values: sorted };
 }
 
-function traceSort(algorithm: SortAlgorithm, values: readonly number[]): { frames: StepFrame[]; values: number[]; error?: string } {
+export function runSortRace(algorithm: SortAlgorithm, values: readonly number[]): StepFrame[] {
+  const { frames, values: sorted } = traceSort(algorithm, values, true);
+  const result = frames.slice(1, -1);
+  const last = result.at(-1);
+  if (last) last.array = sorted.map(String);
+  return result;
+}
+
+function traceSort(algorithm: SortAlgorithm, values: readonly number[], race = false): { frames: StepFrame[]; values: number[]; error?: string } {
   let items = tagged(values);
   const counts = emptyCounts();
   const fixed = new Set<number>();
   let pivotId: string | undefined;
   const frames = [initialSortFrame(values, algorithm)];
-  const record = (step: SortStep) => frames.push(sortFrame(algorithm, items, frames.length, counts, { ...step, fixed, pivot: pivotId }));
+  const record = (step: SortStep) => {
+    if (race && ["split", "pivot", "buckets"].includes(step.phase)) return;
+    frames.push(sortFrame(algorithm, items, frames.length, counts, { ...step, fixed, pivot: pivotId }));
+  };
 
   const hold = (error: string) => {
     record({ phase: "held", narration: error, pseudocode: "return input unchanged" });
@@ -147,9 +158,15 @@ function traceSort(algorithm: SortAlgorithm, values: readonly number[]): { frame
     if (left === right) return;
     const first = items[left].value;
     const second = items[right].value;
-    [items[left], items[right]] = [items[right], items[left]];
+    const held = items[left];
+    items[left] = items[right];
+    if (race) {
+      counts.Writes += 1;
+      record({ phase: "swap write", narration: `Write ${second} at index ${left}.`, pseudocode, activeIndices: [left] });
+    }
+    items[right] = held;
     counts.Swaps += 1;
-    counts.Writes += 2;
+    counts.Writes += race ? 1 : 2;
     record({ phase: "swap", narration: `Exchange ${first} at index ${left} with ${second} at index ${right}.`,
       pseudocode, activeIndices: [left, right], motion: "arc" });
   }
@@ -339,8 +356,12 @@ function traceSort(algorithm: SortAlgorithm, values: readonly number[]): { frame
         const item = items[index];
         const offset = item.value - min;
         const slot = --buckets[offset];
+        if (race) {
+          counts.Writes += 1;
+          countingStep("reserve output slot", `Decrement the bucket for ${item.value}.`, "--count[key - min]", offset, index);
+        }
         output[slot] = item;
-        counts.Writes += 2;
+        counts.Writes += race ? 1 : 2;
         countingStep("place", `Scan right to left and place ${item.value} in its last available slot, ${slot}.`,
           "output[--count[key - min]] <- item", offset, index);
       }

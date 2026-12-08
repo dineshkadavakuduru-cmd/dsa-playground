@@ -1,8 +1,20 @@
 import { expect, test } from "@playwright/test";
-import { runSort, sortingVisualizer, type SortAlgorithm } from "../app/_lib/visualizers/sorting";
+import { runSort, runSortRace, sortingVisualizer, type SortAlgorithm } from "../app/_lib/visualizers/sorting";
 import { countingArrayVisualizer } from "../app/_lib/visualizers/counting-array";
 import { Module } from "../app/_lib/content/schema";
 import { module06Sorting } from "../content/dsa/module-06-sorting";
+
+test("a race tick records exactly one key comparison or array write", () => {
+  for (const algorithm of ["bubble", "selection", "insertion", "merge", "quick", "heap", "counting"] as const) {
+    const input = [3, 1, 2, 1];
+    const frames = runSortRace(algorithm, input);
+    for (const [index, frame] of frames.entries()) {
+      expect(frame.counts!.Comparisons + frame.counts!.Writes, algorithm).toBe(index + 1);
+    }
+    expect(frames.at(-1)?.counts).toEqual(runSort(algorithm, input).frames.at(-1)?.counts);
+    expect(frames.at(-1)?.array).toEqual(["1", "1", "2", "3"]);
+  }
+});
 
 const variants: [SortAlgorithm, { Comparisons: number; Swaps: number; Writes: number }][] = [
   ["bubble", { Comparisons: 3, Swaps: 2, Writes: 4 }],
