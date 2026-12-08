@@ -27,7 +27,9 @@ export default defineConfig({
   webServer: {
     command: useProdServer ? `npx next start -p ${port}` : `npm run dev -- --port ${port}`,
     url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse an existing server. A stray app already on the port would
+    // otherwise be tested instead of this one, producing false passes.
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });

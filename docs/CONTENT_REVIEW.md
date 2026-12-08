@@ -1,0 +1,181 @@
+# Content review log
+
+For future modules, apply the [authoring and fact-check checklist](CONTENT_GUIDE.md) to every lesson before recording findings here.
+
+## Module 0 — Big-O notation (template)
+
+A reviewer who did not write or edit the lesson checked its quiz, practice,
+complexity claims, stage frames, and practice links against the actual generator
+and LeetCode. The review included an independent recheck of the original
+rounding note.
+
+### Findings and fixes
+
+| Finding | Fix |
+| --- | --- |
+| The stage plotted rounded `log₂(n + 1)` values, but the caption attributed rounding to whether `n` was a power of two. The stage pseudocode omitted the ceiling and its narration omitted the rounding. | The caption, pseudocode, and logarithmic frame narration now state the calculation explicitly. Added a regression assertion for the displayed values, plotted height, pseudocode, and narration. |
+| Quiz q3 accepted `O(n²)` but also listed `O(n³)`, a valid looser upper bound. | Asked for the tightest listed bound. The key remains `O(n²)`. |
+| Some explanations treated Big-O classes as exact operation counts. | Defined Big-O as an upper bound and separated the four representative curves from general bounds; made q2 and q5 precise and gave a concrete best/worst-case example. |
+
+### Evidence
+
+- For `n = 1…6` the actual logarithmic values are `1, 2, 2, 3, 3, 3`.
+  The stage plots `max(1, ceil(log₂(n + 1)))`, equivalent to
+  `floor(log₂(n)) + 1` at positive integer `n`. The ceiling only leaves
+  `log₂(n + 1)` unchanged when **`n + 1`** is a power of two (such as
+  `n = 3`). At `n = 4` the plotted value is `3`, even though `log₂(4) = 2`;
+  at `n = 5` the plotted value is also `3`, scaled to height
+  `-2 + (3 / 36) × 4` on the shared axis. Doubling `6` to `12` takes the
+  plotted count from `3` to `4`.
+- The constant, linear, and quadratic examples plot `1`, `n`, and `n²`,
+  respectively. A single pass with constant work per item is linear; two
+  full nested passes are quadratic. Repeatedly discarding half the remaining
+  input takes logarithmically many steps.
+- Quiz keys q1–q5, zero-based: `1, 2, 1, 2, 1`. Practice answers:
+  `O(1)`, `[1, 3, 2, 0]`, and `n`. The checkpoint on the linear frame
+  predicts the next frame's `36` operations at `n = 6`.
+- The reviewer performed a GET for each exact URL below and verified its
+  title, slug, and difficulty using LeetCode's problem metadata. All three
+  exact URLs appeared in LeetCode's official problem sitemap.
+
+| Canonical URL | Problem and difficulty | Page GET |
+| --- | --- | --- |
+| <https://leetcode.com/problems/contains-duplicate/> | #217 Contains Duplicate — Easy | 200 |
+| <https://leetcode.com/problems/two-sum/> | #1 Two Sum — Easy | 403 bot challenge; `/description/` returned 200 and official GraphQL returned the matching metadata |
+| <https://leetcode.com/problems/move-zeroes/> | #283 Move Zeroes — Easy | 200 |
+
+## Module 0 — Remaining Foundations lessons
+
+The same independent reviewer ran each stage generator, checked every quiz
+and practice key, and performed a GET against each of the nine problem URLs
+below. All exact URLs appeared in the official problem sitemap and matched
+the official GraphQL problem title, slug, number, and difficulty.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| What is a data structure? | `1, 2, 2, 1, 2` | The prediction showed the wrong starting stack and appeared after the answer. It now uses the actual `[12, 7, 19]` seed and appears before the push, with a note on how the drawing marks the logical top. Qualified resizing, pop/peek, and underflow, and scoped cheap linked insertion to a known location. |
+| The memory model | `1, 2, 2, 1, 1` | The stage walked four cells for a supposed direct read. The new `index` operation computes the address then highlights only slot 3 (`4`), with matching highlights and a checkpoint on the computation. Distinguished Python reference slots and language-specific bounds behavior, and gave the ordering exercise a single dependency-driven order. |
+| Recursion and the call stack | `1, 2, 1, 1, 2` | The code used `n <= 1` while the stage and quiz used `n == 0`. The code and exercises now match the stage, which calls `4 → 3 → 2 → 1 → 0` and returns `1, 1, 2, 6, 24`; peak depth is `n + 1`, with `n` non-base multiplications. Corrected the factorial equality, qualified the arithmetic cost model, and scoped repeated work to branching recursion and overflow to recursion that keeps adding frames. |
+
+| Canonical URL | Problem and difficulty | Page GET |
+| --- | --- | --- |
+| <https://leetcode.com/problems/valid-parentheses/> | #20 Valid Parentheses — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/min-stack/> | #155 Min Stack — Medium | 200 |
+| <https://leetcode.com/problems/evaluate-reverse-polish-notation/> | #150 Evaluate Reverse Polish Notation — Medium | 403 bot challenge |
+| <https://leetcode.com/problems/remove-duplicates-from-sorted-array/> | #26 Remove Duplicates from Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/merge-sorted-array/> | #88 Merge Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/squares-of-a-sorted-array/> | #977 Squares of a Sorted Array — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/fibonacci-number/> | #509 Fibonacci Number — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/climbing-stairs/> | #70 Climbing Stairs — Easy | 403 bot challenge |
+| <https://leetcode.com/problems/powx-n/> | #50 Pow(x, n) — Medium | 403 bot challenge; `/description/` returned 200 |
+
+## Module 1 — Arrays and strings
+
+An independent reviewer ran the four stages, checked all quiz, practice, and
+checkpoint keys, and compiled and ran the four examples in all three
+languages. The reviewer fetched the exact URL in each lesson; all 12 returned
+HTTP 200 and matched title, slug, and difficulty. Plus One and Find Pivot
+Index intermittently triggered a bot challenge on a repeat GET; the exact
+URLs also returned 200 and official alternative paths confirmed their metadata.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Static and dynamic arrays | `2, 0, 1, 3, 2` | Aligned the frame-0 highlight to the old length rather than an invisible resize; made the fill-first practice order explicit and the tight amortized bound `Θ(1)`. |
+| Two pointers | `1, 3, 0, 2, 3` | Initialized the pseudocode counter, clarified that the counting scan visits all distinct pairs and that meeting at the center ends comparisons, and removed an ambiguous space distractor. Made the C++ example compile on the repository's local compiler. |
+| Sliding window | `0, 2, 3, 1, 2` | Replaced per-frame resumming with rolling updates; illustrated the sums `16, 15, 20, 12` and best-so-far totals `16, 16, 20, 20`. Tightened quiz wording and made the fill answer unambiguous. |
+| Prefix sums | `2, 1, 0, 3, 2` | Added a query frame and matching code highlight for `[2, 5) = 27 − 7 = 20`, tied the exercise to that frame, and clarified that the quiz formulas must hold for every valid input. |
+
+The stage rail now labels its figures as algorithm complexity: rendering and
+retaining scene snapshots have separate costs.
+
+| Problem | Difficulty | Verified slug |
+| --- | --- | --- |
+| #1929 Concatenation of Array | Easy | `concatenation-of-array` |
+| #66 Plus One | Easy | `plus-one` |
+| #27 Remove Element | Easy | `remove-element` |
+| #125 Valid Palindrome | Easy | `valid-palindrome` |
+| #344 Reverse String | Easy | `reverse-string` |
+| #167 Two Sum II - Input Array Is Sorted | Medium | `two-sum-ii-input-array-is-sorted` |
+| #643 Maximum Average Subarray I | Easy | `maximum-average-subarray-i` |
+| #209 Minimum Size Subarray Sum | Medium | `minimum-size-subarray-sum` |
+| #3 Longest Substring Without Repeating Characters | Medium | `longest-substring-without-repeating-characters` |
+| #1480 Running Sum of 1d Array | Easy | `running-sum-of-1d-array` |
+| #303 Range Sum Query - Immutable | Easy | `range-sum-query-immutable` |
+| #724 Find Pivot Index | Easy | `find-pivot-index` |
+
+## Module 2 — Linked lists
+
+An independent reviewer exercised all six registered scenarios, checked 30
+quiz answers, 18 practice answers, six checkpoints and nine complexity
+entries, and ran the three snippets per lesson. No answer key changed.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Singly linked lists | `1, 2, 0, 3, 1` | The narration gave away the successor before the question. It now directs learners to the arrow and reveals the new cursor position on the next frame. |
+| Doubly linked lists | `2, 3, 1, 0, 2` | The first reverse-traversal narration no longer names the answer. All four forward arrows have inverse `prev` arrows. |
+| Circular linked lists | `1, 3, 2, 0, 3` | The checkpoint no longer gives away the closing link in narration. The completion frame marks the returned head without highlighting a further hop. |
+| Reverse a linked list | `2, 0, 3, 1, 2` | Replaced the generic traversal label with the iterative reversal cost. The first step preserves the suffix before clearing the old head's link; the original tail becomes the new head. |
+| Fast and slow pointers | `2, 1, 3, 0, 2` | The opening no longer tells learners to compare pointer identities. The stage finds the odd-length middle; the snippets demonstrate the second middle of an even-length list. |
+| Detect a linked-list cycle | `2, 0, 3, 1, 2` | The meeting frame now shows the identity test and return. For the displayed list the cycle enters at node `2` and the walkers meet at node `3`. |
+
+All 15 distinct lesson URLs (18 occurrences) were fetched. The author's exact
+page GETs returned 200; the reviewer's GETs hit Cloudflare challenges, so the
+reviewer matched the title, slug and difficulty using HTTP-200 responses from
+LeetCode's official problem metadata endpoint. No URLs or metadata needed
+replacing.
+
+| Verified slug | Difficulty |
+| --- | --- |
+| `design-linked-list` | Medium |
+| `middle-of-the-linked-list` | Easy |
+| `merge-two-sorted-lists` | Easy |
+| `lru-cache` | Medium |
+| `flatten-a-multilevel-doubly-linked-list` | Medium |
+| `design-browser-history` | Medium |
+| `rotate-list` | Medium |
+| `design-circular-queue` | Medium |
+| `linked-list-cycle` | Easy |
+| `reverse-linked-list` | Easy |
+| `reverse-linked-list-ii` | Medium |
+| `palindrome-linked-list` | Easy |
+| `remove-nth-node-from-end-of-list` | Medium |
+| `linked-list-cycle-ii` | Medium |
+| `find-the-duplicate-number` | Medium |
+
+## Module 3 — Stacks and queues
+
+The independent reviewer checked all 30 quiz answers, 18 practice answers,
+six generated checkpoints, algorithms, code highlights, and all 18 runnable
+snippets. The answer keys were correct; two deque questions needed explicit
+preconditions.
+
+| Lesson | Quiz keys (zero-based) | Findings and fixes |
+| --- | --- | --- |
+| Stacks | `2, 0, 3, 1, 2` | Qualified the reused engine and lab's dynamic-array push as amortized, and described the active end without implying a geometric direction. |
+| Queues | `2, 1, 0, 3, 2` | The first frame now selects `4`; the second shows `8` at the front and identifies the compaction as display only. Scoped constant-time dequeue to a linked queue and split the Java/Python peek and remove lines so each highlights the right frame. |
+| Circular queue | `0, 2, 1, 3, 2` | Fixed a C++ highlight that landed on the slot-array declaration. Distinguished the candidate insertion slot from the back marker, and identified the snippet's dequeue as a follow-up. Enqueue of `8` wraps to slot `0`; head stays `2` and size becomes `4`. |
+| Deque | `2, 0, 3, 1, 2` | Split locating the new front from writing and updating head. Quiz q4 now assumes free capacity and q5 assumes at least two items. Push-front of `4` wraps head from `0` to `4`. |
+| Monotonic stack | `1, 0, 3, 2, 1` | Included the displayed pop, wait assignment and push in code highlights, clarified the stack recheck and non-increasing temperature invariant, and corrected the stock-span practice tag. Equal temperatures stay pending; the final waits are `[1, 3, 2, 1, 0]`. |
+| Stack and queue applications | `1, 2, 0, 3, 2` | Highlighted the undo pop on the removal frame, marked inverse application and recording redo as outside the stage, and explained what redo reapplies and transfers. |
+
+All **15 distinct stored URLs** returned HTTP 200 to the reviewer, sometimes
+after a bot challenge. Official GraphQL confirmed the problem ID, slug, title
+and difficulty for every URL. No links needed replacing.
+
+| Problem | Difficulty | Verified slug |
+| --- | --- | --- |
+| #20 Valid Parentheses | Easy | `valid-parentheses` |
+| #155 Min Stack | Medium | `min-stack` |
+| #225 Implement Stack using Queues | Easy | `implement-stack-using-queues` |
+| #933 Number of Recent Calls | Easy | `number-of-recent-calls` |
+| #232 Implement Queue using Stacks | Easy | `implement-queue-using-stacks` |
+| #2073 Time Needed to Buy Tickets | Easy | `time-needed-to-buy-tickets` |
+| #622 Design Circular Queue | Medium | `design-circular-queue` |
+| #641 Design Circular Deque | Medium | `design-circular-deque` |
+| #239 Sliding Window Maximum | Hard | `sliding-window-maximum` |
+| #862 Shortest Subarray with Sum at Least K | Hard | `shortest-subarray-with-sum-at-least-k` |
+| #739 Daily Temperatures | Medium | `daily-temperatures` |
+| #496 Next Greater Element I | Easy | `next-greater-element-i` |
+| #901 Online Stock Span | Medium | `online-stock-span` |
+| #394 Decode String | Medium | `decode-string` |
+| #71 Simplify Path | Medium | `simplify-path` |

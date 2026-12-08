@@ -5,9 +5,12 @@ import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   testMatch: [
-    "**/structures-logic.spec.ts",
-    "**/edge-cases-logic.spec.ts",
+    "**/*-logic.spec.ts",
     "**/stage-isolation.spec.ts",
+    "**/engine-snapshot.spec.ts",
+    "**/content-schema.spec.ts",
+    "**/progress-store.spec.ts",
+    "**/lesson-hooks.spec.ts",
   ],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,

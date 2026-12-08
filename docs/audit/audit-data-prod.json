@@ -1,0 +1,488 @@
+{
+  "base": "http://localhost:3100",
+  "label": "prod",
+  "generatedAt": "2026-12-04T07:48:04.597Z",
+  "routes": {
+    "/": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-home-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-home-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 0,
+          "nodeLabels": 0,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-home-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 4,
+        "domInteractive": 127,
+        "domComplete": 235,
+        "load": 235
+      },
+      "lcp": 144,
+      "resources": {
+        "count": 13,
+        "total": 237872,
+        "byType": {
+          "link": 7703,
+          "script": 134439,
+          "css": 89512,
+          "fetch": 6218
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 14,
+          "targets": [
+            ".gap-3.items-center.flex > div > .tracking-\\[0\\.16em\\].text-ash.text-\\[10px\\]",
+            ".bg-carbon.py-5.px-5:nth-child(1) > .mt-1.leading-relaxed.text-ash",
+            ".bg-carbon.py-5.px-5:nth-child(2) > .mt-1.leading-relaxed.text-ash"
+          ]
+        }
+      ]
+    },
+    "/stack": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-stack-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-stack-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-stack-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 5,
+        "domInteractive": 157,
+        "domComplete": 273,
+        "load": 273
+      },
+      "lcp": 172,
+      "resources": {
+        "count": 21,
+        "total": 499791,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12782
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/queue": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-queue-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-queue-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-queue-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 3,
+        "domInteractive": 34,
+        "domComplete": 285,
+        "load": 285
+      },
+      "lcp": 184,
+      "resources": {
+        "count": 21,
+        "total": 499790,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12781
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/bst": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-bst-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-bst-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-bst-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 3,
+        "domInteractive": 35,
+        "domComplete": 267,
+        "load": 267
+      },
+      "lcp": 176,
+      "resources": {
+        "count": 21,
+        "total": 499790,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12781
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/avl": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-avl-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-avl-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 7,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-avl-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 7,
+        "domInteractive": 192,
+        "domComplete": 340,
+        "load": 340
+      },
+      "lcp": 216,
+      "resources": {
+        "count": 21,
+        "total": 499790,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12781
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/heap": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-heap-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-heap-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 5,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-heap-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 3,
+        "domInteractive": 142,
+        "domComplete": 232,
+        "load": 232
+      },
+      "lcp": 160,
+      "resources": {
+        "count": 21,
+        "total": 499791,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12782
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 17,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1 > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    },
+    "/graph": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-graph-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-graph-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 6,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/prod-graph-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 5,
+        "domInteractive": 190,
+        "domComplete": 339,
+        "load": 339
+      },
+      "lcp": 220,
+      "resources": {
+        "count": 21,
+        "total": 499790,
+        "byType": {
+          "link": 7703,
+          "script": 389794,
+          "css": 89512,
+          "fetch": 12781
+        }
+      },
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 11,
+          "targets": [
+            ".tracking-\\[0\\.16em\\].block.text-ash",
+            ".tracking-\\[0\\.16em\\].uppercase.text-ash",
+            ".mt-1.text-\\[13px\\].text-mist > .text-ash"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": 1,
+          "targets": [
+            ".aria-\\[current\\=step\\]\\:border-accent"
+          ]
+        }
+      ]
+    }
+  }
+}

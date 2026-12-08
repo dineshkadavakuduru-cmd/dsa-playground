@@ -1,0 +1,105 @@
+{
+  "base": "http://localhost:3100",
+  "label": "design2",
+  "generatedAt": "2026-12-04T09:26:15.908Z",
+  "routes": {
+    "/course/foundations/what-is-a-data-structure": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design2-course-foundations-what-is-a-data-structure-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design2-course-foundations-what-is-a-data-structure-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "What is a data structure? — DSA Playground",
+          "screenshot": "docs/audit/screenshots/design2-course-foundations-what-is-a-data-structure-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 6,
+        "domInteractive": 150,
+        "domComplete": 243,
+        "load": 243
+      },
+      "lcp": 168,
+      "resources": {
+        "count": 19,
+        "total": 519208,
+        "byType": {
+          "link": 8486,
+          "script": 416870,
+          "css": 89512,
+          "fetch": 4340
+        }
+      },
+      "axe": []
+    },
+    "/stack": {
+      "widths": {
+        "mobile": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design2-stack-mobile.png",
+          "consoleErrors": []
+        },
+        "tablet": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design2-stack-tablet.png",
+          "consoleErrors": []
+        },
+        "desktop": {
+          "overflow": 0,
+          "canvasCount": 1,
+          "nodeLabels": 3,
+          "title": "DSA Playground — Interactive 3D Data Structure Visualizer",
+          "screenshot": "docs/audit/screenshots/design2-stack-desktop.png",
+          "consoleErrors": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": [],
+      "nav": {
+        "ttfb": 4,
+        "domInteractive": 159,
+        "domComplete": 288,
+        "load": 288
+      },
+      "lcp": 176,
+      "resources": {
+        "count": 23,
+        "total": 502013,
+        "byType": {
+          "link": 8486,
+          "script": 391007,
+          "css": 89512,
+          "fetch": 13008
+        }
+      },
+      "axe": []
+    }
+  }
+}

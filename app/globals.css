@@ -2,13 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  .concept-trace {
+    stroke-dasharray: 1;
+    animation: concept-trace 700ms ease-out both;
+  }
+}
+
+@keyframes concept-trace {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
 :root {
   --color-void: #08090a;
   --color-carbon: #0f1011;
   --color-obsidian: #161718;
   --color-graphite: #23252a;
   --color-smoke: #383b3f;
-  --color-ash: #62666d;
+  --color-ash: #7c828b;
   --color-fog: #8a8f98;
   --color-mist: #d0d6e0;
   --color-bone: #e5e5e6;
@@ -136,6 +148,39 @@ button:disabled {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.12em;
+}
+
+/* Quiz option control: a full-size (44px) tap target that still draws a small
+   ring, so the radio stays comfortable to hit on touch without a giant glyph.
+   `appearance: none` is used so the hit area and the visible mark can be sized
+   independently. */
+.quiz-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: radial-gradient(circle at center, transparent 0 7px, var(--color-graphite) 7px 9px, transparent 9px);
+}
+
+.quiz-radio:checked {
+  background:
+    radial-gradient(circle at center, var(--color-acid) 0 5px, transparent 5px),
+    radial-gradient(circle at center, transparent 0 7px, var(--color-graphite) 7px 9px, transparent 9px);
+}
+
+.quiz-radio:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.quiz-radio:focus-visible {
+  outline: 2px solid var(--color-acid);
+  outline-offset: 2px;
 }
 
 /* Landing reveal: visible by default (no pre-JS hiding / no FOUC).

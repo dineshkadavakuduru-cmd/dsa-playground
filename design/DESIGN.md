@@ -19,7 +19,7 @@ Reading: technical education product for CS learners and recruiters. The visual 
 | `--color-obsidian` | `#161718` | Elevated surfaces |
 | `--color-graphite` | `#23252a` | Hairline borders |
 | `--color-smoke` | `#383b3f` | Separators |
-| `--color-ash` | `#62666d` | Muted metadata |
+| `--color-ash` | `#7c828b` | Muted metadata (WCAG AA ≥ 4.5:1 on every dark surface) |
 | `--color-fog` | `#8a8f98` | Secondary text |
 | `--color-mist` | `#d0d6e0` | Primary UI text |
 | `--color-bone` | `#e5e5e6` | High contrast text |
@@ -30,7 +30,15 @@ Reading: technical education product for CS learners and recruiters. The visual 
 | `--color-signal` | `#02b8cc` | Informational edge detail only |
 | `--color-iris` | `#6366f1` | Non-action tag detail only |
 
-The acid-lime color is reserved for the active operation state. Supporting colors are never used as additional action colors.
+Course progress states (semantic aliases of existing supporting colors; never action colors):
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-done` | `#27a644` | Completed lesson / module |
+| `--color-progress` | `#02b8cc` | In-progress lesson / module |
+| `--color-locked` | `#383b3f` | Locked lesson / module |
+
+The acid-lime color is reserved for the active operation state. Supporting colors (pulse, coral, signal, iris, and the progress aliases) are never used as additional action colors.
 
 ### Typography
 

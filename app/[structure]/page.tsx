@@ -14,5 +14,5 @@ export default async function StructurePage({ params }: StructurePageProps) {
   const { structure } = await params;
   const kind = structure as StructureKind;
   if (!(kind in STRUCTURES)) notFound();
-  return <Playground kind={kind} />;
+  return <Playground key={kind} kind={kind} />;
 }

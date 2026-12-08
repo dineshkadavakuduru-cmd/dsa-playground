@@ -5,17 +5,18 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import anime from "animejs";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
+import { SearchTrigger } from "./SiteSearch";
+import { useTransportShortcuts } from "./ShortcutProvider";
 import {
   OPERATIONS,
   STRUCTURES,
-  createInitialModel,
-  executeOperation,
-  initialFrames,
-  randomizeModel,
+  loadVisualizer,
+  type GraphEdge,
   type StepFrame,
   type StructureKind,
   type StructureModel,
   type TreeNode,
+  type Visualizer,
 } from "../_lib/structures";
 
 const StageCanvas = dynamic(() => import("./StageCanvas").then((module) => module.StageCanvas), {
@@ -53,6 +54,14 @@ const OPERATION_DEFAULTS: Record<string, string> = {
   "graph:bfs": "0",
   "graph:dfs": "0",
   "graph:dijkstra": "0 5",
+  "array:access": "3",
+  "array:index": "3",
+  "array:append": "8",
+  "call-stack:factorial": "4",
+  "linked-list:cycle": "2",
+  "circular-queue:enqueue": "8",
+  "deque:push-front": "4",
+  "deque:push-back": "8",
 };
 
 const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
@@ -67,6 +76,19 @@ const NO_INPUT_OPERATIONS: ReadonlySet<string> = new Set([
   "heap:peek",
   "heap:sift-up",
   "heap:sift-down",
+  "big-o:compare",
+  "big-o:double",
+  "array:two-pointers",
+  "array:window",
+  "linked-list:singly",
+  "linked-list:doubly",
+  "linked-list:circular",
+  "linked-list:reverse",
+  "linked-list:middle",
+  "circular-queue:dequeue",
+  "deque:pop-front",
+  "deque:pop-back",
+  "monotonic-stack:next-warmer",
 ]);
 
 function defaultInputFor(kind: StructureKind, operation: string): string {
@@ -74,13 +96,17 @@ function defaultInputFor(kind: StructureKind, operation: string): string {
 }
 
 export function Playground({ kind }: PlaygroundProps) {
-  const initialModel = useMemo(() => createInitialModel(kind), [kind]);
-  // Single source of truth for the latest committed model. Rapid RUN clicks
-  // fire before React re-renders, so reading state from the click closure
-  // would apply every operation to the same stale snapshot and silently drop
-  // earlier ones. The ref is updated synchronously; `frames` drive rendering.
-  const modelRef = useRef<StructureModel>(initialModel);
-  const [frames, setFrames] = useState<StepFrame[]>(() => initialFrames(kind, initialModel));
+  // The visualizer is loaded lazily so each structure is its own chunk. Until
+  // it resolves there is no model or frame, so the stage shows its loading
+  // placeholder; `?scenario=` deep links are applied once the chunk arrives.
+  const visualizerRef = useRef<Visualizer<StructureModel> | null>(null);
+  const modelRef = useRef<StructureModel | null>(null);
+  // Set the moment a RUN/RANDOMIZE handler fires so the async initial load
+  // cannot resolve later and overwrite the user's result.
+  const userActedRef = useRef(false);
+  const benchEditedRef = useRef(false);
+  const [benchReady, setBenchReady] = useState(false);
+  const [frames, setFrames] = useState<StepFrame[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const [operation, setOperation] = useState(() => OPERATIONS[kind][0].value);
   const [input, setInput] = useState(() => defaultInputFor(kind, OPERATIONS[kind][0].value));
@@ -92,20 +118,32 @@ export function Playground({ kind }: PlaygroundProps) {
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     const frame = window.requestAnimationFrame(() => {
-      const next = createInitialModel(kind);
-      const scenario = readScenario();
-      const scenarioModel = scenario?.kind === kind ? scenario.model : next;
-      const scenarioOperation = scenario?.kind === kind ? scenario.operation : OPERATIONS[kind][0].value;
-      modelRef.current = scenarioModel;
-      setFrames(initialFrames(kind, scenarioModel));
-      setStepIndex(0);
-      setOperation(scenarioOperation);
-      setInput(scenario?.kind === kind ? scenario.input : defaultInputFor(kind, scenarioOperation));
-      setHistory(scenario?.kind === kind ? scenario.history ?? [] : []);
-      setPlaying(false);
+      setBenchReady(true);
+      void loadVisualizer(kind).then((visualizer) => {
+        if (cancelled || userActedRef.current) return;
+        visualizerRef.current = visualizer;
+        const initial = visualizer.initialModel();
+        const restored = readScenario(initial);
+        const scenario = restored?.kind === kind ? restored : null;
+        const model = scenario?.model ?? initial;
+        modelRef.current = model;
+        setFrames(visualizer.initialFrames(model));
+        if (scenario) {
+          setHistory(scenario.history ?? []);
+          // Restore the shared bench settings only if nobody has edited them.
+          if (!benchEditedRef.current) {
+            setOperation(scenario.operation);
+            setInput(scenario.input);
+          }
+        }
+      });
     });
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+    };
   }, [kind]);
 
   const frameIndex = Math.min(stepIndex, Math.max(frames.length - 1, 0));
@@ -156,8 +194,23 @@ export function Playground({ kind }: PlaygroundProps) {
 
   const inputRequired = !NO_INPUT_OPERATIONS.has(`${kind}:${operation}`);
 
-  const runOperation = () => {
-    const result = executeOperation(kind, modelRef.current, operation, input, mode === "random");
+  const changeOperation = (value: string) => {
+    benchEditedRef.current = true;
+    setOperation(value);
+    setInput(defaultInputFor(kind, value));
+  };
+
+  const changeInput = (value: string) => {
+    benchEditedRef.current = true;
+    setInput(value);
+  };
+
+  const runOperation = async () => {
+    userActedRef.current = true;
+    const visualizer = visualizerRef.current ?? (await loadVisualizer(kind));
+    visualizerRef.current = visualizer;
+    const model = modelRef.current ?? visualizer.initialModel();
+    const result = visualizer.run(model, operation, input, mode === "random");
     modelRef.current = result.model;
     setFrames(result.frames);
     setStepIndex(0);
@@ -168,17 +221,22 @@ export function Playground({ kind }: PlaygroundProps) {
     ]);
   };
 
-  const randomizeStructure = () => {
-    const next = randomizeModel(kind);
+  const randomizeStructure = async () => {
+    userActedRef.current = true;
+    const visualizer = visualizerRef.current ?? (await loadVisualizer(kind));
+    visualizerRef.current = visualizer;
+    const next = randomModelFor(kind, visualizer);
     modelRef.current = next;
-    setFrames(initialFrames(kind, next));
+    setFrames(visualizer.initialFrames(next));
     setStepIndex(0);
     setPlaying(false);
     setHistory([]);
   };
 
   const shareScenario = async () => {
-    const scenario: Scenario = { kind, model: modelRef.current, operation, input, history };
+    const model = modelRef.current;
+    if (!model) return;
+    const scenario: Scenario = { kind, model, operation, input, history };
     const encoded = typeof window === "undefined" ? "" : encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(scenario)))));
     const url = `${window.location.origin}${window.location.pathname}?scenario=${encoded}`;
     try {
@@ -210,6 +268,10 @@ export function Playground({ kind }: PlaygroundProps) {
     setPlaying(true);
   };
 
+  // Space / ← / → from anywhere on the lab route (ShortcutProvider handles the
+  // input/button guards) drive the same transport the on-screen controls use.
+  useTransportShortcuts({ toggle: togglePlayback, stepBack, stepForward });
+
   return (
     <main className="min-h-[100dvh] bg-void font-sans text-mist">
       <div className="border-b border-graphite bg-carbon/70">
@@ -228,6 +290,7 @@ export function Playground({ kind }: PlaygroundProps) {
               </Link>
             ))}
           </nav>
+          <SearchTrigger className="shrink-0" />
         </div>
       </div>
 
@@ -242,7 +305,7 @@ export function Playground({ kind }: PlaygroundProps) {
             <button type="button" onClick={shareScenario} data-testid="copy-scenario" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
               {copied ? "LINK COPIED" : "COPY SCENARIO"}
             </button>
-            <button type="button" onClick={randomizeStructure} data-testid="randomize-structure" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
+            <button type="button" onClick={randomizeStructure} disabled={!benchReady} data-testid="randomize-structure" className="rounded-lab border border-graphite bg-obsidian px-3 py-2 font-mono text-[11px] text-mist transition-all hover:border-mist hover:text-bone active:translate-y-px">
               RANDOMIZE
             </button>
           </div>
@@ -261,14 +324,18 @@ export function Playground({ kind }: PlaygroundProps) {
               </div>
             </div>
             <div className="relative h-[390px] overflow-hidden bg-void md:h-[520px]">
-              <CanvasErrorBoundary>
-                <StageCanvas frame={frame} kind={kind} />
-              </CanvasErrorBoundary>
+              {frame ? (
+                <CanvasErrorBoundary>
+                  <StageCanvas frame={frame} kind={kind} />
+                </CanvasErrorBoundary>
+              ) : (
+                <div className="stage-loading">CALIBRATING STAGE</div>
+              )}
               <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2 rounded-sm border border-graphite bg-void/80 px-2 py-1 font-mono text-[10px] text-fog">
                 <span className="text-accent">▣</span> CAMERA / ORBIT
               </div>
             </div>
-            {kind === "heap" && frame.array && <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />}
+            {kind === "heap" && frame?.array && <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />}
             <div className="border-t border-graphite bg-obsidian/60 px-5 py-3" aria-label="Stage legend">
               <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10px] text-fog">
                 <span><span className="text-accent">● active</span> — current node</span>
@@ -289,7 +356,7 @@ export function Playground({ kind }: PlaygroundProps) {
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <label className="col-span-2" htmlFor="operation-select">
                   <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.14em] text-ash">Operation</span>
-<select id="operation-select" value={operation} onChange={(event) => { setOperation(event.target.value); setInput(defaultInputFor(kind, event.target.value)); }} data-testid="operation-select" className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-mist outline-none transition-colors focus:border-mist">
+                    <select id="operation-select" value={operation} onChange={(event) => changeOperation(event.target.value)} disabled={!benchReady} data-testid="operation-select" className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-mist outline-none transition-colors focus:border-mist">
                       {OPERATIONS[kind].map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
                     </select>
                 </label>
@@ -300,7 +367,7 @@ export function Playground({ kind }: PlaygroundProps) {
                       <span data-testid="vertex-label-guidance" className="font-mono text-[10px] text-accent">Single integer or blank for auto</span>
                     )}
                   </div>
-                  <input id="operation-input" value={input} onChange={(event) => setInput(event.target.value)} disabled={mode === "random" || !inputRequired} placeholder={operationDefinition.placeholder} data-testid="operation-input" aria-describedby={`operation-description${kind === "graph" && operation === "add-vertex" ? " vertex-hint" : ""}`} className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors placeholder:text-ash focus:border-mist disabled:cursor-not-allowed disabled:text-ash" />
+                  <input id="operation-input" value={input} onChange={(event) => changeInput(event.target.value)} disabled={!benchReady || mode === "random" || !inputRequired} placeholder={operationDefinition.placeholder} data-testid="operation-input" aria-describedby={`operation-description${kind === "graph" && operation === "add-vertex" ? " vertex-hint" : ""}`} className="h-9 w-full rounded-lab border border-graphite bg-obsidian px-3 font-mono text-[12px] text-bone outline-none transition-colors placeholder:text-ash focus:border-mist disabled:cursor-not-allowed disabled:text-ash" />
                   {kind === "graph" && operation === "add-vertex" && (
                     <span id="vertex-hint" data-testid="vertex-label-hint" className="mt-1 block font-mono text-[10px] leading-relaxed text-fog">Labels must be a single integer or left blank for automatic assignment.</span>
                   )}
@@ -314,7 +381,8 @@ export function Playground({ kind }: PlaygroundProps) {
                     <button
                       key={value}
                       type="button"
-                      onClick={() => setMode(value)}
+                       onClick={() => setMode(value)}
+                       disabled={!benchReady}
                       data-testid={`mode-${value}`}
                       aria-pressed={mode === value}
                       className={`flex-1 rounded-[4px] px-2 py-1.5 font-mono text-[10px] transition-all ${mode === value ? "bg-accent text-void" : "text-fog hover:text-bone"}`}
@@ -324,7 +392,7 @@ export function Playground({ kind }: PlaygroundProps) {
                   ))}
                 </div>
               </div>
-              <button type="button" onClick={runOperation} data-testid="run-operation" className="mt-4 flex h-10 w-full items-center justify-center rounded-lab bg-accent px-4 font-mono text-[11px] font-medium tracking-[0.08em] text-void transition-all hover:brightness-110 active:translate-y-px">
+              <button type="button" onClick={runOperation} disabled={!benchReady} data-testid="run-operation" className="mt-4 flex h-10 w-full items-center justify-center rounded-lab bg-accent px-4 font-mono text-[11px] font-medium tracking-[0.08em] text-void transition-all hover:brightness-110 active:translate-y-px">
                 RUN {operationDefinition.label.toUpperCase()}
               </button>
               <div className="mt-5 border-t border-graphite pt-4">
@@ -348,9 +416,9 @@ export function Playground({ kind }: PlaygroundProps) {
                 <span className="font-mono text-[10px] text-ash">SYNCED</span>
               </div>
               <div className="current-narration mt-4 rounded-[4px] border-l-2 border-accent bg-obsidian/70 p-4" aria-live="polite" aria-atomic="true">
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">{frame.title}</div>
-                <p className="mt-2 text-[14px] leading-relaxed text-bone">{frame.narration}</p>
-                <code className="mt-3 block font-mono text-[11px] leading-relaxed text-fog">{frame.pseudocode}</code>
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">{frame?.title}</div>
+                <p className="mt-2 text-[14px] leading-relaxed text-bone">{frame?.narration}</p>
+                <code className="mt-3 block font-mono text-[11px] leading-relaxed text-fog">{frame?.pseudocode}</code>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">
                 {frames.slice(0, stepIndex + 1).slice(-4).map((item) => {
@@ -361,7 +429,7 @@ export function Playground({ kind }: PlaygroundProps) {
                       type="button"
                       onClick={() => { setPlaying(false); setStepIndex(frames.indexOf(item)); }}
                       data-testid={`step-${frameNumber}`}
-                      aria-label={`Go to frame ${frameNumber}`}
+                      aria-label={`${String(frameNumber).padStart(2, "0")} — go to frame ${frameNumber}`}
                       aria-current={frameNumber === frameIndex + 1 ? "step" : undefined}
                       className="rounded-[4px] border border-graphite px-2 py-1.5 font-mono text-[10px] text-fog transition-all hover:border-mist hover:text-bone aria-[current=step]:border-accent aria-[current=step]:bg-accent/10 aria-[current=step]:text-accent"
                     >
@@ -372,7 +440,7 @@ export function Playground({ kind }: PlaygroundProps) {
               </div>
               <div className="complexity-readout mt-5 flex items-center justify-between gap-3 border-t border-graphite pt-4">
                 <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ash">Complexity</span>
-                <span className="text-right font-mono text-[13px] text-accent">{frame.complexity}</span>
+                <span className="text-right font-mono text-[13px] text-accent">{frame?.complexity}</span>
               </div>
             </section>
 
@@ -426,7 +494,7 @@ function ArrayStrip({ values, activeIndices }: { values: string[]; activeIndices
   );
 }
 
-function readScenario(): Scenario | null {
+function readScenario(initialModel: StructureModel): Scenario | null {
   if (typeof window === "undefined") return null;
   const encoded = new URLSearchParams(window.location.search).get("scenario");
   if (!encoded) return null;
@@ -438,7 +506,7 @@ function readScenario(): Scenario | null {
     const kind = candidate.kind as StructureKind;
     const model = isStructureModel(kind, candidate.model)
       ? normalizeScenarioModel(kind, candidate.model)
-      : createInitialModel(kind);
+      : initialModel;
     const operation = OPERATIONS[kind].some((item) => item.value === candidate.operation)
       ? (candidate.operation as string)
       : OPERATIONS[kind][0].value;
@@ -459,7 +527,7 @@ function readScenario(): Scenario | null {
 
 function isStructureModel(kind: StructureKind, value: unknown): value is StructureModel {
   if (typeof value !== "object" || value === null) return false;
-  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown };
+  const candidate = value as { values?: unknown; root?: unknown; nextId?: unknown; vertices?: unknown; edges?: unknown; n?: unknown; fn?: unknown };
   switch (kind) {
     case "stack":
     case "queue":
@@ -478,7 +546,35 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
           Number.isSafeInteger((item as { to?: unknown }).to) &&
           Number.isSafeInteger((item as { weight?: unknown }).weight))
       );
+    case "big-o":
+      return Number.isSafeInteger(candidate.n) && (candidate.n as number) > 0;
+    case "array":
+      return Array.isArray(candidate.values) &&
+        (candidate.values as unknown[]).every((item) => typeof item === "number" && Number.isFinite(item));
+    case "linked-list":
+    case "monotonic-stack":
+      return Array.isArray(candidate.values) && candidate.values.length <= 12 &&
+        candidate.values.every((item) => Number.isSafeInteger(item));
+    case "circular-queue":
+    case "deque":
+      return isRingBuffer(value);
+    case "call-stack":
+      return candidate.fn === "factorial" &&
+        Number.isSafeInteger(candidate.n) &&
+        (candidate.n as number) >= 0 &&
+        (candidate.n as number) <= 6;
   }
+}
+
+function isRingBuffer(value: object): value is { slots: Array<number | null>; size: number; head: number } {
+  const { slots, size, head } = value as { slots?: unknown; size?: unknown; head?: unknown };
+  if (!Array.isArray(slots) || slots.length < 1 || slots.length > 12) return false;
+  if (typeof size !== "number" || !Number.isInteger(size) || size < 0 || size > slots.length) return false;
+  if (typeof head !== "number" || !Number.isInteger(head) || head < 0 || head >= slots.length) return false;
+  return slots.every((slot, index) => {
+    const offset = (index - head + slots.length) % slots.length;
+    return offset < size ? Number.isSafeInteger(slot) : slot === null;
+  });
 }
 
 const MAX_SCENARIO_TREE_DEPTH = 32;
@@ -512,4 +608,56 @@ function normalizeScenarioModel(kind: StructureKind, model: StructureModel): Str
   };
   const root = rebuild(tree.root);
   return { root, nextId: Math.max(highestId + 1, tree.nextId) };
+}
+
+// A random starting model for the RANDOMIZE button, driven by the loaded
+// visualizer so it never needs the synchronous engine in the app bundle.
+function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureModel>): StructureModel {
+  const pick = () => Math.floor(Math.random() * 89) + 10;
+  switch (kind) {
+    case "stack":
+      return { values: Array.from({ length: 4 }, pick) };
+    case "queue":
+      return { values: Array.from({ length: 5 }, pick) };
+    case "bst": {
+      let model: StructureModel = { nextId: 1 };
+      for (let index = 0; index < 6; index += 1) model = visualizer.run(model, "insert", "", true).model;
+      return model;
+    }
+    case "avl": {
+      let model: StructureModel = { nextId: 1 };
+      for (let index = 0; index < 7; index += 1) model = visualizer.run(model, "insert", "", true).model;
+      return model;
+    }
+    case "heap": {
+      let model: StructureModel = { values: [] };
+      for (let index = 0; index < 7; index += 1) model = visualizer.run(model, "insert", "", true).model;
+      return model;
+    }
+    case "graph": {
+      const vertices = [0, 1, 2, 3, 4, 5];
+      const edges: GraphEdge[] = [];
+      for (let from = 0; from < vertices.length; from += 1) {
+        for (let to = from + 1; to < vertices.length; to += 1) {
+          if (Math.random() > 0.62) edges.push({ from, to, weight: Math.floor(Math.random() * 9) + 1 });
+        }
+      }
+      return { vertices, edges, nextId: vertices.length };
+    }
+    case "big-o":
+      return { n: Math.floor(Math.random() * 5) + 4 };
+    case "array":
+      return { values: Array.from({ length: 6 }, pick) };
+    case "linked-list":
+    case "monotonic-stack":
+      return { values: Array.from({ length: 5 }, pick) };
+    case "circular-queue":
+    case "deque": {
+      const model = visualizer.initialModel();
+      if (!("slots" in model)) return model;
+      return { ...model, slots: model.slots.map((value) => value === null ? null : pick()) };
+    }
+    case "call-stack":
+      return { fn: "factorial", n: Math.floor(Math.random() * 7) };
+  }
 }

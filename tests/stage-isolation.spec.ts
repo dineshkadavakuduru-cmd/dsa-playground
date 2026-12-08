@@ -4,13 +4,13 @@ import {
   executeOperation,
   initialFrames,
   type StructureKind,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 // Stage isolation at the frame layer. A prior bug leaked the AVL
 // "balance factor" legend onto the BST stage; these tests pin down which
 // scene/legend payloads may appear per structure so that class of leak cannot
 // regress. Pure logic: no browser, no dev server.
-const KINDS: StructureKind[] = ["stack", "queue", "bst", "avl", "heap", "graph"];
+const KINDS: StructureKind[] = ["stack", "queue", "bst", "avl", "heap", "graph", "big-o", "array", "call-stack"];
 
 function overview(kind: StructureKind) {
   return initialFrames(kind, createInitialModel(kind))[0];
@@ -65,6 +65,13 @@ test.describe("stage isolation", () => {
       avl: ["default", "rotate-left", "rotate-right", undefined as unknown as string],
       heap: ["default"],
       graph: ["default", "graph", undefined as unknown as string],
+      "big-o": ["graph", undefined as unknown as string],
+      array: ["default", undefined as unknown as string],
+      "call-stack": ["default", undefined as unknown as string],
+      "linked-list": ["default", undefined as unknown as string],
+      "circular-queue": ["default", undefined as unknown as string],
+      deque: ["default", undefined as unknown as string],
+      "monotonic-stack": ["default", undefined as unknown as string],
     };
     for (const kind of KINDS) {
       for (const frame of [overview(kind)]) {

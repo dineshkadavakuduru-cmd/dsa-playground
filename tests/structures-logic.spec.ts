@@ -12,7 +12,7 @@ import {
   type StepFrame,
   type StructureModel,
   type TreeModel,
-} from "../app/_lib/structures";
+} from "../app/_lib/visualizers/all";
 
 function expectSyncedFrames(frames: StepFrame[]) {
   expect(frames.length).toBeGreaterThan(0);

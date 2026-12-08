@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createInitialModel, executeOperation, initialFrames, type StepFrame } from "../app/_lib/structures";
+import { createInitialModel, executeOperation, initialFrames, type StepFrame } from "../app/_lib/visualizers/all";
 
 test.use({ reducedMotion: "reduce" });
 
@@ -10,6 +10,8 @@ const insertions = [
   ["avl", "insert", "1"],
   ["heap", "insert", "0"],
   ["graph", "add-vertex", ""],
+  ["circular-queue", "enqueue", "8"],
+  ["deque", "push-front", "4"],
 ] as const;
 
 function sceneLabels(frame: StepFrame) {
@@ -68,6 +70,7 @@ for (const [kind, operation, input] of insertions) {
       const scenario = JSON.parse(Buffer.from(url.searchParams.get("scenario")!, "base64").toString("utf8"));
       expect(scenario.model).toEqual(JSON.parse(JSON.stringify(model)));
       expect(scenario.history).toHaveLength(1);
+      return url;
     };
 
     await page.getByTestId("operation-select").selectOption(operation);
@@ -79,7 +82,7 @@ for (const [kind, operation, input] of insertions) {
     for (let i = 0; i < lastIndex; i++) await forward.click();
     await expectFrame(lastIndex, finalLabels);
     await expect(forward).toBeDisabled();
-    await expectCommittedModel();
+    const copied = await expectCommittedModel();
 
     // Play from the last frame replays the same run.
     await page.clock.pauseAt(new Date("2025-01-01T01:00:00Z"));
@@ -99,6 +102,12 @@ for (const [kind, operation, input] of insertions) {
     await restart.click();
     await expectFrame(0, initialLabels);
     await expectCommittedModel();
+
+    if (kind === "circular-queue" || kind === "deque") {
+      await page.goto(copied.toString());
+      await expect(page.getByTestId("history-count")).toHaveText("1");
+      await expect.poll(async () => (await labels.allTextContents()).sort()).toEqual(finalLabels);
+    }
   });
 }
 
@@ -106,7 +115,7 @@ test("landing names constant-time end operations and rules out arbitrary indexin
   await page.goto("/");
   const stack = page.getByRole("link").filter({ has: page.getByRole("heading", { name: "Stack", exact: true }) });
   const queue = page.getByRole("link").filter({ has: page.getByRole("heading", { name: "Queue", exact: true }) });
-  await expect(stack).toContainText("O(1) push, pop, and peek at top");
+  await expect(stack).toContainText("Amortized O(1) push, O(1) pop and peek at top without resizing");
   await expect(queue).toContainText("O(1) enqueue at rear, dequeue and peek at front");
   await expect(stack).toContainText("no arbitrary index access");
   await expect(queue).toContainText("no arbitrary index access");

@@ -17,6 +17,36 @@ async function stepToLastFrame(page: Page) {
 }
 
 test.describe("operation UI sync", () => {
+  test("BST lazy initialization preserves an input edited before the chunk arrives", async ({ page }) => {
+    const chunkRequested = Promise.withResolvers<void>();
+    const releaseChunk = Promise.withResolvers<void>();
+    await page.route("**/_next/static/**/*.js", async (route) => {
+      const response = await route.fetch();
+      if ((await response.text()).includes("BST invariant is violated")) {
+        chunkRequested.resolve();
+        await releaseChunk.promise;
+      }
+      await route.fulfill({ response });
+    });
+
+    const input = page.getByTestId("operation-input");
+    try {
+      await page.goto("/bst", { waitUntil: "domcontentloaded" });
+      await chunkRequested.promise;
+      // The request comes from the mounted bench, so this edit reaches React.
+      await input.fill("21");
+      await expect(input).toHaveValue("21");
+      await expect(page.getByText("CALIBRATING STAGE")).toBeVisible();
+    } finally {
+      releaseChunk.resolve();
+    }
+
+    await expect(page.getByText("CALIBRATING STAGE")).toHaveCount(0);
+    await expect(input).toHaveValue("21");
+    await page.getByTestId("run-operation").click();
+    await expect(page.locator(".current-narration")).toContainText("place 21");
+  });
+
   test("stack push updates frames and narration; invalid input is refused", async ({ page }) => {
     await page.goto("/stack");
     await runOperation(page, "push", "abc");

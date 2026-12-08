@@ -1,123 +1,79 @@
-# DSA Playground — Interactive 3D Data Structure Visualizer
+# DSA Playground — Interactive data structures course
 
-A precise, interactive 3D laboratory for data structures. Run an operation, inspect the active pointer in 3D, and read frame-synced narration + pseudocode + complexity in lockstep.
+Learn data structures in a guided course, then try the same visualizers in the free-play lab. Step through an operation, predict what happens next, and follow the corresponding pseudocode and C++, Java, or Python code.
 
-Built with **Next.js 15, React Three Fiber, drei, three.js, anime.js, and Tailwind CSS**.
+## Course
 
-## Features
+Open the [course roadmap](https://dsa-playground-puce.vercel.app/course) to start. M1 includes 20 independently reviewed lessons across four modules:
 
-- **6 structures, one consistent stage:**
-  - `Stack` (LIFO) — Push / Pop — `O(1)`
-  - `Queue` (FIFO) — Enqueue / Dequeue — `O(1)`
-  - `BST` — Insert / Search / Delete — `O(h)`
-  - `AVL` — Insert / Delete / Rotate Left / Rotate Right with balance factors — `O(log n)`
-  - `Min-Heap` — Insert / Extract / Sift Up / Sift Down with array ↔ tree view — `O(log n)`
-  - `Graph` — Add Vertex / Add Edge / BFS / DFS / Dijkstra with distances + path highlight — `O(V + E)`
-- **Step-frame engine (`app/_lib/structures.ts`):** every operation returns `StepFrame[]` with `title`, `narration`, `pseudocode`, `complexity`, 3D `nodes`/`edges`, camera preset, and array overlay.
-- **Playback bench:** run manual or random values, step back/forward, autoplay with 0.5x–2x speed, frame dots, live complexity readout.
-- **3D stage (`StageCanvas.tsx`):** orbit camera, active/visited/path node states, weighted edge labels, heap index labels (`i=n`), AVL balance factors (`bf`), graph distances (`d=`).
-- **Session tools:** Randomize structure, Session History (last 12 ops), Copy Scenario sharable URL (`?scenario=...`), reduced-motion support.
-- **Lab design system (`design/DESIGN.md`):** dark void/carbon/obsidian surfaces, hairline graphite borders, Inter + JetBrains Mono, acid-lime `#e4f222` active accent, 7/5 asymmetric playground grid.
+| Module | Route | Topics |
+|---|---|---|
+| 0 · Foundations | `/course/foundations` | Data structures, Big-O, the memory model, and recursion |
+| 1 · Arrays and strings | `/course/arrays-and-strings` | Static and dynamic arrays, two pointers, sliding windows, and prefix sums |
+| 2 · Linked lists | `/course/linked-lists` | Singly, doubly, and circular lists; reversal, fast and slow pointers, and cycle detection |
+| 3 · Stacks and queues | `/course/stacks-and-queues` | Stacks, queues, circular queues, deques, monotonic stacks, and applications |
 
-## Routes
+Quizzes record progress in the current browser. The roadmap shows the next
+module, the landing page offers **Continue**, and `Ctrl+K` or `Cmd+K` opens
+search. In a lesson, `Space` controls playback, the arrow keys step through
+frames, and `[` / `]` navigate between lessons.
 
-| Route | Structure |
+## Free-play lab
+
+Open the [lab index](https://dsa-playground-puce.vercel.app/lab) to choose from 13 visualizers. Pick an operation and enter its input or
+use **Random**; then step through the resulting frames. **Copy scenario**
+produces a `?scenario=` URL that restores the example.
+
+| Group | Direct routes |
 |---|---|
-| `/` | Landing + Lab index |
-| `/stack` | Stack playground |
-| `/queue` | Queue playground |
-| `/bst` | Binary Search Tree playground |
-| `/avl` | AVL tree playground |
-| `/heap` | Heap playground with array strip |
-| `/graph` | Graph playground (BFS/DFS/Dijkstra) |
+| Original labs | `/stack`, `/queue`, `/bst`, `/avl`, `/heap`, `/graph` |
+| Foundations and linear structures | `/big-o`, `/array`, `/call-stack`, `/linked-list` |
+| Stack and queue variants | `/circular-queue`, `/deque`, `/monotonic-stack` |
 
-Dynamic route handler lives in `app/[structure]/page.tsx`.
-
-## Project structure
-
-```
-app/
-  page.tsx                 # Landing
-  layout.tsx               # Fonts (Inter + JetBrains Mono), metadata
-  globals.css              # Design tokens
-  [structure]/page.tsx     # /stack, /queue, /bst, /avl, /heap, /graph
-  _components/
-    Landing.tsx            # Hero + lab index
-    Playground.tsx         # Operation bench + playback + narration + history
-    StageCanvas.tsx        # React Three Fiber 3D stage
-  _lib/
-    structures.ts          # Models, operations, frame generation (~1300 lines)
-design/
-  DESIGN.md                # Color / type / motion / layout spec
-public/                    # Static assets
-```
+Graph input examples: `0 1 4` for an edge with weight 4, `0` for BFS or DFS
+starting at vertex 0, and `0 5` for Dijkstra from vertex 0 to vertex 5.
 
 ## Getting started
 
-Prerequisites: Node.js 18+ and npm.
+Use Node.js 24 and npm (the versions used by CI).
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open [localhost:3000](http://localhost:3000). No backend or credentials are required.
 
-Build / production:
+## Verification
 
-```bash
-npm run build
-npm start
-```
-
-Quality gates:
+Install Chromium before running browser tests. Snippet verification also needs
+`g++` with C++17 support, a JDK with `javac`, and `python` on your `PATH`.
 
 ```bash
+npx playwright install chromium
 npm run lint
 npm run typecheck
+npm run test:logic
+npm run verify:snippets
+npm run check:budgets
 npm run test:e2e
 ```
 
-## Usage
+GitHub pull requests run typecheck, lint, the logic suite, and `check:budgets`,
+which includes a production build. The module overview has a 150 kB first-load budget.
+`test:e2e` covers the guided stages, progress persistence, and responsive
+visual assertions at 375, 768, and 1440 pixels, plus axe on the roadmap,
+representative lessons, and each lab. To test a built application, set
+`TEST_SERVER=prod` before running Playwright.
 
-1. Open any structure, e.g. `/avl`.
-2. Pick an operation (e.g. `Insert`), enter a value (e.g. `12`), or toggle `RANDOM`.
-3. Click `RUN`.
-4. Step through frames with `⟲ / ▶ / ⟋ / ↺`, adjust speed, read narration + pseudocode per frame.
-5. Use `RANDOMIZE` for a fresh dataset, `COPY SCENARIO` to share the exact state via URL.
+## Project layout
 
-Graph input formats:
-- Add edge: `from to weight`, e.g. `0 1 4`
-- BFS / DFS: `start`, e.g. `0`
-- Dijkstra: `start target`, e.g. `0 5`
-
-## Tech stack
-
-- `next@15.5.24`, `react@18`, `react-dom@18`
-- `@react-three/fiber@8`, `@react-three/drei@9`, `three@0.173`
-- `animejs@3` (2D UI motion only — 3D motion is R3F frame interpolation)
-- `tailwindcss@3`, `typescript@5`, `eslint@9`
-- `@playwright/test` for e2e
-
-## Design tokens (summary)
-
-See `design/DESIGN.md` for full spec.
-
-- Canvas `#08090a`, panels `#0f1011`, elevated `#161718`, borders `#23252a`
-- Text: `#d0d6e0` primary, `#e5e5e6` high-contrast, `#8a8f98` secondary, `#62666d` muted
-- Accent: acid-lime `#e4f222` (active only)
-- Max width `1200px`, panel radius `12px`, controls `6px`
-
-## Deployment
-
-Any Next.js host works. Vercel example:
-
-```bash
-vercel --prod
-```
-
-No backend / env vars required — session state is local by default.
+- `content/dsa/`: typed lessons, quizzes and runnable code examples.
+- `app/_lib/visualizers/`: frame generators, metadata, and lazy registry.
+- `app/_components/`: guided course and lab interfaces, sharing the React Three Fiber stage.
+- `docs/`: [course spec](docs/COURSE_SPEC.md), [authoring checklist](docs/CONTENT_GUIDE.md), [content reviews](docs/CONTENT_REVIEW.md), [performance budgets](docs/PERF.md), and [M1 report](docs/M1_REPORT.md).
+- `design/DESIGN.md`: design tokens and interaction rules.
 
 ## License
 
-No license specified. Add a `LICENSE` file if you plan to publish.
+No license specified.

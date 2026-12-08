@@ -14,7 +14,7 @@ const config: Config = {
         obsidian: '#161718',
         graphite: '#23252a',
         smoke: '#383b3f',
-        ash: '#62666d',
+        ash: '#7c828b',
         fog: '#8a8f98',
         mist: '#d0d6e0',
         bone: '#e5e5e6',
@@ -24,7 +24,11 @@ const config: Config = {
         coral: '#eb5757',
         signal: '#02b8cc',
         iris: '#6366f1',
-        lavender: '#8b5cf6',
+        // Course progress states (semantic aliases of existing supporting
+        // colors). Acid stays reserved for the ACTIVE state only.
+        done: '#27a644',
+        progress: '#02b8cc',
+        locked: '#383b3f',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'ui-sans-serif', 'system-ui', 'sans-serif'],

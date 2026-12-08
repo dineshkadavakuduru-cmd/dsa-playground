@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Grid, Html, Line, OrbitControls } from "@react-three/drei";
+import { Environment, Grid, Html, Lightformer, Line, OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import type { CameraPreset, SceneEdge, SceneNode, StepFrame, StructureKind, Vec3 } from "../_lib/structures";
@@ -35,9 +35,9 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
       <Canvas
         className="h-full w-full"
         frameloop="always"
-        dpr={[1, 2]}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, powerPreference: "high-performance" }}
-        camera={{ position: [0, 2.2, 10.5], fov: 40 }}
+        camera={{ position: [0, 2.4, 12.5], fov: 40 }}
         onCreated={({ gl }) => {
           setReady(true);
           gl.domElement.addEventListener(
@@ -51,9 +51,22 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
         }}
       >
         <color attach="background" args={["#08090a"]} />
-        <ambientLight intensity={0.72} />
-        <directionalLight position={[5, 8, 6]} intensity={1.35} color="#ffffff" />
-        <pointLight position={[-4, 3, 4]} intensity={0.65} color="#e4f222" distance={12} />
+        {/* Dimensional rest nodes need three things: a little ambient so nothing
+            is pure black, a key + back/rim pair so box seams read, and an IBL so
+            metalness has something to reflect. The environment is built from
+            Lightformers instead of a preset HDR so the stage stays offline and
+            cheap (one 64px bake). Lights stay on the token palette; the acid
+            tint is deliberately not used here so the active-node color stays the
+            only source of green. */}
+        <ambientLight intensity={0.22} />
+        <hemisphereLight args={["#d0d6e0", "#161718", 0.4]} />
+        <directionalLight position={[5, 8, 6]} intensity={1.1} color="#ffffff" />
+        <directionalLight position={[-6, 3.5, -5]} intensity={0.55} color="#7c828b" />
+        <Environment resolution={64} frames={1} background={false}>
+          <Lightformer form="ring" intensity={1.3} color="#e5e5e6" position={[0, 5, -6]} scale={7} />
+          <Lightformer form="rect" intensity={0.5} color="#8a8f98" position={[-6, 1, 2]} scale={[5, 5, 1]} />
+          <Lightformer form="rect" intensity={0.6} color="#ffffff" position={[6, 2, 3]} scale={[4, 4, 1]} />
+        </Environment>
         <Grid
           infiniteGrid
           fadeDistance={24}
@@ -176,12 +189,26 @@ function SceneNode({ node }: { node: SceneNode }) {
       {node.shape === "box" ? (
         <mesh castShadow receiveShadow>
           <boxGeometry args={[1.18, 1.18, 1.18]} />
-          <meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={node.active ? 0.24 : 0} roughness={0.46} metalness={0.18} />
+          <meshStandardMaterial
+            color={color}
+            emissive={emissive}
+            emissiveIntensity={node.active ? 0.32 : 0}
+            roughness={0.56}
+            metalness={0.08}
+            envMapIntensity={0.7}
+          />
         </mesh>
       ) : (
         <mesh castShadow receiveShadow>
           <sphereGeometry args={[0.68, 40, 40]} />
-          <meshStandardMaterial color={color} emissive={emissive} emissiveIntensity={node.active ? 0.24 : 0} roughness={0.34} metalness={0.22} />
+          <meshStandardMaterial
+            color={color}
+            emissive={emissive}
+            emissiveIntensity={node.active ? 0.32 : 0}
+            roughness={0.42}
+            metalness={0.12}
+            envMapIntensity={0.85}
+          />
         </mesh>
       )}
       <Html center distanceFactor={10} style={{ pointerEvents: "none" }}>
@@ -203,6 +230,7 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
   const start = positions[edge.from] ?? { x: 0, y: 0, z: 0 };
   const end = positions[edge.to] ?? { x: 0, y: 0, z: 0 };
   const color = edge.active ? EDGE_ACTIVE : edge.path ? EDGE_PATH : EDGE_REST;
+  if (edge.direction) return <DirectedEdge start={start} end={end} color={color} edge={edge} />;
   const midpoint: [number, number, number] = [(start.x + end.x) / 2, (start.y + end.y) / 2 + 0.32, (start.z + end.z) / 2];
   return (
     <group>
@@ -223,6 +251,33 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
           </div>
         </Html>
       )}
+    </group>
+  );
+}
+
+function DirectedEdge({ start, end, color, edge }: { start: Vec3; end: Vec3; color: string; edge: SceneEdge }) {
+  const a = new THREE.Vector3(start.x, start.y, start.z);
+  const b = new THREE.Vector3(end.x, end.y, end.z);
+  const offset = a.y === b.y ? (edge.direction === "prev" ? 0.32 : -0.24) : 0;
+  a.y += offset;
+  b.y += offset;
+  let points = [a, b];
+  if (edge.from === edge.to) {
+    points = [a, a.clone().add(new THREE.Vector3(-0.8, -1, 0)), a.clone().add(new THREE.Vector3(0.8, -1, 0)), b];
+  } else if (Math.abs(a.x - b.x) > 3.2 && a.y === b.y) {
+    points = [a, a.clone().add(new THREE.Vector3(0, -1.1, 0)), b.clone().add(new THREE.Vector3(0, -1.1, 0)), b];
+  }
+  const rear = points[points.length === 4 ? 1 : 0];
+  const front = points[points.length === 4 ? 2 : 1];
+  const direction = front.clone().sub(rear).normalize();
+  const tip = rear.clone().lerp(front, 0.6);
+  const base = tip.clone().addScaledVector(direction, -0.23);
+  const side = new THREE.Vector3(-direction.y, direction.x, 0).multiplyScalar(0.13);
+  const arrow = [base.clone().add(side), tip, base.clone().sub(side)];
+  return (
+    <group>
+      <Line points={points} color={color} lineWidth={edge.active ? 3 : 1.6} />
+      <Line points={arrow} color={color} lineWidth={edge.active ? 3 : 1.6} />
     </group>
   );
 }
