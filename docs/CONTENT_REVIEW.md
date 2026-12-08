@@ -214,6 +214,26 @@ and counting sort's two buckets and zero recorded key-order comparisons on
 the two-key alphabet. The counting caption now says “records” because setup
 is outside the displayed metric.
 
+### Module 4 — Hashing completion
+
+The independent reviewer checked five traces, 25 quiz answers, 15 practice
+answers and six prediction gates. All keys were correct. Independent models
+matched 336 linear operations, eight rebuilds, 63 map inputs and ten chaining
+inputs. The displayed examples end at the reference counts below.
+
+| Lesson | Final counter evidence | Review corrections |
+| --- | --- | --- |
+| Hash functions; separate chaining | Each: 1 probe, 2 comparisons, 1 collision, 1 write | Removed the misleading self-check highlight. Identified the separate snippet fixtures. |
+| Linear probing | 4 probes, 2 comparisons, 2 collisions, 1 write | Pseudocode stops on a never-used slot and writes only when a destination exists. Practice names the wrap and never-used-slot preconditions. |
+| Load factor and rehashing | 5 scans, 4 probes, 1 comparison, 1 collision, 3 writes/moves | Highlighted reads, probes, writes and return. The separate snippet fixture now exercises a collision and a tombstone; the valid old-capacity precondition is stated. |
+| Sets, maps, and counting patterns | 7 logical lookups, 6 writes; pair `(0,2)` | Initialized the map in pseudocode, highlighted each update and lookup, and stated worst-case space. |
+
+The exact LeetCode URLs verified #705 Design HashSet (Easy), #706 Design
+HashMap (Easy; initial 403, later 200 and official root corroboration), #1 Two
+Sum (Easy), and #347 Top K Frequent Elements (Medium). The exact
+`/problems/contains-duplicate/description/` and official problem root returned
+403; official GraphQL verified #217 Contains Duplicate (Easy).
+
 | Exact page fetched | GET evidence | Official metadata |
 | --- | --- | --- |
 | <https://leetcode.com/problems/design-hashset/description/> | 403 bot challenge | GraphQL 200: #705 Design HashSet, Easy |

@@ -5,6 +5,10 @@ test.use({ reducedMotion: "reduce" });
 
 const totals: Record<string, Record<string, number>> = {
   chaining: { probes: 1, comparisons: 2, collisions: 1, writes: 1 },
+  "hash-functions": { probes: 1, comparisons: 2, collisions: 1, writes: 1 },
+  "open-addressing": { probes: 4, comparisons: 2, collisions: 2, writes: 1 },
+  "load-factor-and-rehashing": { probes: 4, scanned: 5, moved: 3 },
+  "hash-set-and-map-patterns": { lookups: 7, writes: 6 },
   subsets: { outputs: 4 },
   "merge-sort": { Comparisons: 5, Swaps: 0, Writes: 16 },
 };
@@ -16,14 +20,12 @@ for (const { module, lesson } of getOrderedLessons().filter(({ lesson }) => less
     const counter = page.getByTestId("lesson-frame-counter");
     await expect(counter).toBeVisible();
     const total = Number((await counter.innerText()).split("/")[1]);
-    const next = page.getByTestId("lesson-step-forward");
-    const predictBox = page.getByTestId("lesson-predict");
     for (const prediction of lesson.visualize.predict ?? []) {
-      for (let step = 0; step < total && !(await predictBox.isVisible()); step++) await next.click();
-      await expect(predictBox).toBeVisible();
+      await page.getByTestId(`lesson-frame-${prediction.frame + 1}`).click();
+      await expect(page.getByTestId("lesson-predict")).toBeVisible();
       await page.getByTestId(`lesson-predict-opt-${prediction.answer}`).click();
     }
-    while (await next.isEnabled()) await next.click();
+    await page.getByTestId(`lesson-frame-${total}`).click();
     await expect(counter).toHaveText(`Frame ${total} / ${total}`);
     const counts = page.locator('dl[aria-label="Algorithm counters"]');
     for (const [label, value] of Object.entries(totals[lesson.id])) {

@@ -133,10 +133,27 @@ test("lesson predictions precede the selected bucket and the comparison trace", 
   expect(lesson.visualize.predict?.map(({ frame }) => frames[frame].counts)).toEqual([work(0), work(1)]);
   expect(frames[0].activeIndices).toBeUndefined();
   expect(new Set(frames[0].nodes.map((node) => node.detail))).toEqual(new Set(["bucket"]));
-  expect(lesson.code.highlight.map(({ frame }) => frame)).toEqual([0, 1, 2, 3, 4]);
+  expect(lesson.code.highlight.map(({ frame }) => frame)).toEqual([1, 2, 3, 4]);
   for (const highlight of lesson.code.highlight) {
     for (const language of ["cpp", "java", "python"] as const) {
       expect(highlight[language]?.every((line) => !!lesson.code.languages[language].split("\n")[line - 1])).toBe(true);
     }
   }
+});
+
+test("hashing lesson fixtures expose the intended totals and write order", () => {
+  const seed = hash.initialModel();
+  const open = hash.run(seed, "tombstone-insert", "16");
+  expect(last(open.frames).counts).toEqual(work(4, 2, 2, 1));
+  expect((open.model as HashTableModel).slots).toEqual([null, 1, 16, 11, null]);
+
+  const rebuilt = hash.run(seed, "rehash", "");
+  expect(last(rebuilt.frames).counts).toEqual(work(4, 1, 1, 3, 5, 3));
+  expect((rebuilt.model as HashTableModel).slots).toEqual([null, 1, 11, null, null, null, 6, null, null, null]);
+
+  const maps = hash.run(seed, "map-patterns", "3 1 3 5 | 6");
+  expect(maps.frames[3].nodes.find((node) => node.active)).toMatchObject({ label: "3", detail: "2" });
+  expect(last(maps.frames).counts).toEqual({ lookups: 7, writes: 6 });
+  expect(last(maps.frames).narration).toContain("Indices 0 and 2");
+  expect(last(hash.run(seed, "map-patterns", "3 | 6").frames).title).toBe("No pair");
 });

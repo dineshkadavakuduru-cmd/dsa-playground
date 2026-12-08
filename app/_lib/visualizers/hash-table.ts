@@ -1,5 +1,6 @@
 import { makeFrame, parseStrictInt, randomValue } from "./shared";
 import type { SceneEdge, SceneNode, StepFrame, Visualizer } from "./types";
+import { MANIFEST } from "./manifest";
 
 type Slot = number | null | "deleted";
 type LinearOperation = "linear-probe" | "search" | "delete";
@@ -221,17 +222,7 @@ function rehash(model: HashTableModel, tracer: Trace) {
 
 export const hashTableVisualizer: Visualizer<HashTableModel> = {
   id: "hash-table",
-  label: "Hash table",
-  short: "Hashing",
-  description: "Resolve collisions with separate chaining or linear probing, then rebuild a table without tombstones.",
-  complexity: "Expected O(1) key operations under good distribution and bounded load; rehashing is separate work",
-  operations: [
-    { value: "chaining", label: "Chain insert", description: "Insert into the chained set and compare keys in the home bucket.", inputLabel: "Key", placeholder: "11" },
-    { value: "linear-probe", label: "Linear probe insert", description: "Find a free slot by linear probing and reuse a tombstone when safe.", inputLabel: "Key", placeholder: "16" },
-    { value: "search", label: "Probe search", description: "Look up a key in the linear-probing table.", inputLabel: "Key", placeholder: "11" },
-    { value: "delete", label: "Probe delete", description: "Remove a key from the linear-probing table, leaving a tombstone.", inputLabel: "Key", placeholder: "6" },
-    { value: "rehash", label: "Rehash", description: "Reinsert live keys into a fresh linear-probing table of up to ten slots.", inputLabel: "Key", placeholder: "no input needed" },
-  ],
+  ...MANIFEST["hash-table"],
   initialModel() {
     return { mode: "chaining", buckets: [[], [1, 6], [], [], []], slots: [null, 1, 6, 11, null] };
   },
@@ -248,6 +239,9 @@ export const hashTableVisualizer: Visualizer<HashTableModel> = {
     return frames;
   },
   run(model, operation, input, randomize = false) {
+    if (operation === "map-patterns") return { model, frames: mapPatternFrames(input) };
+    const tombstoneExample = operation === "tombstone-insert";
+    if (tombstoneExample) operation = "linear-probe";
     if (operation !== "rehash" && operation !== "chaining" && operation !== "linear-probe"
       && operation !== "search" && operation !== "delete") {
       return { model, frames: this.initialFrames(model) };
@@ -262,7 +256,7 @@ export const hashTableVisualizer: Visualizer<HashTableModel> = {
     const next: HashTableModel = {
       mode: operation === "chaining" ? "chaining" : "linear-probe",
       buckets: model.buckets.map((bucket) => [...bucket]),
-      slots: [...model.slots],
+      slots: tombstoneExample ? [null, 1, "deleted", 11, null] : [...model.slots],
     };
     const complexity = operation === "chaining" ? CHAIN_COST : operation === "rehash" ? REHASH_COST : PROBE_COST;
     const tracer = trace(next, complexity);
@@ -274,3 +268,58 @@ export const hashTableVisualizer: Visualizer<HashTableModel> = {
     return { model: next, frames: tracer.frames };
   },
 };
+
+// Map keys and their payloads are drawn directly; library bucket layout is opaque.
+function mapPatternFrames(input: string): StepFrame[] {
+  const [keys, sum, ...rest] = input.split("|");
+  const target = parseStrictInt(sum ?? "");
+  const fields = keys.trim() ? keys.trim().split(/[\s,]+/) : [];
+  const parsed = fields.map(parseStrictInt);
+  if (!target.ok || rest.length || parsed.length > 8 || parsed.some((key) => !key.ok)) {
+    return [makeFrame("map-invalid", "Invalid map input", "Enter up to eight whole keys, a | separator, and an integer target.",
+      "validate input", "O(n) validation", [], [])];
+  }
+  const values = parsed.flatMap((key) => key.ok ? [key.value] : []);
+  const frames: StepFrame[] = [];
+  const counts = { lookups: 0, writes: 0 };
+  const map = new Map<number, number>();
+  function emit(title: string, narration: string, code: string, active?: number) {
+    const nodes = [...map].map(([key, payload], index): SceneNode => ({
+      id: `map-${key}`, label: String(key), detail: String(payload), shape: "box",
+      position: { x: (index % 4 - 1.5) * 1.6, y: index < 4 ? 0.8 : -0.8, z: 0 },
+      active: active === key,
+    }));
+    if (nodes.length === 0) nodes.push({
+      id: "map-empty", label: "∅", detail: "empty map", shape: "box",
+      position: { x: 0, y: 0, z: 0 },
+    });
+    frames.push(makeFrame(`map-${frames.length}`, title, narration, code,
+      "Expected Θ(n) time for a full pass; O(n) extra space in the worst case", nodes, [],
+      { counts: { ...counts }, array: values.map(String), arrayLabel: "Input" }));
+  }
+  emit("Start frequency map", "The map is empty. Read each key and update its count.", "counts ← empty map");
+  for (const key of values) {
+    counts.lookups++;
+    const count = (map.get(key) ?? 0) + 1;
+    map.set(key, count);
+    counts.writes++;
+    emit("Update frequency", `The count for ${key} is now ${count}.`, "counts[key] ← get(key, 0) + 1", key);
+  }
+  map.clear();
+  emit("Start two-sum", `Find two distinct positions whose keys sum to ${target.value}. The new map stores prior indices.`, "seen ← empty map");
+  for (const [index, key] of values.entries()) {
+    const complement = target.value - key;
+    const earlier = map.get(complement);
+    counts.lookups++;
+    emit("Look up complement", `At index ${index}, look for ${complement} among earlier keys.`, "j ← seen.get(target - key)", complement);
+    if (earlier !== undefined) {
+      emit("Pair found", `Indices ${earlier} and ${index} have keys that sum to ${target.value}.`, "return (j, i)", complement);
+      return frames;
+    }
+    map.set(key, index);
+    counts.writes++;
+    emit("Remember index", `Store index ${index} under key ${key}.`, "seen[key] ← i", key);
+  }
+  emit("No pair", "No two distinct positions sum to the target.", "return no pair");
+  return frames;
+}

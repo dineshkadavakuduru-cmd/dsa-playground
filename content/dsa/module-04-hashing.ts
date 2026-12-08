@@ -1,5 +1,6 @@
 import type { Lesson, Module } from "@/app/_lib/content/schema";
 import { courseLesson } from "./lesson";
+import { mapPatterns, openAddressing, resizing } from "./hashing-lessons";
 
 const moduleId = "hashing";
 const pseudocode = [
@@ -125,7 +126,6 @@ assert insert(buckets, -4)`,
 };
 
 const highlights = [
-  { frame: 0, pseudocode: [1], fragments: ["bool added =", "boolean added =", "added ="], lengths: [1, 1, 1] },
   { frame: 1, pseudocode: [2, 3], fragments: ["int b =", "int b =", "b = key %"], lengths: [3, 3, 3] },
   { frame: 2, pseudocode: [4, 5], fragments: ["if (current->key", "if (current.key", "if current.key"], lengths: [3, 3, 4] },
   { frame: 3, pseudocode: [4, 5], fragments: ["if (current->key", "if (current.key", "if current.key"], lengths: [3, 3, 4] },
@@ -170,6 +170,7 @@ export const module04Hashing: Module = {
         "A hash match does not imply a key match. Check equality before appending, including when an earlier nonmatching key already collided.",
         "In this trace, a probe is a bucket visit, a comparison checks one stored key, and a collision records the first different key encountered in the bucket. One append counts as one write to the chain; drawing its link does not count again.",
         "For negative keys, use a nonnegative remainder. C++ and Java's % operator alone can produce a negative index.",
+        "The runnable snippet self-checks use a different set of keys from the stage.",
         "The five-bucket example never resizes, so its load rises with n. In a chained table that grows geometrically at a fixed load threshold, rebuilding moves every live node and initializes the new buckets; that occasional cost is spread across many insertions.",
       ],
       practice: [
@@ -191,5 +192,56 @@ export const module04Hashing: Module = {
       ],
       recap: ["Compare actual keys within a bucket.", "Append only after an unsuccessful chain scan.", "Expected constant time depends on key distribution and controlled load."],
     }),
+    courseLesson(moduleId, {
+      id: "hash-functions", index: 1, title: "Hash functions and collisions", minutes: 7,
+      hook: "A hash sends many possible keys into a small table. How do you find a home without confusing two keys that land together?",
+      concept: {
+        title: "Choose a bucket, then check equality",
+        body: "For this integer example, take the nonnegative remainder modulo the bucket count. Distinct keys can share a remainder, even in a well-distributed table. That is a collision. Equal keys must start at the same home, but sharing a home does not make keys equal. Revisit the chaining trace with a negative key to see the difference.",
+      },
+      stage: {
+        title: "Negative key, nonnegative home",
+        visualizer: "hash-table", scenario: { op: "chaining", input: "-4" },
+        predict: [{ frame: 0, prompt: "Which home is congruent to −4 modulo 5?", options: ["0", "1", "4", "−4"], answer: 1, explain: "Adding 5 to −4 gives 1, which is in the range 0–4." }],
+      },
+      code: {
+        pseudocode, languages: {
+          cpp: languages.cpp.replace("assert(insert(buckets, -4));", "assert(insert(buckets, -3));"),
+          java: languages.java.replace("insert(buckets, -4)", "insert(buckets, -3)"),
+          python: languages.python.replace("insert(buckets, -4)", "insert(buckets, -3)"),
+        },
+        highlight: highlights.map(({ frame, pseudocode, fragments: [cpp, java, python], lengths }) => ({
+          frame, pseudocode, cpp: lines(languages.cpp, cpp, lengths[0]), java: lines(languages.java, java, lengths[1]), python: lines(languages.python, python, lengths[2]),
+        })),
+      },
+      complexity: [
+        ["Compute home for one fixed-width integer", "Θ(1) time", "The modulo example performs constant work for a positive capacity."],
+        ["Scan a chain of length c on a miss", "Θ(c + 1) time", "One bucket probe and c equality checks; hashing alone does not remove the scan."],
+      ],
+      pitfalls: [
+        "Normalize C++ remainder or use Java floorMod. With a positive capacity, Python modulo already produces an index in range.",
+        "Modulo is the teaching rule. In this example every multiple of five lands in bucket zero, so the key distribution matters.",
+        "The snippet self-checks exercise a different negative key from the prediction.",
+      ],
+      practice: [
+        { kind: "predict-next-frame", id: "next-home", prompt: "Where does 19 land with capacity five?", options: ["0", "3", "4"], answer: 2, explain: "19 = 3 × 5 + 4." },
+        { kind: "order-steps", id: "hash-order", prompt: "Order the steps for inserting a new key into an existing chain.", steps: ["Scan for an equal key", "Compute the home", "Append to the tail"], answer: [1, 0, 2] },
+        { kind: "fill-blank", id: "hash-operator", prompt: "Fill in the Python modulo operator.", code: "home = key ___ capacity", answer: "%" },
+      ],
+      quiz: [
+        ["What is the home of 23 with capacity 5?", ["0", "2", "3", "4"], 2, "23 leaves remainder 3."],
+        ["Which distinct pair collides under modulo five?", ["0 and 1", "4 and 9", "1 and 4", "2 and 8"], 1, "Both keys are congruent to four."],
+        ["What follows from sharing a home?", ["The keys are equal", "Only one may be stored", "Key equality still needs checking", "The table is full"], 2, "A finite bucket range does not uniquely identify a key."],
+        ["How many possible bucket indices are there for capacity m?", ["m − 1", "m", "m + 1", "It depends on the key type"], 1, "Indices run from zero through m − 1."],
+        ["A missing key lands in a chain with four entries. How many equality checks run?", ["0", "1", "4", "5"], 2, "Each stored key in that chain is checked once."],
+      ],
+      problems: [
+        ["Design HashSet", "https://leetcode.com/problems/design-hashset/description/", "easy", "design a bucket rule and handle collisions"],
+        ["Design HashMap", "https://leetcode.com/problems/design-hashmap/description/", "easy", "look up an exact key within its bucket"],
+        ["Contains Duplicate", "https://leetcode.com/problems/contains-duplicate/description/", "easy", "compare actual keys rather than bucket indices"],
+      ],
+      recap: ["A hash selects where to start.", "Nonnegative modulo keeps indices in the table.", "Collisions require a resolution policy and exact key checks."],
+    }),
+    openAddressing, resizing, mapPatterns,
   ],
 };

@@ -14,7 +14,7 @@ Measured with `npm run build` (Next.js 15.5.29). The **First Load JS** column is
 | `/[structure]` (lab playground, e.g. `/stack`) | 130 kB | ≤ 150 kB | within budget |
 | `/lab` (lab index) | 109 kB | ≤ 120 kB | within budget |
 | `/hash-table`, `/recursion-tree`, `/backtracking-board`, `/sorting`, `/counting-array` | 130 kB each | ≤ 150 kB each | within budget |
-| `/sort-race` | 109 kB | ≤ 120 kB | within budget |
+| `/sort-race` | 110 kB | ≤ 120 kB | within budget |
 | shared by all routes | 103 kB | ≤ 120 kB | within budget |
 
 M2 budgets: `/hash-table`, `/recursion-tree`, `/backtracking-board`, `/sorting`,

@@ -423,9 +423,11 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
     operations: [
       { value: "chaining", label: "Chain insert", description: "Compare keys in the home bucket before appending.", inputLabel: "Key", placeholder: "11" },
       { value: "linear-probe", label: "Linear probe insert", description: "Find a free slot and reuse a tombstone when safe.", inputLabel: "Key", placeholder: "16" },
+      { value: "tombstone-insert", label: "Tombstone example", description: "Start from the lesson fixture with a deleted key in slot 2, then insert.", inputLabel: "Key", placeholder: "16" },
       { value: "search", label: "Probe search", description: "Look up a key without stopping at tombstones.", inputLabel: "Key", placeholder: "11" },
       { value: "delete", label: "Probe delete", description: "Remove a key and leave a tombstone.", inputLabel: "Key", placeholder: "6" },
       { value: "rehash", label: "Rehash", description: "Reinsert live keys into a fresh table of up to ten slots.", inputLabel: "Key", placeholder: "no input needed" },
+      { value: "map-patterns", label: "Map patterns", description: "Count frequencies, then find a pair using prior indices.", inputLabel: "Keys | target", placeholder: "3 1 3 5 | 6" },
     ],
   },
   sorting: {

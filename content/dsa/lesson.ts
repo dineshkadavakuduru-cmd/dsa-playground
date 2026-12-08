@@ -6,6 +6,20 @@ type Complexity = readonly [label: string, value: string, justification: string]
 type Stage = Omit<Lesson["visualize"], "id" | "kind">;
 type Practice = Lesson["practice"]["exercises"];
 
+export function highlight(
+  languages: Lesson["code"]["languages"],
+  frame: number,
+  pseudocode: number[],
+  fragments: [string, string, string],
+): Lesson["code"]["highlight"][number] {
+  const [cpp, java, python] = (["cpp", "java", "python"] as const).map((language, index) => {
+    const line = languages[language].split("\n").findIndex((text) => text.includes(fragments[index]));
+    if (line < 0) throw new Error(`Missing highlight: ${fragments[index]}`);
+    return [line + 1];
+  });
+  return { frame, pseudocode, cpp, java, python };
+}
+
 type LessonDraft = Pick<Lesson, "id" | "index" | "title" | "minutes" | "hook"> & {
   concept: { title: string; body: string };
   stage: Stage;
