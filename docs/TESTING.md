@@ -7,6 +7,9 @@ signals; time-based playback checks advance the browser clock explicitly.
 The lazy Big-O test releases the paused request and drains its JavaScript
 interceptors before the browser closes, so teardown cannot dispose a response
 while a handler is still reading it.
+Lab replay checks wait for the renderer and its labels before installing
+the playback clock. They verify each fresh scenario clipboard write and
+its serialized model directly, independently of the short-lived copy label.
 
 ## M1 WebGL skip
 
