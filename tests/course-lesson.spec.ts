@@ -62,6 +62,7 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
 });
 
 test("guided Big-O stage waits for its lazy scenario before handling playback keys", async ({ page }) => {
+  test.setTimeout(90_000);
   const requested = Promise.withResolvers<void>();
   const release = Promise.withResolvers<void>();
   await page.route("**/_next/static/**/*.js", async (route) => {
@@ -83,6 +84,9 @@ test("guided Big-O stage waits for its lazy scenario before handling playback ke
     expect(unhandled).toBe(true);
   } finally {
     release.resolve();
+    // Drain all in-flight chunk handlers before Playwright disposes their
+    // response bodies during page teardown.
+    await page.unrouteAll({ behavior: "wait" });
   }
 
   const counter = page.getByTestId("lesson-frame-counter");

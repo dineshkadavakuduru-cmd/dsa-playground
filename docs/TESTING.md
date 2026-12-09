@@ -4,6 +4,9 @@ Run the browser suite against the production build with `TEST_SERVER=prod`
 and `npm run test:e2e`. Both Playwright configs default to zero retries.
 Tests wait for rendered frames, scene labels, controls, or other real readiness
 signals; time-based playback checks advance the browser clock explicitly.
+The lazy Big-O test releases the paused request and drains its JavaScript
+interceptors before the browser closes, so teardown cannot dispose a response
+while a handler is still reading it.
 
 ## M1 WebGL skip
 
