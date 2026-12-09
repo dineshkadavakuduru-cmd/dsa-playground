@@ -1,8 +1,18 @@
 # Changelog
 
-## [Unreleased]
+## M2 — Hashing, recursion and backtracking, sorting and searching
 
-- M2 adds 19 guided lessons covering hashing, backtracking, sorting, and searching; five free-play visualizers; and a seven-lane Sort race ranked by recorded comparisons and writes on the selected input.
+### Added
+
+- Modules 4–6 bring the course to 39 guided lessons. The 19 new lessons include 57 runnable C++, Java, and Python examples.
+- Five labs: hash table, recursion tree, backtracking board, sorting, and counting array. The array lab adds binary search, lower and upper bounds, and search on the answer.
+- A seven-lane Sort race with four input presets and live counters. Each tick is one counted key comparison or array write; the ranking describes the selected input only.
+
+### Changed
+
+- The roadmap lists modules 7–13 as coming soon and retains the existing browser progress format.
+- Code line numbers have stronger contrast, and fill-in examples wrap on small screens.
+- The browser suite runs with zero retries and verifies renderer readiness, replay, and responsive accessibility.
 
 ## M1 — Foundations through stacks and queues
 
