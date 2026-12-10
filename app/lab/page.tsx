@@ -22,6 +22,7 @@ export default function LabPage() {
         Every structure from the course, with its full operation bench. Run an operation, step
         through the frames, and copy a shareable scenario link.
       </p>
+      <Link href="/sort-race" className="mt-3 inline-flex min-h-11 items-center text-sm text-signal hover:text-bone">Open Sort race →</Link>
 
       <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ids.map((id) => {

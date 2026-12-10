@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { useTransportShortcuts } from "../ShortcutProvider";
 import { CanvasErrorBoundary } from "../CanvasErrorBoundary";
+import { FrameArray, FrameCounts } from "../FrameCounts";
 import {
   STRUCTURES,
   loadVisualizer,
@@ -74,6 +75,7 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
   const total = frames.length;
   const frameIndex = Math.min(index, Math.max(total - 1, 0));
   const frame = frames[frameIndex];
+  const labeledNodes = frame?.nodes.filter((node) => node.label || node.detail);
 
   // The earliest unsolved prediction is the furthest frame the learner may
   // advance to: they must answer it before stepping past.
@@ -258,6 +260,8 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
         </div>
       </div>
 
+      <FrameCounts counts={frame.counts} />
+      <FrameArray label={frame.arrayLabel} values={frame.array} />
       <div className="flex flex-wrap gap-2 border-t border-graphite px-5 py-3">
         {frames.map((item, position) => (
           <button
@@ -281,9 +285,9 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
         <code className="mt-3 block font-mono text-[11px] leading-relaxed text-fog">{frame.pseudocode}</code>
       </div>
       <p className="sr-only" data-testid="lesson-scene-summary">
-        {frame.nodes.length
-          ? `Stage values: ${frame.nodes.map((node) => `${node.label}${node.detail ? ` (${node.detail})` : ""}${node.active ? " active" : ""}`).join(", ")}.`
-          : "The stage has no nodes in this frame."}
+        {labeledNodes?.length
+          ? `Stage values: ${labeledNodes.map((node) => `${node.label}${node.detail ? ` (${node.detail})` : ""}${node.active ? " active" : ""}`).join(", ")}.`
+          : "The stage has no labeled values in this frame."}
       </p>
 
       {gated && gate && (

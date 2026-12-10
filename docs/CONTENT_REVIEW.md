@@ -179,3 +179,122 @@ and difficulty for every URL. No links needed replacing.
 | #901 Online Stock Span | Medium | `online-stock-span` |
 | #394 Decode String | Medium | `decode-string` |
 | #71 Simplify Path | Medium | `simplify-path` |
+
+## M2 Checkpoint A — Hashing, recursion and backtracking, sorting and searching
+
+Independent reviewers checked the three authored lessons against the actual
+traces, code in all three languages, assessment keys, and official LeetCode
+metadata. All nine snippets passed. Quiz keys below are zero-based.
+
+| Lesson | Quiz keys | Findings and corrections |
+| --- | --- | --- |
+| Separate chaining | `1, 2, 2, 3, 0` | Language highlights omitted initialization, advancing the cursor, and completion. They now cover those statements. The fixed five-bucket example explicitly separates its growing load from the amortized cost of geometric growth. Scan/move counters now show only during rehash. The visible snippet fixture uses another bucket so it does not disclose the checkpoint's home. |
+| Subsets | `2, 1, 1, 2, 0` | Registered the module for normal course navigation. Changed visible code self-checks to use `[3, 7]` so they do not print the exact prediction answer. Made the fill-in Python-specific, labeled the working path and retained calls, and distinguished amortized appends, empty input, full enumeration, and count-only display. |
+| Merge sort | `1, 2, 0, 3, 2` | The comparison frame and highlighted condition disclosed the left-on-equality answer. The comparison is now neutral and the condition highlights on the reveal. Original record letters stay visible in the input and buffer. The fill-in now uniquely asks for `<=`; the lesson defines counters and excludes rendering costs, and drain frames copy the remaining front without claiming a comparison. |
+
+Independent reference checks: chaining appended `11` after `1 → 6` with one
+bucket probe, two comparisons, one collision and one write; on ten input
+fixtures the counts matched. Subsets visited include before exclude, produced
+`[2,5]`, `[2]`, `[5]`, `[]`, and agreed with an independent bit-mask
+reference through eight inputs. Merge chose record `2b` before `2c` at the
+tie, finished with five comparisons, zero swaps and sixteen writes, and
+matched an independent instrumented reference over 3,292 inputs.
+
+The responsive axe sweep found low-contrast snippet line numbers at all three
+widths and a fill-in prompt that required horizontal scrolling on mobile.
+Line numbers now use the full text color and fill-in code wraps.
+
+### Sort race follow-up
+
+An independent reference matched comparison, swap, and write totals for all
+28 algorithm/preset pairs. The caption review confirmed selection versus
+merge (28 versus 17 comparisons), insertion's one shift on nearly sorted
+input, Lomuto quicksort's 28 comparisons on the reversed eight-key input,
+and counting sort's two buckets and zero recorded key-order comparisons on
+the two-key alphabet. The counting caption now says “records” because setup
+is outside the displayed metric.
+
+### Module 4 — Hashing completion
+
+The independent reviewer checked five traces, 25 quiz answers, 15 practice
+answers and six prediction gates. All keys were correct. Independent models
+matched 336 linear operations, eight rebuilds, 63 map inputs and ten chaining
+inputs. The displayed examples end at the reference counts below.
+
+| Lesson | Final counter evidence | Review corrections |
+| --- | --- | --- |
+| Hash functions; separate chaining | Each: 1 probe, 2 comparisons, 1 collision, 1 write | Removed the misleading self-check highlight. Identified the separate snippet fixtures. |
+| Linear probing | 4 probes, 2 comparisons, 2 collisions, 1 write | Pseudocode stops on a never-used slot and writes only when a destination exists. Practice names the wrap and never-used-slot preconditions. |
+| Load factor and rehashing | 5 scans, 4 probes, 1 comparison, 1 collision, 3 writes/moves | Highlighted reads, probes, writes and return. The separate snippet fixture now exercises a collision and a tombstone; the valid old-capacity precondition is stated. |
+| Sets, maps, and counting patterns | 7 logical lookups, 6 writes; pair `(0,2)` | Initialized the map in pseudocode, highlighted each update and lookup, and stated worst-case space. |
+
+The exact LeetCode URLs verified #705 Design HashSet (Easy), #706 Design
+HashMap (Easy; initial 403, later 200 and official root corroboration), #1 Two
+Sum (Easy), and #347 Top K Frequent Elements (Medium). The exact
+`/problems/contains-duplicate/description/` and official problem root returned
+403; official GraphQL verified #217 Contains Duplicate (Easy).
+
+| Exact page fetched | GET evidence | Official metadata |
+| --- | --- | --- |
+| <https://leetcode.com/problems/design-hashset/description/> | 403 bot challenge | GraphQL 200: #705 Design HashSet, Easy |
+| <https://leetcode.com/problems/design-hashmap/description/> | 403 bot challenge | GraphQL 200: #706 Design HashMap, Easy |
+| <https://leetcode.com/problems/two-sum/description/> | 403 bot challenge | GraphQL 200: #1 Two Sum, Easy |
+| <https://leetcode.com/problems/subsets/description/> | 403; slashless official request reached exact URL with 200 | Official solutions page and official catalogue: #78 Subsets, Medium |
+| <https://leetcode.com/problems/subsets-ii/description/> | 403 on curl; 200 on a second client | Exact page and official catalogue: #90 Subsets II, Medium |
+| <https://leetcode.com/problems/permutations/description/> | 403 bot challenge | Official problem root and official catalogue 200: #46 Permutations, Medium |
+| <https://leetcode.com/problems/merge-sorted-array/description/> | 403 bot challenge | GraphQL 200: #88 Merge Sorted Array, Easy |
+| <https://leetcode.com/problems/merge-two-sorted-lists/description/> | 403 bot challenge | GraphQL 200: #21 Merge Two Sorted Lists, Easy |
+| <https://leetcode.com/problems/sort-an-array/description/> | 403 bot challenge | GraphQL 200: #912 Sort an Array, Medium |
+
+### Module 5 — Recursion and backtracking completion
+
+Independent review checked five lesson traces, 25 quiz keys, 15 practice
+keys and five prediction gates. It checked both Fibonacci variants for
+0–6, list counts through eight items, and the board against a pairwise
+attack reference for all eight supported sizes.
+
+| Lesson | Evidence | Findings and corrections |
+| --- | --- | --- |
+| Subsets | Four outputs for two input values, including the empty subset | The undo quiz now names the current call’s entry path. |
+| Recursion trees and memoization | F(4) = 3, naive 9 calls; memoized 7 calls and 2 hits | The gate asks about a repeated non-base argument under a neutral heading. Cache-and-return highlights cover both actions. |
+| Permutations | Two orders, with the input order first | Narration now marks before appending. Highlights include mark, recurse, pop and release; the fill-in avoids case-insensitive grading of a Python keyword. |
+| N-Queens | 4 → 2, 5 → 10, 6 → 4, 8 → 92 solutions; 60 checks and 44 prunes for size four | Added the base-case return and expanded constraint, undo and solution highlights. The answer names the candidate column identifier used in the snippets. |
+| Choose, explore, un-choose | Two orders, and the restore event frees the last chosen position | Replaced the answer-cue heading and asked for the exact restored state. Scoped the output quiz to permutation recording. |
+
+The reviewer reached all eight official descriptions. A separate CLI returned
+403 on the five new exact `/description/` URLs; official GraphQL confirmed
+#509 Fibonacci Number (Easy), #70 Climbing Stairs (Easy), #47 Permutations II
+(Medium), #51 N-Queens (Hard), and #52 N-Queens II (Hard).
+
+### Module 6 — Sorting and searching completion
+
+Independent review checked all nine lesson traces, 45 quiz keys, 27 practice
+keys and nine prediction gates. It derived operation totals separately from
+the engine. Module 6 uses the same sort variants as the seven-lane race.
+
+| Lesson | Reference totals | Review corrections |
+| --- | --- | --- |
+| Bubble sort | 6 comparisons, 4 swaps, 8 writes | Placed the no-swap stop inside the outer pass in pseudocode. |
+| Selection sort | 6 comparisons, 2 swaps, 4 writes | Record letters now make the separate instability example observable. |
+| Insertion sort | 6 comparisons, 0 swaps, 7 writes | Added the outer iteration to pseudocode. |
+| Merge sort | 5 comparisons, 0 swaps, 16 writes | Clarified the invariant for the first k buffer writes. |
+| Lomuto quicksort | 4 comparisons, 2 swaps, 4 writes | Added the initial range to the pseudocode and supplied an equal-record reversal example. |
+| Heap sort | 6 comparisons, 4 swaps, 8 writes | Reused the heap tree layout and detached the sorted suffix. Added an equal-record reversal example. |
+| Stable counting sort | 0 ordering comparisons, 0 swaps, 16 writes | Corrected the prefix/placement highlight boundary, completed pseudocode, and visibly tagged output records. |
+| Binary search and bounds | 4 exact-search comparisons, first 2 at index 1 | Added a neutral setup frame before the prediction. Highlighted the correct boundary updates and equality confirmation. |
+| Binary search on the answer | 3 feasibility tests, 12 pile reads; minimum speed 6 | Added the array operation, no-answer handling, and highlights for both infeasible tests. |
+
+The exact `/description/` URLs for the nine additional problems returned
+HTTP 403. Official GraphQL verified their titles, slugs, and difficulties:
+
+| Problem | Difficulty | Slug |
+| --- | --- | --- |
+| #75 Sort Colors | Medium | `sort-colors` |
+| #455 Assign Cookies | Easy | `assign-cookies` |
+| #215 Kth Largest Element in an Array | Medium | `kth-largest-element-in-an-array` |
+| #704 Binary Search | Easy | `binary-search` |
+| #35 Search Insert Position | Easy | `search-insert-position` |
+| #34 Find First and Last Position of Element in Sorted Array | Medium | `find-first-and-last-position-of-element-in-sorted-array` |
+| #875 Koko Eating Bananas | Medium | `koko-eating-bananas` |
+| #1011 Capacity To Ship Packages Within D Days | Medium | `capacity-to-ship-packages-within-d-days` |
+| #410 Split Array Largest Sum | Hard | `split-array-largest-sum` |

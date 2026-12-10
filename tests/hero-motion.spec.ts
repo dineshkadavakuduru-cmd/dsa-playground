@@ -18,7 +18,8 @@ test("lesson stage does not autoplay when motion is reduced", async ({ page }) =
   await page.goto(SEED_LESSON, { waitUntil: "load", timeout: 120_000 });
   await expect(page.getByTestId("lesson-frame-counter")).toHaveText(/Frame 1 \/ \d+/);
   await expect(page.getByTestId("lesson-play")).toHaveAccessibleName("Play frames");
-  await page.waitForTimeout(2000);
+  await page.clock.install();
+  await page.clock.runFor(2000);
   await expect(page.getByTestId("lesson-frame-counter")).toHaveText(/Frame 1 \/ \d+/);
 });
 

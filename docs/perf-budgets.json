@@ -5,5 +5,11 @@
   "/course/[module]": 150,
   "/course/[module]/[lesson]": 180,
   "/lab": 120,
+  "/hash-table": 150,
+  "/recursion-tree": 150,
+  "/backtracking-board": 150,
+  "/sorting": 150,
+  "/counting-array": 150,
+  "/sort-race": 120,
   "shared": 120
 }

@@ -4,7 +4,7 @@ Learn data structures in a guided course, then try the same visualizers in the f
 
 ## Course
 
-Open the [course roadmap](https://dsa-playground-puce.vercel.app/course) to start. M1 includes 20 independently reviewed lessons across four modules:
+Open the [course roadmap](https://dsa-playground-puce.vercel.app/course) to start. M2 brings the course to 39 independently reviewed lessons across seven modules:
 
 | Module | Route | Topics |
 |---|---|---|
@@ -12,15 +12,19 @@ Open the [course roadmap](https://dsa-playground-puce.vercel.app/course) to star
 | 1 · Arrays and strings | `/course/arrays-and-strings` | Static and dynamic arrays, two pointers, sliding windows, and prefix sums |
 | 2 · Linked lists | `/course/linked-lists` | Singly, doubly, and circular lists; reversal, fast and slow pointers, and cycle detection |
 | 3 · Stacks and queues | `/course/stacks-and-queues` | Stacks, queues, circular queues, deques, monotonic stacks, and applications |
+| 4 · Hashing | `/course/hashing` | Hash functions, chaining, linear probing, tombstones, rehashing, frequency maps, and two-sum |
+| 5 · Recursion and backtracking | `/course/recursion-and-backtracking` | Recursion trees, Fibonacci memoization, subsets, permutations, and N-Queens |
+| 6 · Sorting and searching | `/course/sorting-and-searching` | Seven sorts, binary search and bounds, and search on the answer |
 
-Quizzes record progress in the current browser. The roadmap shows the next
+Quizzes record progress in the current browser. Progress saved during M1 carries
+forward into M2. The roadmap shows the next
 module, the landing page offers **Continue**, and `Ctrl+K` or `Cmd+K` opens
 search. In a lesson, `Space` controls playback, the arrow keys step through
 frames, and `[` / `]` navigate between lessons.
 
 ## Free-play lab
 
-Open the [lab index](https://dsa-playground-puce.vercel.app/lab) to choose from 13 visualizers. Pick an operation and enter its input or
+Open the [lab index](https://dsa-playground-puce.vercel.app/lab) to choose from 18 visualizers. Pick an operation and enter its input or
 use **Random**; then step through the resulting frames. **Copy scenario**
 produces a `?scenario=` URL that restores the example.
 
@@ -29,6 +33,12 @@ produces a `?scenario=` URL that restores the example.
 | Original labs | `/stack`, `/queue`, `/bst`, `/avl`, `/heap`, `/graph` |
 | Foundations and linear structures | `/big-o`, `/array`, `/call-stack`, `/linked-list` |
 | Stack and queue variants | `/circular-queue`, `/deque`, `/monotonic-stack` |
+| Hashing, backtracking, and sorting | `/hash-table`, `/recursion-tree`, `/backtracking-board`, `/sorting`, `/counting-array` |
+
+The [Sort race](https://dsa-playground-puce.vercel.app/sort-race) compares seven
+sorts on the same input. Try the random, nearly sorted, reversed, or
+few-unique-values preset, or enter 2–8 single-digit keys. The ranking counts
+key comparisons and array writes for that input; it does not measure runtime.
 
 Graph input examples: `0 1 4` for an edge with weight 4, `0` for BFS or DFS
 starting at vertex 0, and `0 5` for Dijkstra from vertex 0 to vertex 5.

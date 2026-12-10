@@ -40,6 +40,8 @@ Course progress states (semantic aliases of existing supporting colors; never ac
 
 The acid-lime color is reserved for the active operation state. Supporting colors (pulse, coral, signal, iris, and the progress aliases) are never used as additional action colors.
 
+M2 stages reuse the palette: acid marks the current comparison, probe, choice, or move; cyan identifies structural paths and confirmed sorted regions with a text label; muted gray marks discarded search cells. A pivot and a tombstone need visible labels, so these states can be read without color. Motion (swap arcs and collision pulses) is supplementary to the frame's static labels and counters.
+
 ### Typography
 
 - UI: Inter Variable fallback to system sans-serif.

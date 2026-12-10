@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/sort-race`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...(Object.keys(STRUCTURES) as StructureKind[]).map((kind) => ({
       url: `${SITE_URL}/${kind}`,
       lastModified,

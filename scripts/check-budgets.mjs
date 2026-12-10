@@ -53,6 +53,15 @@ function parseRouteTable(text) {
 }
 
 const routes = parseRouteTable(output);
+// Next prints one bundle size for a dynamic route and only a sample of its
+// concrete paths. Require each explicit lab to be prerendered before using the
+// size of its parent route; a missing lab must still fail its budget.
+const prerendered = JSON.parse(readFileSync(path.join(root, ".next", "prerender-manifest.json"), "utf8")).routes;
+for (const route of Object.keys(budgets)) {
+  if (routes[route] !== undefined) continue;
+  const source = prerendered[route]?.srcRoute;
+  if (source && routes[source] !== undefined) routes[route] = routes[source];
+}
 console.log(`\n[check-budgets] parsed: ${Object.entries(routes).map(([route, kb]) => `${route}=${kb.toFixed(1)}kB`).join(", ")}`);
 
 const failures = [];

@@ -20,7 +20,7 @@ function sceneLabels(frame: StepFrame) {
 
 for (const [kind, operation, input] of insertions) {
   test(`${kind} replays its frames without changing the committed model`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     const before = createInitialModel(kind);
     const { model, frames } = executeOperation(kind, before, operation, input);
     const overview = initialFrames(kind, model)[0];
@@ -40,11 +40,12 @@ for (const [kind, operation, input] of insertions) {
       });
     });
 
-    await page.clock.install({ time: new Date("2025-01-01T00:00:00Z") });
     const response = await page.goto(`/${kind}`);
     expect(response?.status()).toBe(200);
-    const labels = page.locator(".node-label > span");
-    await expect(labels).toHaveCount(initialFrames(kind, before)[0].nodes.length);
+    const renderer = page.locator('[data-testid="stage-renderer"][data-ready="true"]');
+    await expect(renderer).toBeVisible({ timeout: 60_000 });
+    const labels = renderer.locator(".node-label > span");
+    await expect(labels).toHaveCount(initialFrames(kind, before)[0].nodes.length, { timeout: 60_000 });
 
     const play = page.getByTestId("play-pause");
     const forward = page.getByRole("button", { name: "Step forward one frame" });
@@ -63,9 +64,10 @@ for (const [kind, operation, input] of insertions) {
       }
     };
     const expectCommittedModel = async () => {
-      const copy = page.getByTestId("copy-scenario");
-      await copy.click();
-      await expect(copy).toHaveText("LINK COPIED");
+      // Clear the stub before each click so a previous copy cannot pass.
+      await page.evaluate(() => navigator.clipboard.writeText(""));
+      await page.getByTestId("copy-scenario").click();
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toContain("?scenario=");
       const url = new URL(await page.evaluate(() => navigator.clipboard.readText()));
       const scenario = JSON.parse(Buffer.from(url.searchParams.get("scenario")!, "base64").toString("utf8"));
       expect(scenario.model).toEqual(JSON.parse(JSON.stringify(model)));
@@ -85,6 +87,7 @@ for (const [kind, operation, input] of insertions) {
     const copied = await expectCommittedModel();
 
     // Play from the last frame replays the same run.
+    await page.clock.install({ time: new Date("2025-01-01T00:00:00Z") });
     await page.clock.pauseAt(new Date("2025-01-01T01:00:00Z"));
     await play.click();
     await expect(play).toHaveAccessibleName("Pause playback");

@@ -124,19 +124,17 @@ test.describe("input integrity", () => {
     await page.getByTestId("operation-input").fill("0");
     await page.getByTestId("run-operation").click();
 
-    const labels = page.locator(".node-label");
-    const baseline = await labels.count();
-    test.skip(baseline === 0, "WebGL/DOM overlay unavailable in this environment");
-
+    const labels = page.locator(".node-label > span");
+    await expect(labels).toHaveCount(6);
+    const original = (await labels.allTextContents()).sort();
+    await page.clock.install();
     await page.getByTestId("play-pause").click();
-    await page.waitForTimeout(180);
+    await page.clock.runFor(1000);
+    await expect(page.getByText(/Frame 2 \//)).toBeVisible();
     await page.getByTestId("reset-playback").click();
 
     await expect(page.getByText(/Frame 1 \//)).toBeVisible();
     await expect(page.getByTestId("step-back")).toBeDisabled();
-    // Give the animation a moment to settle, then confirm node count matches
-    // the fresh frame-1 state (no orphans left behind).
-    await page.waitForTimeout(400);
-    expect(await labels.count()).toBe(baseline);
+    await expect.poll(async () => (await labels.allTextContents()).sort()).toEqual(original);
   });
 });

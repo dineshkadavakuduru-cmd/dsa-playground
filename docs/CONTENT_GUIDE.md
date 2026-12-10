@@ -10,6 +10,15 @@ Use this checklist when drafting a lesson and before handing it off. For every f
 - [ ] **Label display choices.** Explain which movements, compaction, labels, and rounding are for presentation and which represent actual operations. Never count presentation work as part of the algorithm or imply that it performs a different algorithm.
 - [ ] **Verify practice links.** Fetch the exact LeetCode problem URL and verify the title, slug, and difficulty. Record any blocked fetch and the official evidence used to verify the metadata.
 
+## M2: hashing, backtracking, sorting, and search
+
+- [ ] **Trace the exact algorithm variant.** Use the same probing sequence, partition scheme, merge tie rule, recursion order, and base cases in the stage and all language tabs. Compare the emitted counts against an independent reference on the same input.
+- [ ] **Define each counter.** Say whether a probe counts a bucket, a slot, or a key comparison; distinguish comparisons, swaps, and writes. A copied merge value is a write, not a swap. Measure several input sizes and distributions to illustrate bounds; examples do not prove asymptotic complexity.
+- [ ] **Distinguish hashing guarantees.** Name the distribution and load assumptions behind expected constant-time operations, show the linear worst case, and account for rehashing separately. A tombstone does not end a lookup. Label teaching hash functions and table layouts without attributing them to library implementations.
+- [ ] **Check stability with record identity.** Show duplicate keys with distinct original positions. Verify that sorted output preserves every input item. Name quicksort's partition and pivot choice, merge's extra storage, heap sort's instability, and counting sort's key-range and storage constraints.
+- [ ] **State the search invariant.** Name the interval convention, midpoint formula, absent-key result, and duplicate behavior. Test bounds against a linear scan. For search on the answer, identify the monotone predicate and what happens when no answer exists.
+- [ ] **Separate backtracking work from output.** Identify the choice, recursive call, undo, and prune. Check subset, permutation, and N-Queens counts independently of stage caps. Distinguish repeated calls from memo hits and explain any omitted branches or depth limits.
+
 ## Before and after: five findings from M1
 
 | Lesson | Before | After |

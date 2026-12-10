@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Grid, Html, Lightformer, Line, OrbitControls } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { CameraPreset, SceneEdge, SceneNode, StepFrame, StructureKind, Vec3 } from "../_lib/structures";
 
@@ -21,7 +21,16 @@ const EDGE_REST = "#383b3f";
 const EDGE_ACTIVE = "#e4f222";
 const EDGE_PATH = "#02b8cc";
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotion(callback: () => void) {
+  const media = window.matchMedia(REDUCED_MOTION);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
 export function StageCanvas({ frame, kind }: StageCanvasProps) {
+  const reduced = useSyncExternalStore(subscribeToMotion, () => window.matchMedia(REDUCED_MOTION).matches, () => true);
   const [webglSupported] = useState(detectWebGL);
   const [ready, setReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
@@ -31,7 +40,7 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
   }
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative h-full w-full" data-testid="stage-renderer" data-ready={ready}>
       <Canvas
         className="h-full w-full"
         frameloop="always"
@@ -75,8 +84,8 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
           sectionThickness={1.2}
           cellThickness={0.55}
         />
-        <StageRig frame={frame} kind={kind} />
-        <OrbitControls makeDefault enablePan={false} minDistance={6} maxDistance={16} dampingFactor={0.08} />
+        <StageRig frame={frame} kind={kind} reduced={reduced} />
+        <OrbitControls makeDefault enablePan={false} enableDamping={!reduced} minDistance={6} maxDistance={16} dampingFactor={0.08} />
       </Canvas>
       {!ready && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-void">
@@ -115,13 +124,13 @@ function StageFallback({ lost }: { lost: boolean }) {
   );
 }
 
-function StageRig({ frame, kind }: { frame: StepFrame; kind: StructureKind }) {
+function StageRig({ frame, kind, reduced }: { frame: StepFrame; kind: StructureKind; reduced: boolean }) {
   const group = useRef<THREE.Group>(null);
   const rotation = cameraRotation(frame.camera, kind);
 
   useFrame((_, delta) => {
     if (!group.current) return;
-    const ease = 1 - Math.pow(0.001, delta);
+    const ease = reduced ? 1 : 1 - Math.pow(0.001, delta);
     group.current.rotation.x += (rotation.x - group.current.rotation.x) * ease;
     group.current.rotation.y += (rotation.y - group.current.rotation.y) * ease;
     group.current.rotation.z += (rotation.z - group.current.rotation.z) * ease;
@@ -154,7 +163,7 @@ function StageRig({ frame, kind }: { frame: StepFrame; kind: StructureKind }) {
         <SceneEdge key={edge.id} edge={edge} positions={positions} />
       ))}
       {frame.nodes.map((node) => (
-        <SceneNode key={node.id} node={node} />
+        <SceneNode key={node.id} node={node} reduced={reduced} />
       ))}
       {kind === "heap" && <StageAxisLabels />}
     </group>
@@ -168,26 +177,45 @@ function cameraRotation(preset: CameraPreset | undefined, kind: StructureKind) {
   return { x: -0.08, y: 0, z: 0 };
 }
 
-function SceneNode({ node }: { node: SceneNode }) {
+function SceneNode({ node, reduced }: { node: SceneNode; reduced: boolean }) {
   const group = useRef<THREE.Group>(null);
   const target = useMemo(() => new THREE.Vector3(node.position.x, node.position.y, node.position.z), [node.position]);
+  const initialPosition = useRef(target);
   const scale = useRef<THREE.Vector3>(new THREE.Vector3(1, 1, 1));
+  const travel = useRef({ start: target.clone(), target: target.clone(), progress: 1 });
   const targetScale = useMemo(() => new THREE.Vector3(node.active ? 1.14 : 1, node.active ? 1.14 : 1, node.active ? 1.14 : 1), [node.active]);
-  const color = node.active ? NODE_ACTIVE : node.path ? NODE_PATH : node.visited ? NODE_VISITED : NODE_REST;
+  const color = node.active ? NODE_ACTIVE : node.path ? NODE_PATH : node.visited ? NODE_VISITED : node.ghost ? EDGE_REST : NODE_REST;
   const emissive = node.active ? NODE_ACTIVE : "#000000";
+  const meshScale: [number, number, number] | undefined = node.scale && [node.scale.x, node.scale.y, node.scale.z];
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     if (!group.current) return;
-    const ease = 1 - Math.pow(0.001, delta);
-    group.current.position.lerp(target, ease);
+    const ease = reduced ? 1 : 1 - Math.pow(0.001, delta);
+    const movement = travel.current;
+    if (!movement.target.equals(target)) {
+      movement.start.copy(group.current.position);
+      movement.target.copy(target);
+      movement.progress = 0;
+    }
+    if (!reduced && node.motion === "arc" && movement.progress < 1) {
+      movement.progress = Math.min(1, movement.progress + delta / 0.32);
+      const p = movement.progress;
+      group.current.position.lerpVectors(movement.start, target, p);
+      group.current.position.y += 3 * p * (1 - p);
+    } else {
+      group.current.position.lerp(target, ease);
+    }
     scale.current.lerp(targetScale, ease);
     group.current.scale.copy(scale.current);
+    if (!reduced && node.motion === "pulse" && node.active) {
+      group.current.scale.multiplyScalar(1 + 0.07 * Math.sin(clock.elapsedTime * 12));
+    }
   });
 
   return (
-    <group ref={group} position={target}>
+    <group ref={group} position={initialPosition.current}>
       {node.shape === "box" ? (
-        <mesh castShadow receiveShadow>
+        <mesh castShadow receiveShadow scale={meshScale}>
           <boxGeometry args={[1.18, 1.18, 1.18]} />
           <meshStandardMaterial
             color={color}
@@ -199,7 +227,7 @@ function SceneNode({ node }: { node: SceneNode }) {
           />
         </mesh>
       ) : (
-        <mesh castShadow receiveShadow>
+        <mesh castShadow receiveShadow scale={meshScale}>
           <sphereGeometry args={[0.68, 40, 40]} />
           <meshStandardMaterial
             color={color}
@@ -211,17 +239,20 @@ function SceneNode({ node }: { node: SceneNode }) {
           />
         </mesh>
       )}
-      <Html center distanceFactor={10} style={{ pointerEvents: "none" }}>
-        <div className={`node-label ${node.active ? "node-label-active" : ""}`}>
-          <span>{node.label}</span>
-          {node.detail && <small>{node.detail}</small>}
-          {(node.active || node.visited || node.path) && (
-            <small className="node-status">
-              {node.active ? "● active" : node.path ? "◆ on path" : "✓ visited"}
-            </small>
-          )}
-        </div>
-      </Html>
+      {(node.label || node.detail) && (
+        <Html center distanceFactor={10} style={{ pointerEvents: "none" }}>
+          <div className={`node-label ${node.active ? "node-label-active" : ""}`}>
+            <span>{node.label}</span>
+            {node.detail && <small>{node.detail}</small>}
+            {(node.active || node.visited || node.path || node.ghost || node.sortState) && (
+              <small className="node-status">
+                {node.sortState === "pivot" ? "◇ pivot" : node.sortState === "sorted" ? "✓ sorted"
+                  : node.active ? "● active" : node.path ? "◆ on path" : node.visited ? "✓ visited" : "excluded"}
+              </small>
+            )}
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -231,6 +262,14 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
   const end = positions[edge.to] ?? { x: 0, y: 0, z: 0 };
   const color = edge.active ? EDGE_ACTIVE : edge.path ? EDGE_PATH : EDGE_REST;
   if (edge.direction) return <DirectedEdge start={start} end={end} color={color} edge={edge} />;
+  if (edge.arc) {
+    const top = Math.max(start.y, end.y) + 0.45;
+    const points = Array.from({ length: 13 }, (_, index): [number, number, number] => {
+      const t = index / 12;
+      return [start.x + (end.x - start.x) * t, top + 3.8 * t * (1 - t), 0];
+    });
+    return <Line points={points} color={color} lineWidth={1.7} />;
+  }
   const midpoint: [number, number, number] = [(start.x + end.x) / 2, (start.y + end.y) / 2 + 0.32, (start.z + end.z) / 2];
   return (
     <group>

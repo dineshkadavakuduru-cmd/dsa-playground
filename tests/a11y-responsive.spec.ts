@@ -22,6 +22,7 @@ const lessonRoutes = getOrderedLessons().flatMap(({ module, lesson }) => {
 const ROUTES = [
   "/",
   "/course",
+  "/sort-race",
   "/course/foundations/big-o-notation",
   ...lessonRoutes,
   ...VISUALIZER_IDS.map((id) => `/${id}`),
@@ -61,7 +62,13 @@ for (const route of ROUTES) {
       await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
       const response = await page.goto(route, { waitUntil: "load", timeout: 90_000 });
       expect(response?.status()).toBe(200);
-      await page.waitForTimeout(1500);
+      if (route.startsWith("/course/") || VISUALIZER_IDS.some((id) => `/${id}` === route)) {
+        await expect(page.locator('[data-testid="stage-renderer"][data-ready="true"], .node-label').first()).toBeVisible({ timeout: 60_000 });
+      } else if (route === "/") {
+        await expect(page.getByTestId("hero-motion-status")).toHaveAttribute("data-motion", "static");
+      } else if (route === "/sort-race") {
+        await expect(page.getByTestId("sort-race-lane")).toHaveCount(7);
+      }
 
       const violations = await collectSeriousViolations(page);
       expect(violations, `serious/critical axe violations: ${JSON.stringify(violations)}`).toEqual([]);

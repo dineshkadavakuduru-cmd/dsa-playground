@@ -12,6 +12,8 @@ const MOBILE_WIDTH = 375;
 const MIN_TAP_TARGET = 44;
 const ROUNDING_TOLERANCE = 1;
 
+test.use({ reducedMotion: "reduce" });
+
 const STICKY_LESSONS = [
   "/course/foundations/big-o-notation",
   "/course/arrays-and-strings/prefix-sums",
@@ -77,12 +79,18 @@ for (const route of LESSON_ROUTES) {
       // Playwright creates for each test.
       await page.setViewportSize({ width, height: MOBILE_WIDTH === width ? 812 : 900 });
       await page.goto(route, { waitUntil: "load", timeout: 90_000 });
-      // Cold dev-server compiles are slow; let the stage chunk resolve and mount.
-      await page.waitForTimeout(1200);
-
-      const canvas = page.locator("canvas").first();
+      const renderer = page.locator('[data-testid="stage-renderer"][data-ready="true"]');
+      const canvas = renderer.locator("canvas");
       await canvas.waitFor({ state: "visible", timeout: 60_000 });
-      await page.waitForTimeout(600);
+      if (route === "/course/recursion-and-backtracking/n-queens") {
+        // An empty chessboard has no queen labels. Verify that a real
+        // placement mounts its label before inspecting the rendered board.
+        await expect(renderer.locator(".node-label")).toHaveCount(0);
+        await page.getByTestId("lesson-step-forward").click();
+        await expect(renderer.locator(".node-label > span").getByText("Q", { exact: true })).toBeVisible();
+      } else {
+        await expect(renderer.locator(".node-label").first()).toBeVisible({ timeout: 60_000 });
+      }
 
       // 1. No horizontal overflow -------------------------------------------------
       const overflow = await page.evaluate(
@@ -171,8 +179,8 @@ for (const route of LESSON_ROUTES) {
       ).toBeGreaterThanOrEqual(0.005);
 
       // 3. Sticky controls do not overlap content ---------------------------------
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(150);
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
       const overlap = await page.evaluate(() => {
         const controls = document.querySelector('[data-testid="lesson-stage-controls"]');
         if (!controls) return { sticky: "missing", hits: [{ text: "lesson-stage-controls not found" }] };
