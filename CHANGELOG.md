@@ -8,6 +8,10 @@
 - Five labs: hash table, recursion tree, backtracking board, sorting, and counting array. The array lab adds binary search, lower and upper bounds, and search on the answer.
 - A seven-lane Sort race with four input presets and live counters. Each tick is one counted key comparison or array write; the ranking describes the selected input only.
 
+### Fixed
+
+- Lesson pages no longer float their sticky section sidebar over the stage in the single-column tablet range (768–1023px), where it covered the frame strip and intercepted clicks.
+
 ### Changed
 
 - The roadmap lists modules 7–13 as coming soon and retains the existing browser progress format.

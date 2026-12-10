@@ -60,7 +60,10 @@ export function LessonView({ lesson, module, outline, totalLessonCount, prev, ne
       </header>
 
       <div className="mx-auto grid max-w-lab grid-cols-1 gap-6 px-5 py-8 md:px-8 md:py-12 lg:grid-cols-[210px_minmax(0,1fr)_260px]">
-        <aside className="flex flex-col gap-5 md:sticky md:top-6 md:self-start">
+        {/* Sticky only in the three-column layout. In the single-column
+            tablet range a sticky sidebar would float over the stage and
+            intercept clicks on the frame strip. */}
+        <aside className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
           <h2 className="sr-only">Lesson sections</h2>
           {/* Phone: a native disclosure keeps every section reachable without a
               horizontal scroller (which was the old source of overflow). */}
