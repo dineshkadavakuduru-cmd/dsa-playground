@@ -81,7 +81,7 @@ representative lessons, and each lab. To test a built application, set
 - `content/dsa/`: typed lessons, quizzes and runnable code examples.
 - `app/_lib/visualizers/`: frame generators, metadata, and lazy registry.
 - `app/_components/`: guided course and lab interfaces, sharing the React Three Fiber stage.
-- `docs/`: [course spec](docs/COURSE_SPEC.md), [authoring checklist](docs/CONTENT_GUIDE.md), [content reviews](docs/CONTENT_REVIEW.md), [performance budgets](docs/PERF.md), and [M1 report](docs/M1_REPORT.md).
+- `docs/`: [course spec](docs/COURSE_SPEC.md), [authoring checklist](docs/CONTENT_GUIDE.md), [content reviews](docs/CONTENT_REVIEW.md), [performance budgets](docs/PERF.md), and the [M1](docs/M1_REPORT.md) and [M2](docs/M2_REPORT.md) reports.
 - `design/DESIGN.md`: design tokens and interaction rules.
 
 ## License
