@@ -20,8 +20,7 @@ const STATUS_LABEL: Record<ModuleStatus, string> = {
 };
 
 const UPCOMING_MODULES = [
-  "Trees", "Heaps and priority queues", "Graphs", "Greedy and divide & conquer",
-  "Dynamic programming", "Advanced", "Capstone",
+  "Graphs", "Greedy and divide & conquer", "Dynamic programming", "Advanced", "Capstone",
 ];
 
 const STATUS_BADGE: Record<ModuleStatus, string> = {

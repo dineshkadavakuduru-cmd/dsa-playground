@@ -1,10 +1,22 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Grid, Html, Lightformer, Line, OrbitControls } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import * as THREE from "three";
 import type { CameraPreset, SceneEdge, SceneNode, StepFrame, StructureKind, Vec3 } from "../_lib/structures";
+
+// The M3 stages (tree traversals, tries, AVL rotations, and the synced heap
+// view) can span four or more levels. Fit their camera to the frame so every
+// label stays inside the 300px mobile / 420px lesson stage and fixed-pixel
+// labels remain readable instead of shrinking with camera distance.
+const FIT_KINDS = new Set<StructureKind>(["tree-traversal", "trie", "avl-rotations", "heap-dual"]);
+const FIT_MARGIN_X = 38;
+const FIT_MARGIN_Y = 28;
+// Half-extent of the largest node mesh (1.18 cube and 0.68-radius sphere) in
+// world units, so the camera fit leaves room for geometry as well as labels.
+const NODE_EXTENT = 0.78;
+const HEAP_AXIS_GAP = 1.35;
 
 type StageCanvasProps = {
   frame: StepFrame;
@@ -34,6 +46,7 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
   const [webglSupported] = useState(detectWebGL);
   const [ready, setReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const fit = FIT_KINDS.has(kind);
 
   if (!webglSupported || contextLost) {
     return <StageFallback lost={contextLost} />;
@@ -84,8 +97,16 @@ export function StageCanvas({ frame, kind }: StageCanvasProps) {
           sectionThickness={1.2}
           cellThickness={0.55}
         />
-        <StageRig frame={frame} kind={kind} reduced={reduced} />
-        <OrbitControls makeDefault enablePan={false} enableDamping={!reduced} minDistance={6} maxDistance={16} dampingFactor={0.08} />
+        <StageRig frame={frame} kind={kind} reduced={reduced} fixedLabels={fit} />
+        <OrbitControls
+          makeDefault
+          enablePan={false}
+          enableDamping={!reduced}
+          minDistance={fit ? 4 : 6}
+          maxDistance={fit ? 60 : 16}
+          dampingFactor={0.08}
+        />
+        {fit && <StageCameraFit frame={frame} kind={kind} />}
       </Canvas>
       {!ready && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-void">
@@ -124,7 +145,17 @@ function StageFallback({ lost }: { lost: boolean }) {
   );
 }
 
-function StageRig({ frame, kind, reduced }: { frame: StepFrame; kind: StructureKind; reduced: boolean }) {
+function StageRig({
+  frame,
+  kind,
+  reduced,
+  fixedLabels,
+}: {
+  frame: StepFrame;
+  kind: StructureKind;
+  reduced: boolean;
+  fixedLabels: boolean;
+}) {
   const group = useRef<THREE.Group>(null);
   const rotation = cameraRotation(frame.camera, kind);
 
@@ -157,17 +188,96 @@ function StageRig({ frame, kind, reduced }: { frame: StepFrame; kind: StructureK
     };
   }, []);
 
+  const axisY = Math.min(0, ...frame.nodes.map((node) => node.position.y)) - HEAP_AXIS_GAP;
+
   return (
     <group ref={group}>
       {frame.edges.map((edge) => (
-        <SceneEdge key={edge.id} edge={edge} positions={positions} />
+        <SceneEdge key={edge.id} edge={edge} positions={positions} fixedLabel={fixedLabels} />
       ))}
       {frame.nodes.map((node) => (
-        <SceneNode key={node.id} node={node} reduced={reduced} />
+        <SceneNode key={node.id} node={node} reduced={reduced} fixedLabel={fixedLabels} />
       ))}
       {kind === "heap" && <StageAxisLabels />}
+      {kind === "heap-dual" && <StageAxisLabels y={axisY} />}
     </group>
   );
+}
+
+// Fit the camera to the active frame's node bounds (plus room for fixed-size
+// HTML labels) and keep the user's current orbit direction. Runs for the M3
+// stages only so existing visualizers keep their authored framing.
+function StageCameraFit({ frame, kind }: { frame: StepFrame; kind: StructureKind }) {
+  const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
+  const rawControls = useThree((state) => state.controls);
+  const controls = rawControls as unknown as {
+    target: THREE.Vector3;
+    update: () => void;
+    minDistance: number;
+    maxDistance: number;
+  } | null;
+
+  useEffect(() => {
+    if (!controls || frame.nodes.length === 0) return;
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    const positions = new Map<string, Vec3>();
+    for (const node of frame.nodes) {
+      positions.set(node.id, node.position);
+      minX = Math.min(minX, node.position.x - NODE_EXTENT);
+      maxX = Math.max(maxX, node.position.x + NODE_EXTENT);
+      minY = Math.min(minY, node.position.y - NODE_EXTENT);
+      maxY = Math.max(maxY, node.position.y + NODE_EXTENT);
+    }
+    for (const edge of frame.edges) {
+      const start = positions.get(edge.from);
+      const end = positions.get(edge.to);
+      if (!start || !end) continue;
+      if (edge.arc) {
+        // Arc label sits above the curve peak: maxY of the endpoints + 2.85.
+        maxY = Math.max(maxY, Math.max(start.y, end.y) + 2.85);
+        minX = Math.min(minX, Math.min(start.x, end.x) - 1);
+        maxX = Math.max(maxX, Math.max(start.x, end.x) + 1);
+      } else if (edge.label) {
+        const midY = (start.y + end.y) / 2 + 0.32;
+        maxY = Math.max(maxY, midY + 0.25);
+        minY = Math.min(minY, midY - 0.25);
+      }
+    }
+    if (kind === "heap-dual") {
+      minY = Math.min(minY, Math.min(0, ...frame.nodes.map((node) => node.position.y)) - HEAP_AXIS_GAP - 0.3);
+    }
+
+    const width = Math.max(1, size.width);
+    const height = Math.max(1, size.height);
+    const usableWidth = Math.max(40, width - FIT_MARGIN_X * 2);
+    const usableHeight = Math.max(40, height - FIT_MARGIN_Y * 2);
+    const spanX = Math.max(0.001, maxX - minX);
+    const spanY = Math.max(0.001, maxY - minY);
+    const pixelsPerWorld = Math.min(usableWidth / spanX, usableHeight / spanY);
+    const fov = "fov" in camera ? (camera as THREE.PerspectiveCamera).fov : 40;
+    const distance = Math.max(
+      controls.minDistance,
+      Math.min(
+        controls.maxDistance,
+        height / (2 * Math.tan((fov * Math.PI) / 360) * Math.max(0.01, pixelsPerWorld)),
+      ),
+    );
+
+    const target = new THREE.Vector3((minX + maxX) / 2, (minY + maxY) / 2, 0);
+    const direction = camera.position.clone().sub(controls.target);
+    if (direction.lengthSq() < 0.0001) direction.set(0, 0, 1);
+    direction.normalize();
+    camera.position.copy(target).addScaledVector(direction, distance);
+    controls.target.copy(target);
+    camera.lookAt(target);
+    controls.update();
+  }, [camera, controls, frame, kind, size.height, size.width]);
+
+  return null;
 }
 
 function cameraRotation(preset: CameraPreset | undefined, kind: StructureKind) {
@@ -177,7 +287,7 @@ function cameraRotation(preset: CameraPreset | undefined, kind: StructureKind) {
   return { x: -0.08, y: 0, z: 0 };
 }
 
-function SceneNode({ node, reduced }: { node: SceneNode; reduced: boolean }) {
+function SceneNode({ node, reduced, fixedLabel }: { node: SceneNode; reduced: boolean; fixedLabel: boolean }) {
   const group = useRef<THREE.Group>(null);
   const target = useMemo(() => new THREE.Vector3(node.position.x, node.position.y, node.position.z), [node.position]);
   const initialPosition = useRef(target);
@@ -240,7 +350,11 @@ function SceneNode({ node, reduced }: { node: SceneNode; reduced: boolean }) {
         </mesh>
       )}
       {(node.label || node.detail) && (
-        <Html center distanceFactor={10} style={{ pointerEvents: "none" }}>
+        <Html
+          center
+          {...(fixedLabel ? {} : { distanceFactor: 10 })}
+          style={{ pointerEvents: "none" }}
+        >
           <div className={`node-label ${node.active ? "node-label-active" : ""}`}>
             <span>{node.label}</span>
             {node.detail && <small>{node.detail}</small>}
@@ -257,7 +371,7 @@ function SceneNode({ node, reduced }: { node: SceneNode; reduced: boolean }) {
   );
 }
 
-function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMap }) {
+function SceneEdge({ edge, positions, fixedLabel }: { edge: SceneEdge; positions: PositionMap; fixedLabel: boolean }) {
   const start = positions[edge.from] ?? { x: 0, y: 0, z: 0 };
   const end = positions[edge.to] ?? { x: 0, y: 0, z: 0 };
   const color = edge.active ? EDGE_ACTIVE : edge.path ? EDGE_PATH : EDGE_REST;
@@ -268,9 +382,27 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
       const t = index / 12;
       return [start.x + (end.x - start.x) * t, top + 3.8 * t * (1 - t), 0];
     });
-    return <Line points={points} color={color} lineWidth={1.7} />;
+    const label: [number, number, number] = [(start.x + end.x) / 2, top + 0.95, 0];
+    return (
+      <group>
+        <Line points={points} color={color} lineWidth={1.7} />
+        {edge.label && (
+          <Html
+            position={label}
+            center
+            {...(fixedLabel ? {} : { distanceFactor: 10 })}
+            style={{ pointerEvents: "none" }}
+          >
+            <div className={`edge-label ${edge.path ? "edge-label-active" : ""}`}>
+              <span>{edge.label}</span>
+            </div>
+          </Html>
+        )}
+      </group>
+    );
   }
   const midpoint: [number, number, number] = [(start.x + end.x) / 2, (start.y + end.y) / 2 + 0.32, (start.z + end.z) / 2];
+  const edgeText = edge.label ?? (edge.weight !== undefined ? `w=${edge.weight}` : undefined);
   return (
     <group>
       <Line
@@ -283,10 +415,15 @@ function SceneEdge({ edge, positions }: { edge: SceneEdge; positions: PositionMa
         transparent
         opacity={edge.active || edge.path ? 0.96 : 0.58}
       />
-      {edge.weight !== undefined && (
-        <Html position={midpoint} center distanceFactor={10} style={{ pointerEvents: "none" }}>
+      {edgeText !== undefined && (
+        <Html
+          position={midpoint}
+          center
+          {...(fixedLabel ? {} : { distanceFactor: 10 })}
+          style={{ pointerEvents: "none" }}
+        >
           <div className={`edge-label ${edge.active || edge.path ? "edge-label-active" : ""}`}>
-            <span>w={edge.weight}</span>
+            <span>{edgeText}</span>
           </div>
         </Html>
       )}
@@ -321,9 +458,9 @@ function DirectedEdge({ start, end, color, edge }: { start: Vec3; end: Vec3; col
   );
 }
 
-function StageAxisLabels() {
+function StageAxisLabels({ y = -4.7 }: { y?: number }) {
   return (
-    <Html position={[0, -4.7, 0]} center distanceFactor={10} style={{ pointerEvents: "none" }}>
+    <Html position={[0, y, 0]} center {...(y === -4.7 ? { distanceFactor: 10 } : {})} style={{ pointerEvents: "none" }}>
       <div className="axis-label">ARRAY INDEX →</div>
     </Html>
   );

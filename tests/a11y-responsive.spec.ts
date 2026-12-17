@@ -28,7 +28,7 @@ const ROUTES = [
   ...VISUALIZER_IDS.map((id) => `/${id}`),
 ];
 
-const WIDTHS = [375, 768, 1440];
+const WIDTHS = [375, 768, 1000, 1023, 1024, 1440];
 
 type AxeViolation = { id: string; impact: string | null; nodes: unknown[] };
 

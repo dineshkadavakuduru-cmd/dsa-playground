@@ -18,7 +18,11 @@ export type StructureKind =
   | 'recursion-tree'
   | 'backtracking-board'
   | 'sorting'
-  | 'counting-array';
+  | 'counting-array'
+  | 'tree-traversal'
+  | 'trie'
+  | 'avl-rotations'
+  | 'heap-dual';
 
 export type Shape = 'box' | 'sphere';
 
@@ -49,10 +53,17 @@ export interface SceneEdge {
   from: string;
   to: string;
   weight?: number;
+  label?: string;
   direction?: "next" | "prev";
   arc?: boolean;
   active?: boolean;
   path?: boolean;
+}
+
+export interface FramePanel {
+  label: string;
+  values: string[];
+  activeIndices?: number[];
 }
 
 export type CameraPreset = 'default' | 'graph' | 'rotate-left' | 'rotate-right';
@@ -78,6 +89,7 @@ export interface StepFrame {
   activeIndices?: number[];
   array?: string[];
   arrayLabel?: string;
+  panels?: FramePanel[];
   pathEdges?: string[];
   camera?: CameraPreset;
   lesson?: LessonHooks;

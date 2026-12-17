@@ -90,6 +90,25 @@ Ordered modules. M1 ships 0-3 fully; M2 ships 4-6; M3 ships 7-8; M4 ships 9-10; 
   This keeps the seven lanes readable at 375px. The array's sorted search
   variants and search on the answer show at most eight values or piles.
 
+### M3 stage limits
+
+- Tree, BST, AVL, and traversal traces show up to 15 nodes; the
+  traversal view plays the full trace for up to 15 nodes and labels the
+  live stack/queue and output sequence for every frame. Larger sample inputs
+  are reported without animation.
+- Tries accept keys of 1–8 lowercase a–z letters, with a 32-node scene cap;
+  input is rejected with a held frame beyond the cap. The a–z alphabet is a
+  teaching simplification.
+- AVL rotation demos show a small balanced tree of up to 11 nodes and
+  animate all four rotation cases. Delete rotation cascades are counted
+  exactly for up to 11 nodes.
+- Heap dual view shows up to 15 array values (0-based indexing) and animates
+  insert sift-up, extract sift-down, and bottom-up build-heap. Top-K and
+  running-median examples accept at most 16 values and report counted
+  operations; they do not re-teach heap sort from Module 6.
+- Every cap, truncation, or sampling is stated in the lesson UI and
+  narration, and new stage state is labeled in text.
+
 ## 6. Lesson schema (typed content, zod-validated)
 
 Content is typed TS in `/content`, never hardcoded in components.

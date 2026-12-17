@@ -49,6 +49,14 @@ function importVisualizer(kind: StructureKind): Promise<Visualizer<StructureMode
       return import("./sorting").then((module) => module.sortingVisualizer);
     case "counting-array":
       return import("./counting-array").then((module) => module.countingArrayVisualizer);
+    case "tree-traversal":
+      return import("./tree-traversal").then((module) => module.treeTraversalVisualizer);
+    case "trie":
+      return import("./trie").then((module) => module.trieVisualizer);
+    case "avl-rotations":
+      return import("./avl-rotations").then((module) => module.avlRotationsVisualizer);
+    case "heap-dual":
+      return import("./heap-dual").then((module) => module.heapDualVisualizer);
   }
 }
 

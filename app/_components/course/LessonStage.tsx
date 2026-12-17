@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { useTransportShortcuts } from "../ShortcutProvider";
 import { CanvasErrorBoundary } from "../CanvasErrorBoundary";
-import { FrameArray, FrameCounts } from "../FrameCounts";
+import { ArrayStrip, FrameArray, FrameCounts, FramePanels } from "../FrameCounts";
 import {
   STRUCTURES,
   loadVisualizer,
@@ -262,6 +262,10 @@ export function LessonStage({ visualizer, scenario, predict, onFrameChange }: Le
 
       <FrameCounts counts={frame.counts} />
       <FrameArray label={frame.arrayLabel} values={frame.array} />
+      {(kind === "heap" || kind === "heap-dual") && frame.array && (
+        <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />
+      )}
+      <FramePanels panels={frame.panels} />
       <div className="flex flex-wrap gap-2 border-t border-graphite px-5 py-3">
         {frames.map((item, position) => (
           <button

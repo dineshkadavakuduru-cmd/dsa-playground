@@ -29,6 +29,10 @@ import { backtrackingBoardVisualizer } from "./backtracking-board";
 import { hashTableVisualizer } from "./hash-table";
 import { sortingVisualizer } from "./sorting";
 import { countingArrayVisualizer } from "./counting-array";
+import { treeTraversalVisualizer } from "./tree-traversal";
+import { trieVisualizer } from "./trie";
+import { avlRotationsVisualizer } from "./avl-rotations";
+import { heapDualVisualizer } from "./heap-dual";
 
 export type {
   StructureKind,
@@ -54,6 +58,7 @@ export type {
   BigOModel,
   ArrayModel,
   CallStackModel,
+  TrieModel,
   StructureModel,
   ParsedInt,
 } from "./shared";
@@ -85,6 +90,10 @@ export const VISUALIZERS: Record<StructureKind, Visualizer<StructureModel>> = {
   "hash-table": hashTableVisualizer,
   sorting: sortingVisualizer,
   "counting-array": countingArrayVisualizer,
+  "tree-traversal": treeTraversalVisualizer,
+  trie: trieVisualizer,
+  "avl-rotations": avlRotationsVisualizer,
+  "heap-dual": heapDualVisualizer,
 };
 
 export function getVisualizer(kind: StructureKind): Visualizer<StructureModel> {
@@ -167,6 +176,10 @@ export function randomizeModel(kind: StructureKind): StructureModel {
     case "hash-table":
     case "sorting":
     case "counting-array":
+    case "tree-traversal":
+    case "trie":
+    case "avl-rotations":
+    case "heap-dual":
       return getVisualizer(kind).initialModel();
   }
 }

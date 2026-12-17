@@ -1,5 +1,18 @@
 # Changelog
 
+## M3 Checkpoint A — Trees, and Heaps and priority queues
+
+### Added
+
+- Four lazy-loaded visualizers: tree traversals with live call-stack and queue panels, a trie with prefix and end-of-word highlighting, AVL rotation choreography with re-parenting arcs, and a synced heap array/tree view.
+- Modules 7 and 8 are now available on the roadmap with one complete lesson each: "Tree traversals" and "Extract-min and sift-down". Modules 9–13 remain listed as coming soon.
+- Continue resumes the saved section within the last lesson, and a proposal for softer module locks is documented for review.
+
+### Fixed
+
+- The four new 3D stages fit their camera to node geometry and labels so deep trees, tries, and heaps are not clipped in mobile or desktop lesson stages.
+- Active heap array-cell index labels meet WCAG AA contrast.
+
 ## M2 — Hashing, recursion and backtracking, sorting and searching
 
 ### Added

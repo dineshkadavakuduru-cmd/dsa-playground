@@ -11,5 +11,9 @@
   "/sorting": 150,
   "/counting-array": 150,
   "/sort-race": 120,
+  "/tree-traversal": 150,
+  "/trie": 150,
+  "/avl-rotations": 150,
+  "/heap-dual": 150,
   "shared": 120
 }

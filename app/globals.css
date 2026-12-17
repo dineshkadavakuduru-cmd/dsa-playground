@@ -148,6 +148,7 @@ button:disabled {
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 9px;
   letter-spacing: 0.12em;
+  white-space: nowrap;
 }
 
 /* Quiz option control: a full-size (44px) tap target that still draws a small

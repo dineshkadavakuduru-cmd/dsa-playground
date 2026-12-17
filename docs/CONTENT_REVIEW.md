@@ -298,3 +298,53 @@ HTTP 403. Official GraphQL verified their titles, slugs, and difficulties:
 | #875 Koko Eating Bananas | Medium | `koko-eating-bananas` |
 | #1011 Capacity To Ship Packages Within D Days | Medium | `capacity-to-ship-packages-within-d-days` |
 | #410 Split Array Largest Sum | Hard | `split-array-largest-sum` |
+
+## M3 Checkpoint A — Trees, and Heaps and priority queues
+
+Checkpoint A adds four lazy-loaded visualizers (`tree-traversal`, `trie`,
+`avl-rotations`, `heap-dual`) and one complete lesson per module. Independent
+fact-check checked both lessons against the rendered frames, all three code
+lanes, pseudocode, highlight indices, prediction gates, quiz keys, practice
+answers, and problem pages. All six new snippets compile and run.
+
+| Lesson | Quiz keys | Findings and corrections |
+| --- | --- | --- |
+| Tree traversals | `1, 3, 1, 3, 2` | The frame-12 right-recursion highlight was shown while the prediction gate was open, so it now sits on frame 13. Completion narration was trimmed to two sentences. The concept now defines empty-tree height, balanced, and skewed trees, and the narration uses stack depth instead of node depth for root entry. Level-order pseudocode gained null guards matching all three code tabs. The queue-space claim is stated as O(w) over parts of two consecutive levels, and the call-stack panel wording matches the left-to-right cell order. The inorder-successor practice prompt no longer prints the sorted sequence. |
+| Extract-min and sift-down | `0, 1, 1, 1, 1` | Empty-heap return is aligned to `-1` across stage caption, pseudocode, and snippets, with a pitfall noting it assumes nonnegative keys. The Java swap highlight covers all three lines. Complexity rows now state the heap size `n` and tight worst-case Θ(log n) extraction, with build-heap Θ(n) explained by the level sum. Quiz Q2 and practice `leaf-stops` option wording state their preconditions unambiguously. Linked top-K and running-median problems carry their costs and heap invariants. Module 6 heap-sort wording is limited to the shared 0-based array layout and max-heap sift-down. |
+
+Reference checks: recursive and queue references agreed with all four
+traversal orders on the fixed nine-node fixture; the call stack peaked at four
+frames and the level-order queue at three. The heap seed extract produced
+`[3, 4, 7, 10, 8]` with two comparisons and one swap, and matched a reference
+over 200 random heaps of sizes one to twenty with zero failures. Quiz and
+practice keys were re-solved independently. Exact LeetCode pages fetched (two
+after one transient 403 retry):
+
+| Problem | Difficulty | Slug |
+| --- | --- | --- |
+| #94 Binary Tree Inorder Traversal | Easy | `binary-tree-inorder-traversal` |
+| #144 Binary Tree Preorder Traversal | Easy | `binary-tree-preorder-traversal` |
+| #102 Binary Tree Level Order Traversal | Medium | `binary-tree-level-order-traversal` |
+| #98 Validate Binary Search Tree | Medium | `validate-binary-search-tree` |
+| #1046 Last Stone Weight | Easy | `last-stone-weight` |
+| #215 Kth Largest Element in an Array | Medium | `kth-largest-element-in-an-array` |
+| #295 Find Median from Data Stream | Hard | `find-median-from-data-stream` |
+
+Responsive axe and visual checks found two defects, both fixed: the active
+array-cell index used `text-ash` on `bg-accent/10` (contrast 3.78:1, failing
+AA), now `text-accent`; and the three-dimensional stages rendered taller or
+wider than the fixed stage frame for deep trees, tries, and heaps, clipping
+node meshes and the axis label. The four M3 stages now fit the camera to
+node geometry plus fixed-label margins, and the heap array axis label stays on
+one line below the leaves. Final evidence: `npm run typecheck` clean,
+`npm run lint` clean (only a gitignored local script warning), `test:logic`
+196 passed, `verify:snippets` 123 compiled and ran, production build and
+budgets pass (new lab routes 132 kB against the 150 kB cap; lessons 154 kB
+against 180 kB; shared 104 kB against 120 kB), targeted axe and visual
+assertions 48 passed across 375, 768, 1000, 1023, 1024, and 1440px, legacy
+`/heap` axe 6 passed, and module/browser e2e 91 passed after correcting the
+Continue-section test to seed the real `big-o-quiz` and `big-o-complexity`
+section ids.
+
+The soft-lock proposal is recorded in [PROPOSAL_soft_locks.md](PROPOSAL_soft_locks.md)
+and is not implemented; M3 retains hard module locks pending product approval.

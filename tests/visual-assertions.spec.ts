@@ -7,7 +7,10 @@ import { getOrderedLessons } from "../app/_lib/content";
 
 const LESSON_ROUTES = getOrderedLessons().map(({ module, lesson }) => `/course/${module.id}/${lesson.id}`);
 
-const WIDTHS = [375, 768, 1440] as const;
+// Standard width matrix: mobile, tablet, breakpoint neighbors, and desktop.
+// Overflow and sticky-overlap assertions run at every width; tap-target
+// assertions run at 375 only (desktop/tablet layouts use pointer-sized controls).
+const WIDTHS = [375, 768, 1000, 1023, 1024, 1440] as const;
 const MOBILE_WIDTH = 375;
 const MIN_TAP_TARGET = 44;
 const ROUNDING_TOLERANCE = 1;

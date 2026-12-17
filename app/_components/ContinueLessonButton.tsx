@@ -28,7 +28,8 @@ export function ContinueLessonButton() {
       const lastId = progress.lastPosition?.lessonId;
       const lastEntry = lastId ? ordered.find((item) => item.lesson.id === lastId) : undefined;
       const target = lastEntry ?? ordered.find((item) => !completed[item.lesson.id]) ?? ordered[0];
-      setHref(target ? `/course/${target.module.id}/${target.lesson.id}` : "/course");
+      const sectionId = lastEntry ? progress.lastPosition?.sectionId : undefined;
+      setHref(target ? mod.lessonHref(target.module.id, target.lesson.id, sectionId) : "/course");
     });
     return () => {
       cancelled = true;

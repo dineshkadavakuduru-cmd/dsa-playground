@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Lesson, Module, OutlineEntry } from "@/app/_lib/content";
 import { completionRatio } from "@/app/_lib/progress/store";
 import { useProgress } from "@/app/_lib/progress/useProgress";
@@ -29,10 +29,45 @@ export function LessonView({ lesson, module, outline, totalLessonCount, prev, ne
   const { progress, visit } = useProgress();
   const [stageInfo, setStageInfo] = useState<StageFrameInfo | null>(null);
   const handleFrameChange = useCallback((info: StageFrameInfo) => setStageInfo(info), []);
+  const activeSectionRef = useRef<string | null>(null);
+  const outlineKey = outline.map((entry) => entry.id).join("|");
 
+  // Persist the section the learner is reading so Continue can resume inside
+  // the lesson (lastPosition.sectionId), and honor a #section hash on arrival.
   useEffect(() => {
-    visit(lesson.id);
-  }, [lesson.id, visit]);
+    const ids = outlineKey.split("|").filter(Boolean);
+    const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+    const initial = ids.includes(rawHash) ? rawHash : undefined;
+    activeSectionRef.current = initial ?? null;
+    visit(lesson.id, initial);
+    if (typeof IntersectionObserver === "undefined") return;
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+    if (elements.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]?.target.id;
+        if (current && current !== activeSectionRef.current) {
+          activeSectionRef.current = current;
+          visit(lesson.id, current);
+        }
+      },
+      { rootMargin: "-15% 0px -70% 0px" },
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [lesson.id, outlineKey, visit]);
+
+  const recordSection = useCallback(
+    (sectionId: string) => {
+      activeSectionRef.current = sectionId;
+      visit(lesson.id, sectionId);
+    },
+    [lesson.id, visit],
+  );
 
   // `[` / `]` move between lessons from anywhere on the page (ShortcutProvider
   // ignores form fields and modifier combos).
@@ -77,6 +112,7 @@ export function LessonView({ lesson, module, outline, totalLessonCount, prev, ne
                   <li key={entry.id}>
                     <a
                       href={`#${entry.id}`}
+                      onClick={() => recordSection(entry.id)}
                       className="flex items-center rounded-lab px-3 py-2 font-mono text-[11px] text-fog transition-colors hover:bg-obsidian hover:text-bone max-md:min-h-11"
                     >
                       {entry.title}
@@ -92,6 +128,7 @@ export function LessonView({ lesson, module, outline, totalLessonCount, prev, ne
                 <li key={entry.id}>
                   <a
                     href={`#${entry.id}`}
+                    onClick={() => recordSection(entry.id)}
                     className="block whitespace-nowrap rounded-lab px-3 py-2 font-mono text-[11px] text-fog transition-colors hover:bg-obsidian hover:text-bone"
                   >
                     {entry.title}

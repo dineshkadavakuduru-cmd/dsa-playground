@@ -17,6 +17,8 @@ export type {
   QueueModel,
   TreeModel,
   HeapModel,
+  TrieNode,
+  TrieModel,
   GraphEdge,
   GraphModel,
   BigOModel,

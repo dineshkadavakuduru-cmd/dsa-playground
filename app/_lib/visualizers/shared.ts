@@ -30,6 +30,20 @@ export interface HeapModel {
   values: number[];
 }
 
+export interface TrieNode {
+  id: number;
+  prefix: string;
+  char: string;
+  terminal: boolean;
+  children: Record<string, number>;
+}
+
+export interface TrieModel {
+  nodes: TrieNode[];
+  words: string[];
+  nextId: number;
+}
+
 export interface GraphEdge {
   from: number;
   to: number;
@@ -66,6 +80,7 @@ export type StructureModel =
   | QueueModel
   | TreeModel
   | HeapModel
+  | TrieModel
   | GraphModel
   | BigOModel
   | ArrayModel

@@ -10,18 +10,18 @@ import {
 // "balance factor" legend onto the BST stage; these tests pin down which
 // scene/legend payloads may appear per structure so that class of leak cannot
 // regress. Pure logic: no browser, no dev server.
-const KINDS: StructureKind[] = ["stack", "queue", "bst", "avl", "heap", "graph", "big-o", "array", "call-stack"];
+const KINDS: StructureKind[] = ["stack", "queue", "bst", "avl", "heap", "graph", "big-o", "array", "call-stack", "tree-traversal", "trie", "avl-rotations", "heap-dual"];
 
 function overview(kind: StructureKind) {
   return initialFrames(kind, createInitialModel(kind))[0];
 }
 
 test.describe("stage isolation", () => {
-  test("only AVL nodes carry balance-factor detail", () => {
+  test("only AVL stages carry balance-factor detail", () => {
     for (const kind of KINDS) {
       const frame = overview(kind);
       for (const node of frame.nodes) {
-        if (kind === "avl") {
+        if (kind === "avl" || kind === "avl-rotations") {
           expect(node.detail ?? "").toMatch(/^bf /);
         } else {
           expect(node.detail ?? "").not.toMatch(/bf/);
@@ -30,10 +30,10 @@ test.describe("stage isolation", () => {
     }
   });
 
-  test("only heap exposes the array strip payload and index detail", () => {
+  test("only heap stages expose the array strip payload and index detail", () => {
     for (const kind of KINDS) {
       const frame = overview(kind);
-      if (kind === "heap") {
+      if (kind === "heap" || kind === "heap-dual") {
         expect(Array.isArray(frame.array)).toBe(true);
         expect(frame.nodes.every((node) => node.detail?.startsWith("i="))).toBe(true);
       } else {
@@ -77,6 +77,10 @@ test.describe("stage isolation", () => {
       "counting-array": ["default", undefined as unknown as string],
       "recursion-tree": ["default", undefined as unknown as string],
       "backtracking-board": ["default", undefined as unknown as string],
+      "tree-traversal": ["default", undefined as unknown as string],
+      trie: ["default", undefined as unknown as string],
+      "avl-rotations": ["default", "rotate-left", "rotate-right", undefined as unknown as string],
+      "heap-dual": ["default", undefined as unknown as string],
     };
     for (const kind of KINDS) {
       for (const frame of [overview(kind)]) {

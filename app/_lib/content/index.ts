@@ -44,6 +44,11 @@ export function getOrderedLessons(): Array<{ module: Module; lesson: Lesson }> {
   return out;
 }
 
+export function lessonHref(moduleId: string, lessonId: string, sectionId?: string): string {
+  const base = `/course/${moduleId}/${lessonId}`;
+  return sectionId ? `${base}#${encodeURIComponent(sectionId)}` : base;
+}
+
 export function getAdjacentLessons(
   moduleId: string,
   lessonId: string,

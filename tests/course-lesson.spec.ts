@@ -61,6 +61,42 @@ test("course lesson flow: roadmap → module → lesson → stage → quiz → p
   await expect(page.getByTestId(`lesson-${LESSON_ID}-done`)).toBeVisible();
 });
 
+test("continue resumes the last lesson section from saved progress", async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto("/");
+  await page.evaluate(() => {
+    window.localStorage.clear();
+    window.localStorage.setItem(
+      "dsa-course-progress",
+      JSON.stringify({
+        version: 1,
+        completedLessons: {},
+        quizScores: {},
+        lastPosition: { lessonId: "big-o-notation", sectionId: "big-o-quiz" },
+        streak: { count: 1, lastActiveDate: "2026-12-16" },
+      }),
+    );
+  });
+  await page.reload();
+  const continueLink = page.getByTestId("continue-course");
+  await expect(continueLink).toBeVisible();
+  await expect(continueLink).toHaveAttribute("href", "/course/foundations/big-o-notation#big-o-quiz");
+  await continueLink.click();
+  await expect(page).toHaveURL(/\/course\/foundations\/big-o-notation#big-o-quiz$/);
+  await expect(page.locator("#big-o-quiz")).toBeInViewport();
+  const stored = await page.evaluate(() => JSON.parse(window.localStorage.getItem("dsa-course-progress") ?? "{}"));
+  expect(stored.lastPosition).toEqual({ lessonId: "big-o-notation", sectionId: "big-o-quiz" });
+
+  const complexityLink = page.locator('a[href="#big-o-complexity"]:visible').first();
+  await complexityLink.click();
+  await expect(page).toHaveURL(/#big-o-complexity$/);
+  await expect
+    .poll(async () =>
+      page.evaluate(() => JSON.parse(window.localStorage.getItem("dsa-course-progress") ?? "{}").lastPosition?.sectionId),
+    )
+    .toBe("big-o-complexity");
+});
+
 test("guided Big-O stage waits for its lazy scenario before handling playback keys", async ({ page }) => {
   test.setTimeout(90_000);
   const requested = Promise.withResolvers<void>();

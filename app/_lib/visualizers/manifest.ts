@@ -454,6 +454,58 @@ export const MANIFEST: Record<StructureKind, VisualizerMeta> = {
       { value: "counting", label: "Counting sort", description: "Tally keys, accumulate prefix counts, then place items right to left.", inputLabel: "Integer list (range up to 16)", placeholder: "3, -2, 0, -2, 1, 3" },
     ],
   },
+  "tree-traversal": {
+    label: "Tree traversal",
+    short: "DFS / BFS",
+    description: "Walk a binary tree depth-first with a live call stack, or level by level with a live queue.",
+    complexity: "O(n) time; O(h) stack space for DFS, O(w) queue space for level order (both O(n) worst case)",
+    operations: [
+      { value: "preorder", label: "Preorder (DFS)", description: "Emit a node before visiting its left and right children.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "inorder", label: "Inorder (DFS)", description: "Emit a node between its left and right subtrees.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "postorder", label: "Postorder (DFS)", description: "Emit a node after both of its children return.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "level-order", label: "Level order (BFS)", description: "Dequeue the front node, emit it, and enqueue its children.", inputLabel: "Value", placeholder: "no input needed" },
+    ],
+  },
+  trie: {
+    label: "Trie",
+    short: "Prefix",
+    description: "Store words as character paths from a root. Teaching simplification: keys use lowercase a–z only, and word deletion is out of scope for this stage.",
+    complexity: "O(L) per operation in key length L, independent of how many keys are stored; space is bounded by total stored characters × alphabet size in the worst case",
+    operations: [
+      { value: "insert", label: "Insert word", description: "Walk or create one node per character and mark the final node as an end of word.", inputLabel: "Word (1–8 letters, a–z)", placeholder: "cat" },
+      { value: "search", label: "Search word", description: "Follow each character and check that the final node is marked as an end of word.", inputLabel: "Word (1–8 letters, a–z)", placeholder: "car" },
+      { value: "prefix", label: "List prefix matches", description: "Follow the prefix path and list every stored word that starts with it.", inputLabel: "Prefix (1–8 letters, a–z)", placeholder: "ca" },
+      { value: "autocomplete", label: "Autocomplete", description: "Follow the prefix path and report matching suggestions in sorted order.", inputLabel: "Prefix (1–8 letters, a–z)", placeholder: "ca" },
+    ],
+  },
+  "avl-rotations": {
+    label: "AVL rotations",
+    short: "Balance",
+    description: "Watch balance factors (height(left) minus height(right)) on the return path and see how each rotation re-parents subtrees. Duplicate inserts are rejected; delete can cascade rotations up the path. Demo operations reset to a canonical three-node case.",
+    complexity: "O(log n) search, insert, and delete; each single rotation is O(1) and keeps every |bf| ≤ 1",
+    operations: [
+      { value: "insert", label: "Insert", description: "Insert a key, measure balance factors on the way back up, and rotate if |bf| > 1.", inputLabel: "Value (tree up to 15 nodes)", placeholder: "20" },
+      { value: "delete", label: "Delete", description: "Remove a key and rebalance every ancestor on the return path, possibly cascading rotations.", inputLabel: "Value (tree up to 15 nodes)", placeholder: "15" },
+      { value: "case-ll", label: "LL demo (right rotation)", description: "Reset to the canonical left-left case and perform one right rotation.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "case-lr", label: "LR demo (left-right)", description: "Reset to the canonical left-right case and rotate the left child left, then the root right.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "case-rr", label: "RR demo (left rotation)", description: "Reset to the canonical right-right case and perform one left rotation.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "case-rl", label: "RL demo (right-left)", description: "Reset to the canonical right-left case and rotate the right child right, then the root left.", inputLabel: "Value", placeholder: "no input needed" },
+    ],
+  },
+  "heap-dual": {
+    label: "Heap dual view",
+    short: "Array + tree",
+    description: "A min-heap shown as a 0-based array and a complete binary tree at the same time. The heap property is partial order, not sortedness. Top-K and running-median demos stream their own inputs and leave the playground heap unchanged.",
+    complexity: "peek O(1); insert and extract O(log n); bottom-up build-heap O(n); top-K O(n log k)",
+    operations: [
+      { value: "insert", label: "Insert (sift up)", description: "Append at the next array index, then sift up while the value is smaller than its parent.", inputLabel: "Value (heap up to 15)", placeholder: "12" },
+      { value: "extract", label: "Extract min (sift down)", description: "Remove the root minimum, move the last leaf to the root, then sift down.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "peek", label: "Peek min", description: "Read the root minimum without changing either view.", inputLabel: "Value", placeholder: "no input needed" },
+      { value: "build-heap", label: "Build heap / bottom-up", description: "Sift down from the last parent to index 0 to turn an array into a min-heap in O(n).", inputLabel: "Values (up to 15, optional)", placeholder: "9, 4, 7, 1, 8, 2" },
+      { value: "top-k", label: "Top-K (size-K heap)", description: "Keep the K largest streamed values in a size-K min-heap in O(n log k) time and O(k) space.", inputLabel: "K | values (up to 16)", placeholder: "3 | 5, 1, 9, 3, 7, 2" },
+      { value: "median", label: "Running median (two heaps)", description: "Keep a max-heap lower half and a min-heap upper half whose sizes differ by at most one and whose values stay ordered.", inputLabel: "Values (up to 16)", placeholder: "5, 15, 1, 3, 8" },
+    ],
+  },
 };
 
 export const VISUALIZER_IDS = Object.keys(MANIFEST) as StructureKind[];

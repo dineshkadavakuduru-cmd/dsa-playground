@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import anime from "animejs";
 import { CanvasErrorBoundary } from "./CanvasErrorBoundary";
-import { FrameArray, FrameCounts } from "./FrameCounts";
+import { ArrayStrip, FrameArray, FrameCounts, FramePanels } from "./FrameCounts";
 import { SearchTrigger } from "./SiteSearch";
 import { useTransportShortcuts } from "./ShortcutProvider";
 import {
@@ -346,14 +346,17 @@ export function Playground({ kind }: PlaygroundProps) {
             </div>
             <FrameCounts counts={frame?.counts} />
             <FrameArray label={frame?.arrayLabel} values={frame?.array} />
-            {kind === "heap" && frame?.array && <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />}
+            {(kind === "heap" || kind === "heap-dual") && frame?.array && <ArrayStrip values={frame.array} activeIndices={frame.activeIndices ?? []} />}
+            <FramePanels panels={frame?.panels} />
             <div className="border-t border-graphite bg-obsidian/60 px-5 py-3" aria-label="Stage legend">
               <div className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-[10px] text-fog">
                 <span><span className="text-accent">● active</span> — current node</span>
                 <span><span className="text-pulse">✓ visited</span> — already seen</span>
                 <span><span className="text-signal">◆ on path</span> — result path</span>
                 {kind === "graph" && <span><span className="text-mist">w=N</span> — edge weight</span>}
-                {kind === "avl" && <span><span className="text-mist">bf N</span> — balance factor</span>}
+                {(kind === "avl" || kind === "avl-rotations") && <span><span className="text-mist">bf N</span> — balance factor</span>}
+                {kind === "trie" && <span><span className="text-mist">a</span> — character edge</span>}
+                {kind === "trie" && <span><span className="text-pulse">end</span> — word end</span>}
               </div>
             </div>
           </section>
@@ -486,25 +489,6 @@ function ControlButton({ label, ariaLabel, onClick, disabled = false, "data-test
   );
 }
 
-function ArrayStrip({ values, activeIndices }: { values: string[]; activeIndices: number[] }) {
-  return (
-    <div className="array-strip border-t border-graphite bg-obsidian/60 px-5 py-4">
-      <div className="mb-3 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ash">Heap array</span>
-        <span className="font-mono text-[10px] text-fog">index-addressable</span>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {values.map((value, index) => (
-          <div key={`${index}-${value}`} data-testid="array-cell" className={`flex min-w-[54px] flex-col items-center rounded-[4px] border px-2 py-2 transition-all ${activeIndices.includes(index) ? "border-accent bg-accent/10" : "border-graphite bg-void"}`}>
-            <span className="font-mono text-[10px] text-ash">[{index}]</span>
-            <span className={`font-mono text-[13px] ${activeIndices.includes(index) ? "text-accent" : "text-bone"}`}>{value}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function readScenario(initialModel: StructureModel): Scenario | null {
   if (typeof window === "undefined") return null;
   const encoded = new URLSearchParams(window.location.search).get("scenario");
@@ -543,11 +527,16 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
     case "stack":
     case "queue":
     case "heap":
+    case "heap-dual":
       return Array.isArray(candidate.values) && candidate.values.every((item) => typeof item === "number" && Number.isFinite(item));
     case "bst":
     case "avl":
+    case "tree-traversal":
+    case "avl-rotations":
       return Number.isSafeInteger(candidate.nextId) && (candidate.nextId as number) > 0 &&
         (candidate.root === undefined || isTreeNode(candidate.root, 0));
+    case "trie":
+      return isTrieModel(value);
     case "graph":
       return (
         Array.isArray(candidate.vertices) && candidate.vertices.every((item) => Number.isSafeInteger(item)) &&
@@ -583,6 +572,22 @@ function isStructureModel(kind: StructureKind, value: unknown): value is Structu
         (candidate.n as number) >= 0 &&
         (candidate.n as number) <= 6;
   }
+}
+
+function isTrieModel(value: object): boolean {
+  const { nodes, words, nextId } = value as { nodes?: unknown; words?: unknown; nextId?: unknown };
+  if (!Number.isSafeInteger(nextId) || (nextId as number) < 1) return false;
+  if (!Array.isArray(nodes) || nodes.length < 1 || nodes.length > 32) return false;
+  if (!Array.isArray(words) || words.length > 8 || !words.every((word) => typeof word === "string" && /^[a-z]{1,8}$/.test(word))) return false;
+  return nodes.every((node) => {
+    if (typeof node !== "object" || node === null) return false;
+    const candidate = node as { id?: unknown; prefix?: unknown; char?: unknown; terminal?: unknown; children?: unknown };
+    if (!Number.isSafeInteger(candidate.id)) return false;
+    if (typeof candidate.prefix !== "string" || typeof candidate.char !== "string") return false;
+    if (typeof candidate.terminal !== "boolean") return false;
+    if (typeof candidate.children !== "object" || candidate.children === null) return false;
+    return Object.values(candidate.children as Record<string, unknown>).every((child) => Number.isSafeInteger(child));
+  });
 }
 
 function isHashKey(value: unknown): value is number {
@@ -633,7 +638,7 @@ function isTreeNode(value: unknown, depth: number): boolean {
 }
 
 function normalizeScenarioModel(kind: StructureKind, model: StructureModel): StructureModel {
-  if (kind !== "bst" && kind !== "avl") return model;
+  if (kind !== "bst" && kind !== "avl" && kind !== "tree-traversal" && kind !== "avl-rotations") return model;
   const tree = model as { root?: { id: number; value: number; left?: unknown; right?: unknown; height?: number }; nextId: number };
   let highestId = 0;
   const rebuild = (node?: { id: number; value: number; left?: unknown; right?: unknown; height?: number }): TreeNode | undefined => {
@@ -677,6 +682,11 @@ function randomModelFor(kind: StructureKind, visualizer: Visualizer<StructureMod
       for (let index = 0; index < 7; index += 1) model = visualizer.run(model, "insert", "", true).model;
       return model;
     }
+    case "heap-dual":
+    case "tree-traversal":
+    case "trie":
+    case "avl-rotations":
+      return visualizer.initialModel();
     case "graph": {
       const vertices = [0, 1, 2, 3, 4, 5];
       const edges: GraphEdge[] = [];

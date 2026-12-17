@@ -1,9 +1,16 @@
 import { expect, test } from "@playwright/test";
 import { dsaCourse } from "../content/dsa";
-import { getOrderedLessons, lessonOutline, validateCourse } from "../app/_lib/content";
+import { getOrderedLessons, lessonHref, lessonOutline, validateCourse } from "../app/_lib/content";
 import { Course as CourseSchema } from "../app/_lib/content/schema";
 import { VISUALIZER_IDS } from "../app/_lib/visualizers/manifest";
 import { loadVisualizer } from "../app/_lib/visualizers/registry";
+
+test("lessonHref preserves an optional section hash", () => {
+  expect(lessonHref("foundations", "big-o-notation")).toBe("/course/foundations/big-o-notation");
+  expect(lessonHref("foundations", "big-o-notation", "quiz")).toBe(
+    "/course/foundations/big-o-notation#quiz",
+  );
+});
 
 test("the shipped course parses and is non-empty", () => {
   const course = validateCourse();

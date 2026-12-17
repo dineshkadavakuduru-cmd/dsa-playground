@@ -42,6 +42,8 @@ The acid-lime color is reserved for the active operation state. Supporting color
 
 M2 stages reuse the palette: acid marks the current comparison, probe, choice, or move; cyan identifies structural paths and confirmed sorted regions with a text label; muted gray marks discarded search cells. A pivot and a tombstone need visible labels, so these states can be read without color. Motion (swap arcs and collision pulses) is supplementary to the frame's static labels and counters.
 
+M3 stages reuse the same tokens and add no new semantic colors: acid-lime marks only the active node, character, or index; cyan marks the current traversal path, prefix, or sift path; green marks an already processed node or matched word end, always paired with a visible label such as "done", "end", or "matched"; muted gray marks an idle node or absent branch. Stack/queue overlays and array strips use cyan path outlines plus monospace text, never an extra action color. AVL rotation arcs and subtree re-parenting are motion supplements; every rotated subtree keeps its text label and balance factor in the resting frame, and reduced-motion renders the before/after state without the arc tween. Trie end-of-word markers and heap array/tree links carry visible text labels so state is never conveyed by color alone. Keep the same under-40 visible-node/edge ceiling for every tree and heap scene.
+
 ### Typography
 
 - UI: Inter Variable fallback to system sans-serif.
